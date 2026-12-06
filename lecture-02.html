@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 2 - The Internet</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span class="bar-num">LECTURE 2</span></header>
+<main>
+<h1>The Internet</h1>
+<p class="sub">What the Internet is made of, how you connect to it, how ISPs are stitched together, its security problems, its history, and the network core.</p>
+<p class="meta">Lecture 2 &middot; 24 blocks &middot; 35 slides in the deck</p>
+<p class="hint">Long lines scroll sideways inside their box.</p>
+<pre class="tree">THE INTERNET - &quot;NUTS AND BOLTS&quot; VIEW
+        │
+        ├──→ BILLIONS OF CONNECTED COMPUTING DEVICES
+        │       ├──→ Hosts = end systems
+        │       └──→ Running network apps
+        │
+        ├──→ COMMUNICATION LINKS
+        │       ├──→ fiber, copper, radio, satellite
+        │       └──→ transmission rate = bandwidth
+        │
+        ├──→ PACKET SWITCHES
+        │       ├──→ forward packets (chunks of data)
+        │       └──→ routers and switches
+        │
+        └──→ NETWORK OF NETWORKS
+                ├──→ Interconnected ISPs
+                ├──→ Infrastructure that provides services to applications
+                └──→ Protocols control sending and receiving of messages</pre>
+<pre class="tree">WHAT&#x27;S A PROTOCOL?
+        │
+        ├──→ HUMAN PROTOCOLS
+        │       ├──→ &quot;What&#x27;s the time?&quot;
+        │       ├──→ &quot;I have a question&quot;
+        │       ├──→ Introductions
+        │       ├──→ ... specific messages sent
+        │       └──→ ... specific actions taken when messages received, or other events
+        │
+        └──→ NETWORK PROTOCOLS
+                ├──→ Machines rather than humans
+                ├──→ All communication activity in the Internet is governed by protocols
+                └──→ DEFINITION
+                        └──→ &quot;A protocol defines the FORMAT and the ORDER of messages exchanged
+                             between two or more communicating entities, as well as the ACTIONS
+                             taken on the transmission and/or receipt of a message or other event.&quot;</pre>
+<pre class="tree">HOW DO YOU CONNECT TO THE INTERNET?
+        │
+        ├──→ You are at the NETWORK EDGE
+        ├──→ Your home network (= access network)
+        └──→ connects your laptop (= host) to the FIRST ROUTER</pre>
+<pre class="tree">ACCESS NETWORK - DSL
+        │
+        │ Digital Subscriber Line
+        ↓
+HOW IT WORKS
+        │
+        ├──→ Uses the existing telephone line to the central office DSLAM
+        ├──→ Voice and data are carried at the same time over phone lines
+        │       ├──→ Data over DSL phone line goes to Internet
+        │       └──→ Voice over DSL phone line goes to telephone net
+        └──→ Dedicated connection
+
+ADSL
+        │
+        └──→ Asymmetric DSL: download speed is faster than upload speed</pre>
+<pre class="tree">ACCESS NETWORK - CABLE
+        │
+        ├──→ Leverages the existing infrastructure from cable TV
+        ├──→ Homes share the access network to the headend
+        └──→ Slows down during peak hours</pre>
+<pre class="tree">WHO CONNECTS YOU
+        │
+        ├──→ DSL Internet, Cable Internet, Fiber Internet are ways to connect you to your
+        │    Internet Service Provider (ISP)
+        │
+        └──→ SOME ISPs
+                ├──→ Telephone company
+                ├──→ Cable company
+                ├──→ Corporate ISPs
+                └──→ Cellular data ISPs</pre>
+<pre class="tree">ACCESS ISPs MUST BE INTERCONNECTED
+        │
+        ├──→ ... so that any two hosts can send packets to each other
+        ├──→ Resulting network of networks is very complex
+        └──→ Evolution was driven by ECONOMICS and NATIONAL POLICIES
+
+QUESTION
+        │
+        └──→ Given billions of devices connected to millions of access ISPs,
+             how do we connect ISPs together?</pre>
+<pre class="tree">STRUCTURE - OPTION 1
+        │
+        └──→ Connect each access ISP to every other access ISP?
+                │
+                └──→ Does not scale: the number of links explodes with the number of ISPs</pre>
+<pre class="tree">STRUCTURE - OPTION 2
+        │
+        └──→ Connect each access ISP to ONE GLOBAL TRANSIT ISP?
+                │
+                ├──→ Customer and provider ISPs have an ECONOMIC AGREEMENT
+                └──→ But if one global ISP is a viable business, there will be competitors</pre>
+<pre class="tree">STRUCTURE - COMPETITORS APPEAR
+        │
+        ├──→ ... which must be INTERCONNECTED
+        ├──→ ... and REGIONAL NETWORKS may arise to connect access nets to ISPs
+        └──→ ... and CONTENT PROVIDER NETWORKS (e.g. Google, Amazon) may run their own
+             network, to bring services and content close to end users</pre>
+<pre class="tree">RESULTING HIERARCHY
+        │
+        ├──→ ACCESS ISPs (residential, institutional, mobile)
+        │       └──→ pay a provider for transit
+        ├──→ REGIONAL ISPs
+        ├──→ GLOBAL TRANSIT ISPs (Tier-1)
+        │       └──→ interconnected with each other
+        ├──→ CONTENT PROVIDER NETWORKS
+        │       └──→ Google, Amazon, ... close to end users
+        └──→ IXPs and peering links tie them together</pre>
+<pre class="tree">THE INTERNET - CHALLENGES
+        │
+        ├──→ Very complex structure
+        ├──→ Open to everyone
+        └──→ MAJOR CHALLENGE: SECURITY</pre>
+<pre class="tree">SECURITY - MALWARE
+        │
+        ├──→ Botnets
+        ├──→ Viruses vs. worms
+        └──→ DENIAL-OF-SERVICE (DoS) ATTACKS
+                ├──→ Bandwidth flooding
+                ├──→ Connection flooding
+                └──→ DDoS: Distributed DoS</pre>
+<pre class="tree">SECURITY - SNIFFING AND SPOOFING
+        │
+        ├──→ PACKET SNIFFING
+        │       ├──→ Wireless medium is open to everyone
+        │       ├──→ Sniff passwords, credit card numbers, ...
+        │       ├──→ Also in wired broadcast environments
+        │       ├──→ Passive -&gt; difficult to detect
+        │       └──→ Active -&gt; easy to detect
+        │
+        └──→ IP SPOOFING
+                └──→ Inject packets into the Internet with a FALSE SOURCE ADDRESS</pre>
+<pre class="tree">HISTORY - 1961 TO 1972
+        │
+        ├──→ Packet switching was invented
+        ├──→ ARPANet (U.S. Advanced Research Projects Agency)
+        │       ├──→ 1969: 4 nodes (in different universities)
+        │       └──→ 1972: 15 nodes, first email program written
+        └──→ 1972-1980: proprietary networks and internetworking
+                ├──→ ALOHANET: linking universities in the Hawaiian islands (wirelessly)
+                └──→ TCP, UDP, IP protocols created</pre>
+<pre class="tree">HISTORY - 1980 TO TODAY
+        │
+        ├──→ 1980-1990: PROLIFERATION OF NETWORKS
+        │       └──→ Networks to link universities together: BITNET, CSNET, NSFNET
+        │
+        ├──→ 1990: THE INTERNET EXPLOSION
+        │       ├──→ ARPANET ceased to exist
+        │       └──→ Killer apps: e-mail, web browsing, instant messaging, file sharing
+        │
+        └──→ TODAY
+                ├──→ High speeds -&gt; video apps (YouTube, Hangouts, ...)
+                ├──→ Wireless connectivity: location-specific apps, hand-held computers
+                ├──→ Online social networks
+                ├──→ Content provider networks
+                └──→ Cloud service providers: Amazon EC2, Microsoft Azure</pre>
+<pre class="tree">THE NETWORK CORE
+        │
+        ├──→ Network core = mesh of interconnected routers
+        └──→ PACKET SWITCHING
+                ├──→ Hosts break application-layer messages into PACKETS
+                ├──→ Forward packets from one router to the next, across links on the path
+                │    from source to destination
+                └──→ Each packet transmitted at FULL LINK CAPACITY</pre>
+<pre class="tree">PACKET SWITCHING - STORE AND FORWARD
+        │
+        └──→ Store-and-forward: the ENTIRE packet must arrive at a router before
+             it can be transmitted on the next link</pre>
+<pre class="tree">ONE PACKET, ONE HOP
+        │
+        │ One-hop numerical example
+        ↓
+GIVEN
+        │
+        ├──→ L = 7.5 Mbits
+        └──→ R = 1.5 Mbps
+
+DELAY
+        │
+        └──→ one-hop transmission delay = L / R = 5 sec</pre>
+<pre class="tree">ONE PACKET, TWO LINKS
+        │
+        ├──→ End-to-end transmission delay = 2 L/R
+        └──→ because the packet is stored and forwarded at the router
+
+TIMELINE
+        │
+        ├──→ 0          : source starts transmitting the packet
+        ├──→ L/R        : entire packet received at router, router can start transmitting
+        └──→ L/R + L/R  : entire packet received at destination</pre>
+<pre class="tree">ONE PACKET, N LINKS (general)
+        │
+        ├──→ 1 packet of L bits
+        ├──→ N links, each with transmission rate R
+        ├──→ Ignore propagation and processing delays
+        └──→ TRANSMISSION DELAY = N * (L/R)</pre>
+<pre class="tree">THREE PACKETS, TWO LINKS
+        │
+        │ Same assumptions, but the clock now runs until the LAST packet arrives
+        ↓
+TIMELINE
+        │
+        ├──→ 0    : src starts transmitting pkt 1
+        ├──→ L/R  : pkt 1 at router, src starts pkt 2
+        ├──→ 2L/R : pkt 1 at dst, pkt 2 at router, src starts pkt 3
+        ├──→ 3L/R : pkt 2 at dst, pkt 3 at router
+        └──→ 4L/R : pkt 3 received at dst
+
+RESULT
+        │
+        └──→ end-to-end delay for all three packets = 4 L/R</pre>
+<pre class="tree">GENERAL CASE - P PACKETS, N LINKS
+        │
+        ├──→ P packets are sent over a series of N links
+        ├──→ All links have transmission rate R
+        ├──→ Packet size = L bits
+        └──→ END-TO-END DELAY = [ P + (N - 1) ] * (L/R)
+                │
+                └──→ (P packets go out on the first link) + (the last packet crosses N-1 more links)</pre>
+<pre class="tree">READINGS
+        │
+        └──→ &quot;Computer Networking: A Top Down Approach&quot;, Kurose and Ross, 7th ed.
+                └──→ Sections 1.3.1 (till page 51), 1.6, 1.7</pre>
+<nav class="pager">
+<a class="prev" href="lecture-01.html">&larr; Networks Introduction</a>
+<a class="next" href="lecture-03.html">Switching &rarr;</a>
+</nav>
+</main>
+</div></body></html>
