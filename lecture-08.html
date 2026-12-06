@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 8 - Signal Encoding</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span class="bar-num">LECTURE 8</span></header>
+<main>
+<h1>Signal Encoding</h1>
+<p class="sub">Data vs signals, the four encoding combinations, phase, digital signal terminology, and what makes a signal hard to decode.</p>
+<p class="meta">Lecture 8 &middot; 12 blocks &middot; 25 slides in the deck</p>
+<p class="hint">Long lines scroll sideways inside their box.</p>
+<pre class="tree">TODAY
+        │
+        └──→ SIGNAL ENCODING TECHNIQUES</pre>
+<pre class="tree">DATA AND SIGNALS
+        │
+        ├──→ DATA
+        │       ├──→ Represents some information
+        │       ├──→ ANALOG: e.g. voice
+        │       └──→ DIGITAL: text, files on disk
+        │
+        └──→ SIGNALS
+                ├──→ Electromagnetic representation of data
+                ├──→ Propagate over a physical medium
+                ├──→ ANALOG signals: take continuous values
+                └──→ DIGITAL signals: take discrete values</pre>
+<pre class="tree">SIGNAL ENCODING
+        │
+        │ The source node wants to send some data to the destination node
+        ↓
+        ├──→ SIGNAL ENCODING: encode the data into a signal that propagates over
+        │    the physical medium
+        │
+        └──→ TYPES OF ENCODING
+                ├──→ Digital-to-Digital
+                ├──→ Digital-to-Analog
+                ├──→ Analog-to-Digital
+                └──→ Analog-to-Analog</pre>
+<pre class="tree">WHY EACH COMBINATION
+        │
+        ├──→ DIGITAL DATA, DIGITAL SIGNAL
+        │       ├──→ Less complex encoding equipment
+        │       └──→ Simplest form: one voltage level for binary 1, another for binary 0
+        │
+        ├──→ ANALOG DATA, DIGITAL SIGNAL
+        │       ├──→ To be able to use modern switching equipment
+        │       └──→ Analog data (voice, video) are digitized, e.g. PCM (pulse code modulation)
+        │
+        ├──→ DIGITAL DATA, ANALOG SIGNAL
+        │       ├──→ Some media (fiber optic, unguided) only propagate analog signals
+        │       └──→ A MODEM converts digital data to an analog signal, e.g. ASK, FSK, PSK
+        │
+        └──→ ANALOG DATA, ANALOG SIGNAL
+                ├──→ Cheap
+                └──→ Analog data modulated by a carrier frequency to produce a signal
+                     at a different frequency (AM, FM, PM)</pre>
+<pre class="tree">ASK VS FSK VS PSK
+        │
+        ├──→ ASK : shift the AMPLITUDE of the carrier
+        ├──→ FSK : shift the FREQUENCY of the carrier
+        └──→ PSK : shift the PHASE of the carrier</pre>
+<pre class="tree">PHASE
+        │
+        │ Same frequency, same cycle, same wavelength, but 2 or more waveforms
+        │ not exactly aligned together
+        ↓
+        ├──→ Phase is not a property of just one RF signal
+        ├──→ It involves the relationship between two or more signals that share
+        │    the same frequency
+        ├──→ It is the relationship between the position of the amplitude crests
+        │    and troughs of the waveforms
+        └──→ Can be measured in distance, time, or DEGREES
+
+IN PHASE VS OUT OF PHASE
+        │
+        ├──→ Peaks in exact alignment at the same time -&gt; IN PHASE
+        ├──→ Peaks not in exact alignment -&gt; OUT OF PHASE
+        ├──→ 90 degrees out of phase: quarter-cycle shift
+        └──→ 180 degrees out of phase: the peak of one signal aligns with the trough
+                of the other -&gt; they CANCEL, effective received strength is null</pre>
+<pre class="tree">DIGITAL DATA, DIGITAL SIGNAL
+        │
+        ├──→ Digital signal: sequence of discrete, discontinuous voltage pulses
+        ├──→ Each pulse is a SIGNAL ELEMENT
+        └──→ Binary data are transmitted by encoding each data BIT into a signal
+             element (i.e. a pulse)</pre>
+<pre class="tree">TERMINOLOGY
+        │
+        ├──→ UNIPOLAR: all signal elements have the same sign
+        ├──→ POLAR: one logic state is a positive voltage, the other a negative voltage
+        ├──→ DATA RATE: rate (bits per second) at which data are transmitted
+        ├──→ BIT DURATION (length of a bit): time taken for the transmitter to emit the bit
+        └──→ MODULATION RATE (signaling rate): rate at which the signal level is changed,
+                expressed in BAUD = signal elements (or pulses) per second</pre>
+<pre class="tree">DECODING A DIGITAL SIGNAL
+        │
+        │ Tasks at the receiver
+        ↓
+        ├──→ DETERMINE THE TIMING of each bit: when a bit begins and ends
+        │       └──→ sample each bit in the MIDDLE of the interval
+        └──→ DETERMINE THE SIGNAL LEVEL for each bit
+                └──→ compare against a THRESHOLD
+
+WHAT THE RECEIVER ACTUALLY SEES
+        │
+        ├──→ Data transmitted
+        ├──→ Signal
+        ├──→ Noise
+        ├──→ Signal plus noise
+        ├──→ Sampling times
+        └──→ Data received (may differ from the original data)</pre>
+<pre class="tree">FACTORS AFFECTING SIGNAL DECODING
+        │
+        ├──→ SIGNAL-TO-NOISE RATIO (SNR)
+        │       └──→ the higher the SNR, the lower the BER
+        │
+        ├──→ DATA RATE
+        │       └──→ higher data rate -&gt; smaller bit duration -&gt; higher BER
+        │
+        ├──→ BANDWIDTH
+        │       └──→ higher bandwidth -&gt; higher data rate -&gt; higher BER
+        │
+        └──→ ENCODING SCHEMES can be used to improve performance</pre>
+<pre class="tree">NEXT
+        │
+        └──→ Digital-to-Digital encoding schemes: BIPOLAR-AMI and PSEUDOTERNARY
+                └──→ covered in the next lecture</pre>
+<pre class="tree">READINGS
+        │
+        └──→ &quot;Data and Computer Communications&quot;, William Stallings, 8th ed.
+                └──→ Section 5.1</pre>
+<nav class="pager">
+<a class="prev" href="lecture-06.html">&larr; Network Performance Metrics</a>
+<a class="next" href="lecture-09.html">Signal Encoding (2) &rarr;</a>
+</nav>
+</main>
+</div></body></html>
