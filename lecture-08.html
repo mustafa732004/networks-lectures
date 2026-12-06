@@ -131,6 +131,397 @@ WHAT THE RECEIVER ACTUALLY SEES
         │
         └──→ &quot;Data and Computer Communications&quot;, William Stallings, 8th ed.
                 └──→ Section 5.1</pre>
+<p class="hint">SPEAKER NOTES from the deck, slide by slide (the text the lecturer wrote under each slide).</p>
+<pre class="tree">SLIDE 3 NOTES - DATA AND SIGNALS
+        │
+        ├──→ important note:
+        ├──→ continous data will change over time.
+        ├──→ Data is anything that represent some information and it can be of two
+        │     types, analog data as voice which can take a continuous range of
+        │     values and digital data type like text as it has discrete
+        │     possibilities of all the alphabet.
+        ├──→ What is discrete probability?
+        ├──→ A discrete probability distribution counts occurrences that have
+        │     countable or finite outcomes. Discrete distributions contrast with
+        │     continuous distributions, where outcomes can fall anywhere on a
+        │     continuum.
+        └──→ The job of signals: provide electromagnetic representation of data.</pre>
+<pre class="tree">SLIDE 4 NOTES - DATA AND SIGNALS (CONT’D)
+        │
+        ├──→ Analog signal is used to represent the data (analog or digital) using
+        │     electromagnetic wave.
+        ├──→ Definition: Electromagnetic waves or EM waves are waves that are
+        │     created as a result of vibrations between an electric field and a
+        │     magnetic field.
+        ├──→ Examples of EM waves are radio waves, microwaves, infrared waves,
+        │     X-rays, gamma rays, etc.
+        ├──→ What is carrier wave with example?
+        ├──→ For example, in a cable television system, hundreds of television
+        │     channels are distributed to consumers through a single coaxial cable,
+        │     by modulating each television channel on a carrier wave of a different
+        │     frequency, then sending all the carriers through the cable.
+        ├──→ Frequency of an RF channel is best understood as the frequency of a
+        │     carrier wave. ... This process of imposing an input signal onto a
+        │     carrier wave is called modulation. In other words, modulation changes
+        │     the shape of a carrier wave to somehow encode the speech or data
+        │     information that we were interested in carrying.
+        ├──→ Link:
+        ├──→ https://en.wikipedia.org/wiki/Carrier_wave
+        ├──→ https://www.taitradioacademy.com/topic/how-does-modulation-work-1-1/
+        ├──→ https://www.taitradioacademy.com/topic/how-does-modulation-work-1-
+        │     1/#:~:text=Frequency%20of%20an%20RF%20channel,frequency%20of%20a%20car
+        │     rier%20wave.&amp;text=This%20process%20of%20imposing%20an,we%20were%20inte
+        │     rested%20in%20carrying.
+        ├──→ Modulation of analog signals means converting analog data to an analog
+        │     signal.
+        ├──→ Link:
+        ├──→ https://www.tutorialspoint.com/what-is-analog-to-analog-conversion-
+        │     modulation
+        ├──→ simply modem, is a computer hardware device that converts data from a
+        │     digital format into a format suitable for an analog such as telephone
+        │     or radio. A modem transmits data by modulating one or more carrier
+        │     wave (carrier signal, or just carrier, is a waveform
+        │     (usually sinusoidal)) signals to encode digital information, while the
+        │     receiver demodulates the signal to recreate the original digital
+        │     information.
+        ├──→ Link:
+        └──→ https://en.wikipedia.org/wiki/Modem</pre>
+<pre class="tree">SLIDE 5 NOTES - DATA AND SIGNALS (CONT’D)
+        │
+        ├──→ Digital signals that represent the data as sequence of voltage pulses.
+        ├──→ A codec is a device or computer program which encodes or decodes a
+        │     data stream or signal.
+        ├──→ codec is a device or a software that converts analog to digital.
+        ├──→ Link:
+        ├──→ https://en.wikipedia.org/wiki/Codec#:~:text=A%20codec%20is%20a%20devic
+        │     e,is%20a%20type%20of%20codec.
+        ├──→ transceiver=transmitter and receiver.
+        └──→ digital transceiver is used to send and receive digital signals.</pre>
+<pre class="tree">SLIDE 6 NOTES - SIGNAL ENCODING
+        │
+        ├──→ Encoding means we convert a data into a signal.
+        ├──→ we have a source node that needs to send some data to the destination
+        │     node so we need the signal encoding to convert this data into signal
+        │     that propagates over the physical medium in order to reach the
+        │     destination.
+        ├──→ Types of encoding
+        ├──→ Digital data-to-Digital signal encoding
+        ├──→ Digital data-to-Analog signal encoding
+        ├──→ Analog  data-to-Digital signal encoding
+        ├──→ Analog data-to-Analog signal encoding
+        ├──→ Analog-to-Analog encoding as in the case while using the landline
+        │     phones.
+        ├──→ Digital-to-Digital encoding happens in digital TV.
+        ├──→ Digital-to-Analog encoding and the reverse happens in the DSL modem.
+        ├──→ Does digital TV need Internet?
+        ├──→ If you are wondering how to get free to air channels without an
+        │     antenna or if it is possible, you&#x27;ll be pleased to know that you can
+        │     do so by watching content over the web using your digital TV. While
+        │     you won&#x27;t need an antenna, you will need an internet connection that
+        │     is set up to your television set.
+        ├──→ Link:
+        └──→ https://www.yellowpages.com.au/dataprotection?path=/articles/televisio
+              n-antenna-services/what-is-digital-tv</pre>
+<pre class="tree">SLIDE 7 NOTES - SIGNAL ENCODING (CONT’D)
+        │
+        ├──→ digitization(output=digital
+        │     signal)=sampling(discretization)+quantization.
+        ├──→ converting from digital data to digital signal is less complex and the
+        │     used encoding equipment is less complex.
+        ├──→ the very simple form, in digital data you have either a binary one or
+        │     a binary zero so the simplest form from digital to digital encoding is
+        │     to assign one voltage level to a binary one and other voltage level to
+        │     a binary zero and that’s it.
+        ├──→ the benefit of converting analog data to digital signal, is to use
+        │     modern switching equipment that only accept digital signals.
+        ├──→ for example, voice and video are both analog data can be digitized and
+        │     converted to a digital signal using one technique called the PCM (done
+        │     using sampling and quantization).
+        ├──→ Important note:
+        ├──→ Data to signal is related with encoding or modulation processes (Based
+        │     on the required output signal).
+        ├──→ Pulse Code Modulation (PCM) is the most common technique used to
+        │     change an analog signal to digital data (digitization).
+        ├──→ Link:
+        └──→ http://www.myreadingroom.co.in/notes-and-
+              studymaterial/68-dcn/732-analog-to-digital-conversion-techniques.html#
+              :~:text=Pulse%20Code%20Modulation%20(PCM)%20is,to%20digital%20data%20(
+              digitization).&amp;text=The%20analog%20signal%20is%20sampled,encoded%20as%
+              20streams%20of%20bits.</pre>
+<pre class="tree">SLIDE 8 NOTES - SIGNAL ENCODING (CONT’D)
+        │
+        ├──→ What is the benefit of converting digital data to analog signal (why
+        │     we need analog signal)?
+        ├──→ mainly as some media like fiber optics and unguided media will only
+        │     propagate analog signals (they only accept analog signal).
+        ├──→ Is coax cable digital or analog?
+        ├──→ The most common type of digital audio connection is coaxial digital. A
+        │     digital coaxial connector looks like an RCA connector, but it
+        │     transmits digital data instead of analog signals.
+        ├──→ Link:
+        ├──→ https://www.informit.com/articles/article.aspx?p=349880&amp;seqNum=2
+        ├──→ Is twisted pair digital or analog?
+        ├──→ Twisted pair can be used for transmitting either analog or digital
+        │     signal and frequency range for twisted pair cable is 100 Hz to 5 MHz.
+        │     The most common application of twisted pair cable IS m telephone
+        │     system.
+        ├──→ Link:
+        ├──→ https://ecomputernotes.com/computernetworkingnotes/communication-
+        │     networks/twisted-pair
+        ├──→ Modem is used to convert digital data to analog signal using
+        │     techniques like ASK (amplitude shift keying), FSK (frequency shift
+        │     keying), PSK (phase shift keying).
+        ├──→ shift keying meaning conversion from digital to analog and each one of
+        │     the technique modifies some property of the analog signal to represent
+        │     different binary values for example, ASK modifies the analog
+        │     amplitude, FSK modifies the frequency of the analog signal, PSK
+        │     modifies the phase of the analog signal.
+        ├──→ Note:
+        ├──→ &quot;If two RF signals are 180 degrees out of phase (the peak of one
+        │     signal is in exact alignment with the trough of the second signal),
+        │     they cancel each other out and the effective received signal strength
+        │     is null.“
+        ├──→ Link:
+        ├──→ https://blogs.arubanetworks.com/industries/frequency-cycle-wavelength-
+        │     amplitude-and-phase/
+        ├──→ Converting from analog data to analog signal is a cheap option (you
+        │     have a carrier frequency that the analog data is modulated by and it
+        │     will produce an analog signal at different frequencies).
+        ├──→ the idea of the carrier frequency, you have a sin wave that will be
+        │     used to represent your original analog data and the sin wave will be
+        │     modified based on the values of the analog data (you have options to
+        │     modify the amplitude of the carrier frequency, the frequency of the
+        │     carrier frequency, the phase of the carrier frequency to encode
+        │     different values of the analog data).
+        ├──→ Important note:
+        ├──→ In telecommunications, a carrier wave, carrier signal, or just
+        │     carrier, is a waveform (usually sinusoidal) that is modulated
+        │     (modified) with an information-bearing signal for the purpose of
+        │     conveying information. This carrier wave usually has a much higher
+        │     frequency than the input signal does.
+        ├──→ Link:
+        ├──→ https://en.wikipedia.org/wiki/Carrier_wave#:~:text=In%20telecommunicat
+        │     ions%2C%20a%20carrier%20wave,than%20the%20input%20signal%20does.
+        ├──→ Carrier frequency is defined as the frequency of a carrier wave,
+        │     measured in cycles per second, or Hertz, that is modulated to transmit
+        │     signals.
+        ├──→ Link:
+        ├──→ https://www.gartner.com/en/information-technology/glossary/carrier-fre
+        │     quency#:~:text=Carrier%20frequency%20is%20defined%20as,is%20modulated%
+        │     20to%20transmit%20signals.
+        ├──→ If the frequency and phase are kept constant, the output is an
+        │     amplitude modulation (AM) of the input Mag. If phase and magnitude are
+        │     kept constant, the output is a frequency modulation (FM) of the input
+        │     Freq. If frequency and magnitude are kept constant, the output is
+        │     a phase modulation (PM) of the input Phase.
+        ├──→ Link:
+        └──→ https://www.pscad.com/webhelp-v502-
+              ol/Master_Library_Models/CSMF/modulator.htm#:~:text=If%20the%20frequen
+              cy%20and%20phase,PM)%20of%20the%20input%20Phase.</pre>
+<pre class="tree">SLIDE 9 NOTES - ASK VS. FSK VS. PSK
+        │
+        ├──→ Amplitudes are always positive numbers.
+        └──→ https://blogs.arubanetworks.com/industries/frequency-cycle-wavelength-
+              amplitude-and-phase/</pre>
+<pre class="tree">SLIDE 11 NOTES - PHASE (CONT’D)
+        │
+        ├──→ What does it mean to be 90 degrees out of phase?
+        ├──→ “90 degrees out of phase” means when one wave is at zero, the other
+        │     will be at its peak
+        ├──→ Link:
+        ├──→ https://vru.vibrationresearch.com/lesson/phase-and-sine/
+        ├──→ “What is important to understand is the effect that phase has on
+        │     amplitude when a radio receives multiple signals. Signals that have 0
+        │     (zero) degree phase separation actually combine their amplitude, which
+        │     results in a received signal of much greater signal strength,
+        │     potentially as much as twice the amplitude.
+        ├──→ If two RF signals are 180 degrees out of phase (the peak of one signal
+        │     is in exact alignment with the trough of the second signal), they
+        │     cancel each other out and the effective received signal strength is
+        │     null.
+        ├──→ Phase separation has a cumulative effect. Depending on the amount of
+        │     phase separation of two signals, the received signal strength may be
+        │     either increased or diminished.
+        ├──→ Link:
+        └──→ https://blogs.arubanetworks.com/industries/frequency-cycle-wavelength-
+              amplitude-and-phase/</pre>
+<pre class="tree">SLIDE 14 NOTES - DIGITAL DATA, DIGITAL SIGNAL
+        │
+        ├──→ What is the definition of digital data and digital signal?
+        ├──→ digital data (is a binary sequence): is the discrete, discontinuous
+        │     representation of information.
+        ├──→ digital signal: is a Sequence of discrete, discontinuous voltage
+        │     pulses.
+        ├──→ A digital signal is a type of continuous signal (discrete signal)
+        │     consisting of just two states, on (1) or off (0). In computer systems
+        │     any waveform that switches between two voltage levels representing the
+        │     two states of a Boolean value (0 and 1) is called a digital signal.
+        ├──→ Link:
+        ├──→ https://www.sciencedirect.com/topics/computer-science/continuous-
+        │     signal#:~:text=A%20digital%20signal%20is%20a,3.53).
+        ├──→ we have the above binary sequence and we need to represent it as a
+        │     voltage (for example, represent zero as a zero volt level and one will
+        │     be represent by +5 volt level).
+        ├──→ What is the meaning of electrical pulse?
+        ├──→ Pulse, Electric. a change of short duration in voltage or in current
+        │     intensity.
+        ├──→ A pulse can be considered a digital signal because only the number of
+        │     rising or falling edges is measured.
+        ├──→ Link:
+        ├──→ https://encyclopedia2.thefreedictionary.com/Electric+Pulse
+        └──→ https://www.mccdaq.com/handbook/chapt_11.aspx#:~:text=A%20pulse%20can%
+              20be%20considered,such%20as%20a%20magnetic%20pickup.</pre>
+<pre class="tree">SLIDE 15 NOTES - TERMINOLOGY
+        │
+        ├──→ The data transmission rate is the volume of data transmitted over a
+        │     transmission channel or via a data interface within a specified unit
+        │     of time. The units used for this are baud or bits/s.
+        ├──→ important note:
+        ├──→ As one signalling element encodes 1 bit, the two rates are then
+        │     identical (the bit rate and the baud rate)
+        ├──→ Link:
+        ├──→ https://www.sciencedirect.com/topics/computer-science/transmission-rat
+        │     e#:~:text=Transmission%20rate%20refers%20to%20the,data%20transmission%
+        │     20in%20a%20network.
+        ├──→ Unipolar, the case where we represent all the signal elements with the
+        │     same sign for example if we choose to represent the binary one with +5
+        │     and the zero with +1 this will be unipolar representation because all
+        │     the signal elements have the same sign (all are positive).
+        ├──→ Polar: the two representations have opposite signs.
+        ├──→ Data rate has unit bps.
+        ├──→ Modulation rate is Signal elements per second or pulses per second
+        │     (the signal rate will change according to the used encoding scheme,
+        │     some might have signal rate that’s twice as much as the data rate and
+        │     some other have signal rate that’s equal to the data rate).
+        ├──→ the signal rate is not necessarily equals to the data rate.
+        ├──→ Note:
+        ├──→ We choose some voltage levels to represent the data (we can use more
+        │     than one voltage level).
+        ├──→ In signal theory, a signal element is a part of a signal that is
+        │     distinguished by its:
+        ├──→ duration,
+        ├──→ magnitude,
+        ├──→ nature (the modulation technique used to create the element),
+        ├──→ relative position to other elements,
+        ├──→ transition from one signal state to another.
+        ├──→ Link:
+        └──→ https://en.wikipedia.org/wiki/Signal_element</pre>
+<pre class="tree">SLIDE 18 NOTES - TERMINOLOGY (CONT’D)
+        │
+        ├──→ Signal element is a voltage in digital (the case of the digital
+        │     signal, we have a voltage pulse that has a constant amplitude) and in
+        │     the case of an analog signal, it is a pulse of constant frequency,
+        │     phase and amplitude.
+        ├──→ the signal rate or the modulation rate is expressed in baud.
+        ├──→ Data rate—This transmission rate is the number of bits per second that
+        │     can be sent.
+        ├──→ Link:
+        ├──→ https://www.sciencedirect.com/topics/computer-science/transmission-rat
+        │     e#:~:text=Data%20rate%E2%80%94This%20transmission%20rate,is%20represen
+        │     ted%20by%20multiple%20symbols.
+        ├──→ Bandwidth refers to the number of bits per second that a link can send
+        │     or receive at one time, whereas data rate is the actual amount of data
+        │     transferred.
+        ├──→ Link:
+        └──→ http://www.differencebetween.net/technology/difference-between-
+              bandwidth-and-data-rate/#:~:text=Bandwidth%20refers%20to%20the%20numbe
+              r,actual%20amount%20of%20data%20transferred.</pre>
+<pre class="tree">SLIDE 19 NOTES - DECODING DIGITAL SIGNALS
+        │
+        ├──→ step1 (determining the timing), to determine the timing of each bit,
+        │     we need a synchronization between the sender and the receiver so that
+        │     the receiver can know where the time of the bit starts in order to be
+        │     able to read it and after the receiver determines the timing of each
+        │     bit, it can now sample each bit in the middle of the interval to read
+        │     the value.
+        ├──→ step2 (determining the signal level because based on the signal level,
+        │     you will be able to decide the value of each bit): so, the receiver
+        │     samples at the middle of the interval and determines the signal level
+        │     and compares the signal level against a threshold (if a signal level
+        │     is higher than a threshold, it will be considered one; if it is lower
+        │     than the threshold, it will be considered zero).
+        ├──→ Synchronous transmission
+        ├──→ In synchronous communications, the stream of data to be transferred is
+        │     encoded as fluctuating voltage levels in one wire (the &#x27;DATA&#x27;), and a
+        │     periodic pulse of voltage on a separate wire (called the &quot;CLOCK&quot; or
+        │     &quot;STROBE&quot;) which tells the receiver &quot;the current DATA bit is &#x27;valid&#x27; at
+        │     this moment in time&quot;.
+        ├──→ Link:
+        └──→ https://en.wikipedia.org/wiki/Comparison_of_synchronous_and_asynchrono
+              us_signalling</pre>
+<pre class="tree">SLIDE 20 NOTES - DECODING DIGITAL SIGNALS (CONT’D)
+        │
+        ├──→ In this example, the data transmitted is a digital data and is
+        │     transmitted into a digital signal using a scheme that represent one as
+        │     low voltage and zero by high voltage.
+        ├──→ the receiver receives the signal plus noise and has to do the previous
+        │     two tasks (determining the timing and determining the signal level).
+        ├──→ say that the receiver determined the timing and the start of each bit
+        │     interval (the vertical blue lines determine the sampling at the middle
+        │     of each bit interval and the values are read at each of these
+        │     samples).
+        ├──→ because of the noise, two values are not interpreted correctly.
+        └──→ in the first value, the noise was very large such that when the sample
+              was taken, the noise was able to convert a negative voltage to a
+              positive voltage meaning that it will be read as zero although it is
+              actually one (note that in that particular case, the signal to noise
+              ratio is very low).</pre>
+<pre class="tree">SLIDE 21 NOTES - DECODING DIGITAL SIGNALS (CONT’D)
+        │
+        ├──→ &quot;bandwidth&quot; refers to how much data has been transferred over a longer
+        │     period of time. Data rate, or data throughput (successful data), is
+        │     different -- it refers to a more instantaneous transfer speed.
+        ├──→ Link:
+        ├──→ https://bunny.net/academy/network/what-is-bandwidth-and-how-does-it-
+        │     collerate-to-data-rate-and-data-throughput/#:~:text=In%20the%20previou
+        │     s%20section%2C%20%22bandwidth,a%20more%20instantaneous%20transfer%20sp
+        │     eed.
+        ├──→ higher SNR means the signal is much louder than the noise such that
+        │     the noise doesn’t affect the signal as much and you can still
+        │     interpret the signal correctly.
+        └──→ as the bit duration is small in higher data rate, the higher the
+              probability the noise affecting this smaller bit duration.</pre>
+<pre class="tree">SLIDE 22 NOTES - DIGITAL-TO-DIGITAL ENCODING SCHEMES
+        │
+        ├──→ In unipolar, both Zeros and ones are represented by positive voltage
+        │     or by negative voltage.
+        └──→ Polar: positive and negative voltages are available in the signal.</pre>
+<pre class="tree">SLIDE 23 NOTES - DIGITAL-TO-DIGITAL ENCODING SCHEMES
+        │
+        └──→ In unipolar, both Zeros and ones are represented by positive voltage
+              or by negative voltage.</pre>
+<pre class="tree">SLIDE 24 NOTES - DIGITAL-TO-DIGITAL  ENCODING SCHEMES
+        │
+        ├──→ NRZ-L: zero is represented as high voltage and one is represented as
+        │     low voltage.
+        ├──→ NRZ-I: for the zero, we don’t have a transition at the beginning but
+        │     for the one we have a transition (one sometimes gets positive voltage
+        │     and sometimes gets negative voltage as it is differential which means
+        │     it encodes the change of the signal rather than a fixed value for each
+        │     binary value).
+        ├──→ In Bipolar-AMI, zero is represented by idle voltage (no voltage) and
+        │     one is represented by either positive or negative (alternating
+        │     positive and negative voltage) so it will keep alternating depending
+        │     on what the value of the previous one was.
+        ├──→ Pseudoternary: swapping between zeros and ones in the Bipolar-AMI
+        │     scheme, one is represented by idle voltage (no voltage) and zero is
+        │     represented by either positive or negative (alternating positive and
+        │     negative voltage) so it will keep alternating depending on what the
+        │     value of the previous zero was.
+        ├──→ Manchester: zero is represented as a transition from high voltage to
+        │     low voltage and one is represented by the opposite transition from the
+        │     low voltage in the middle of the bit interval.
+        ├──→ Differential Manchester: it works on the change of the signal rather
+        │     than a fixed value for each binary value, first suppose we have a
+        │     positive voltage in the most preceding signal, any zero will revert
+        │     the current voltage at the start of the bit interval and then it will
+        │     go again to the opposite in the middle but for one, we only have one
+        │     transition but because it is deferential, one differentiate depending
+        │     on the previous value.
+        ├──→ * any zero will revert the current voltage and go the opposite in the
+        │     middle (suppose the start is positive).
+        └──→ * any one will start as the current voltage and go the opposite in the
+              middle.</pre>
 <nav class="pager">
 <a class="prev" href="lecture-06.html">&larr; Network Performance Metrics</a>
 <a class="next" href="lecture-09.html">Signal Encoding (2) &rarr;</a>
