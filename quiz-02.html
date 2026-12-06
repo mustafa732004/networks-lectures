@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Internet - Questions</title>
+<style>
+:root{--bg:#0d1117;--panel:#151b24;--line:#222b37;--fg:#d8dee7;--dim:#8b98a9;--faint:#5b6878;--accent:#7ee0a2;--bad:#ef7d7d;--warn:#e6c07b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+#navtoggle{position:fixed;top:10px;left:10px;z-index:40;display:none;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:16px}
+aside{position:fixed;top:0;left:0;bottom:0;width:250px;overflow-y:auto;background:#0b0f15;border-right:1px solid var(--line);padding:18px 14px 40px}
+aside .brand{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 4px}
+aside .brand b{display:block;color:var(--fg);font-size:13px;letter-spacing:.06em;margin-top:3px}
+aside .grp{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#3f4a57;margin:20px 0 8px}
+aside a.item{display:flex;gap:8px;align-items:baseline;padding:7px 6px;border-radius:7px;text-decoration:none;font-size:13px;color:var(--dim)}
+aside a.item:hover{background:#131a23;color:var(--fg)}
+aside a.item.on{background:#16211c;color:var(--accent)}
+aside a.item .n{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#46525f;min-width:16px}
+aside .row{display:flex;align-items:center;gap:6px}
+aside .row a.item{flex:1;min-width:0}
+aside a.q{font-size:10px;letter-spacing:.08em;border:1px solid var(--line);border-radius:5px;padding:2px 6px;color:#6f7d8d;text-decoration:none}
+aside a.q:hover{color:var(--fg);border-color:#33414f}
+aside a.q.on{color:var(--accent);border-color:#2f6b4a}
+main{margin-left:250px;padding:0 20px 80px;max-width:900px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line)}
+.bar a{color:var(--accent);text-decoration:none}
+h1{font-size:27px;line-height:1.15;margin:28px 0 6px;font-weight:650}
+.sub{color:var(--dim);margin:0 0 18px;font-size:15px}
+.scorebar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--dim)}
+.pill b{color:var(--fg)}
+.pill.ok b{color:var(--accent)} .pill.no b{color:var(--bad)}
+.idea{margin:0 0 30px}
+.idea h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0c2;margin:0 0 4px;font-weight:600}
+.idea h2 span{color:#3f4a57}
+.qcard{background:var(--panel);border:1px solid var(--line);border-left:2px solid #2b3a33;border-radius:9px;padding:14px 16px;margin:0 0 10px}
+.qcard.right{border-left-color:var(--accent)}
+.qcard.wrong{border-left-color:var(--bad)}
+.qtag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#55616f;margin:0 0 6px}
+.qtext{font-size:15px;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:7px}
+button.opt,button.tf{text-align:left;background:#101720;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:9px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+button.opt:hover,button.tf:hover{border-color:#33414f}
+button.opt.sel.right,button.tf.sel.right{border-color:var(--accent);background:#14211a}
+button.opt.sel.wrong,button.tf.sel.wrong{border-color:var(--bad);background:#241618}
+button.opt:disabled,button.tf:disabled{cursor:default;opacity:.9}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+input.fill{flex:1;min-width:180px;background:#101720;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:9px 12px;font-size:14px;font-family:inherit}
+textarea{width:100%;min-height:70px;background:#101720;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:10px 12px;font-size:14px;font-family:inherit;resize:vertical}
+button.go{background:#1b2733;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:9px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+button.go:hover{border-color:#3a4a5a}
+button.go.ghost{background:transparent;color:var(--dim)}
+.fb{margin-top:11px;font-size:13px;display:none}
+.fb.show{display:block}
+.fb .tag{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.fb.right .tag{color:var(--accent)} .fb.wrong .tag{color:var(--bad)}
+.fb .why{color:var(--dim);margin-top:5px}
+.model{background:#101720;border:1px dashed #2c3a48;border-radius:7px;padding:10px 12px;margin-top:10px;font-size:13.5px;color:#c3cedb;display:none}
+.model.show{display:block}
+.selfgrade{display:flex;gap:8px;margin-top:10px;display:none}
+.selfgrade.show{display:flex}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:34px}
+.summary h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0c2;margin:0 0 12px}
+.sumgrid{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.sumrow{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px solid #1a222c}
+.sumrow .s{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.sumrow .s.ok{color:var(--accent)} .sumrow .s.no{color:var(--bad)} .sumrow .s.none{color:#46525f}
+.review{font-size:13.5px;color:var(--warn);margin:12px 0 0}
+.review ul{margin:6px 0 0;padding-left:18px;color:var(--dim)}
+.foot{color:#4e5a68;font-size:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:820px){
+  #navtoggle{display:block}
+  aside{transform:translateX(-100%);transition:transform .2s;z-index:30;width:82vw;max-width:300px}
+  aside.open{transform:none;box-shadow:0 0 40px #000}
+  main{margin-left:0;padding:0 14px 70px}
+  h1{font-size:23px;margin-top:22px}
+  .bar{padding:14px 0 14px 54px;border-top:none}
+}
+</style>
+</head>
+<body>
+<button id="navtoggle" aria-label="Menu">&#9776;</button>
+<aside id="nav"></aside>
+<main>
+  <header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span id="barRight">LECTURE 2 · QUESTIONS</span></header>
+  <h1>The Internet</h1>
+  <p class="sub">Four questions per idea: multiple choice, true or false, fill in the blank, and essay. Answer first, then reveal.</p>
+  <div class="scorebar" id="scorebar"></div>
+  <div id="quiz"></div>
+  <section class="summary" id="summary"></section>
+  <p class="foot">Questions are built only from the The Internet deck. Scores are saved in this browser.</p>
+</main>
+<script>
+var CUR=1;
+var LEC=[
+ {n:'01',t:'Networks Introduction',f:'lecture-01.html',q:'quiz-01.html'},
+ {n:'02',t:'The Internet',f:'lecture-02.html',q:'quiz-02.html'},
+ {n:'03',t:'Switching',f:'lecture-03.html',q:'quiz-03.html'},
+ {n:'04',t:'Layered Network Architecture',f:'lecture-04.html',q:'quiz-04.html'},
+ {n:'05',t:'TCP/IP Network Architecture',f:'lecture-05.html',q:'quiz-05.html'},
+ {n:'06',t:'Network Performance Metrics',f:'lecture-06.html',q:'quiz-06.html'},
+ {n:'08',t:'Signal Encoding',f:'lecture-08.html',q:'quiz-08.html'},
+ {n:'09',t:'Signal Encoding (2)',f:'lecture-09.html',q:'quiz-09.html'},
+ {n:'09',t:'Data Link Layer (I)',f:'lecture-10.html',q:'quiz-10.html'}
+];
+var IDEAS=[{"id":"i1","title":"THE INTERNET - NUTS AND BOLTS","qs":[{"type":"mcq","q":"In the nuts-and-bolts view, what are hosts?","o":["The routers inside the core","Computing devices running network applications","The links between routers","The ISPs"],"a":1,"why":"Billions of connected computing devices: hosts = end systems running network apps."},{"type":"tf","q":"In this view, communication links can be fiber, copper, radio or satellite, and their transmission rate is called bandwidth.","a":true,"why":"The slide lists exactly those links and calls the transmission rate bandwidth."},{"type":"fill","q":"Packet switches forward __________ (chunks of data); the two examples are routers and switches.","a":["packets","packet"],"why":"Packet switches forward packets, chunks of data."},{"type":"essay","q":"Describe the Internet in the nuts-and-bolts view in one paragraph.","model":"Billions of connected computing devices (hosts = end systems running network apps), joined by communication links (fiber, copper, radio, satellite) with transmission rate = bandwidth, and packet switches (routers and switches) that forward packets. It is a network of networks: interconnected ISPs, an infrastructure that provides services to applications, with protocols controlling the sending and receiving of messages."}]},{"id":"i2","title":"WHAT IS A PROTOCOL","qs":[{"type":"mcq","q":"Which of these is given as a human protocol example?","o":["Asking what the time is","Sending an email","Loading a web page","Opening a socket"],"a":0,"why":"Human protocols: \"what's the time?\", \"I have a question\", introductions."},{"type":"tf","q":"All communication activity in the Internet is governed by protocols.","a":true,"why":"The slide says all communication activity in the Internet is governed by protocols."},{"type":"fill","q":"A protocol defines the format and the __________ of messages exchanged between two or more communicating entities.","a":["order"],"why":"Format and order of messages, plus the actions taken on transmission and receipt."},{"type":"essay","q":"Define a protocol as the lecture states it.","model":"A protocol defines the format and the order of messages exchanged between two or more communicating entities, as well as the actions taken on the transmission and/or receipt of a message or other event. Network protocols differ from human protocols in that machines rather than humans take part."}]},{"id":"i3","title":"CONNECTING TO THE INTERNET","qs":[{"type":"mcq","q":"Where does your home network sit?","o":["In the network core","At the network edge","At the headend","In the central office"],"a":1,"why":"You are at the network edge; your home network (access network) connects your laptop to the first router."},{"type":"tf","q":"The access network connects your host to the first router.","a":true,"why":"That is the role of the access network described in the lecture."},{"type":"fill","q":"DSL uses the existing telephone line to reach the central office __________.","a":["dslam"],"why":"The central office DSLAM is where the DSL line terminates."},{"type":"essay","q":"Explain what an access network does and name the technologies used in the lecture.","model":"The access network physically connects an end system to the first router. The lecture covers DSL (over the existing telephone line to the central office DSLAM, voice and data at the same time, dedicated connection, ADSL = asymmetric so download is faster than upload) and cable (leveraging cable TV infrastructure, homes share the access network to the headend, slower at peak hours)."}]},{"id":"i4","title":"DSL AND CABLE","qs":[{"type":"mcq","q":"What does the A in ADSL mean?","o":["Advanced","Asymmetric","Automatic","Analog"],"a":1,"why":"ADSL = asymmetric DSL: download speed is faster than upload speed."},{"type":"tf","q":"Cable access slows down during peak hours because homes share the access network to the headend.","a":true,"why":"That is exactly the cable slide."},{"type":"fill","q":"In DSL, voice and data are carried at the __________ time over phone lines.","a":["same"],"why":"Voice and data are carried at the same time over phone lines."},{"type":"essay","q":"Compare DSL and cable access networks.","model":"DSL uses the existing telephone line to the central office DSLAM, carries voice and data at the same time (data to the Internet, voice to the telephone net), and is a dedicated connection; ADSL is asymmetric, with faster download than upload. Cable leverages the existing cable TV infrastructure, homes share the access network to the headend, and it slows down during peak hours."}]},{"id":"i5","title":"ISPs","qs":[{"type":"mcq","q":"Which of these is NOT listed as a type of ISP in the lecture?","o":["Telephone company","Cable company","Corporate ISP","Content delivery broker"],"a":3,"why":"The list is: telephone company, cable company, corporate ISPs, cellular data ISPs."},{"type":"tf","q":"DSL, cable and fiber Internet are all ways to connect you to your ISP.","a":true,"why":"The slide says exactly that."},{"type":"fill","q":"Access ISPs in turn must be __________ so that any two hosts can send packets to each other.","a":["interconnected","connected"],"why":"Access ISPs must be interconnected; the resulting network of networks is very complex."},{"type":"essay","q":"Why must access ISPs be interconnected, and what drove the evolution of that structure?","model":"So that any two hosts can send packets to each other. The resulting network of networks is very complex, and its evolution was driven by economics and national policies."}]},{"id":"i6","title":"THE INTERNET STRUCTURE","qs":[{"type":"mcq","q":"Why is connecting every access ISP directly to every other one rejected?","o":["It needs too much bandwidth","It does not scale with millions of ISPs","It is illegal","It needs a headend"],"a":1,"why":"With millions of access ISPs a full mesh is impossible, so the lecture steps through a hierarchy instead."},{"type":"tf","q":"In option 2, customer and provider ISPs have an economic agreement.","a":true,"why":"That is stated on the single global transit ISP slide."},{"type":"fill","q":"Content provider networks (e.g. Google, Amazon) may run their own network to bring services and content __________ to end users.","a":["close","closer"],"why":"They bring content close to end users."},{"type":"essay","q":"Walk through the structure of the Internet from access ISPs to content providers.","model":"Access ISPs cannot all be linked to each other, so they connect to a global transit ISP with an economic agreement; competitors appear and must be interconnected; regional networks arise to connect access nets to ISPs; and content provider networks (Google, Amazon) run their own networks to bring services and content close to end users."}]},{"id":"i7","title":"THE INTERNET - CHALLENGES","qs":[{"type":"mcq","q":"What is the major challenge of the Internet named in the lecture?","o":["Security","Latency","Cost","Routing loops"],"a":0,"why":"The Internet is very complex and open to everyone; the major challenge is security."},{"type":"tf","q":"Passive packet sniffing is easy to detect.","a":false,"why":"Passive sniffing is difficult to detect; active sniffing is easy to detect."},{"type":"fill","q":"__________ injects packets into the Internet with a false source address.","a":["ip spoofing","spoofing","ip spoofing."],"why":"IP spoofing: false source address."},{"type":"essay","q":"Name the security problems discussed and one detail about each.","model":"Malware: botnets, viruses vs worms, and DoS attacks (bandwidth flooding, connection flooding, DDoS). Packet sniffing: the wireless medium is open to everyone, so passwords and credit card numbers can be sniffed; also in wired broadcast environments; passive sniffing is hard to detect, active is easy. IP spoofing: injecting packets with a false source address."}]},{"id":"i8","title":"HISTORY","qs":[{"type":"mcq","q":"When was packet switching invented?","o":["1961-1972","1972-1980","1980-1990","1990"],"a":0,"why":"1961-1972: packet switching invented, ARPANet with 4 nodes in 1969 and 15 nodes in 1972."},{"type":"tf","q":"ARPANET ceased to exist in 1990, the year of the Internet explosion.","a":true,"why":"1990: the Internet explosion, ARPANET ceased to exist, killer apps appeared."},{"type":"fill","q":"ALOHANET linked universities in the __________ islands, wirelessly.","a":["hawaiian","hawaii"],"why":"ALOHANET linked universities in the Hawaiian islands (wirelessly)."},{"type":"essay","q":"Summarize the Internet history from 1961 to today.","model":"1961-1972: packet switching invented, ARPANet (4 nodes in 1969, 15 nodes and the first email program in 1972). 1972-1980: proprietary networks and internetworking, ALOHANET, and TCP, UDP and IP created. 1980-1990: proliferation of networks (BITNET, CSNET, NSFNET). 1990: the Internet explosion, ARPANET gone, killer apps (email, web, IM, file sharing). Today: high speeds and video, wireless and location apps, social networks, content providers and cloud services."}]},{"id":"i9","title":"THE NETWORK CORE","qs":[{"type":"mcq","q":"What is the network core?","o":["A mesh of interconnected routers","The set of hosts","The access network","The DNS servers"],"a":0,"why":"Network core = mesh of interconnected routers."},{"type":"tf","q":"In packet switching each packet is transmitted at full link capacity.","a":true,"why":"Each packet transmitted at full link capacity."},{"type":"fill","q":"Store-and-forward means the entire packet must __________ at a router before it can be transmitted on the next link.","a":["arrive"],"why":"The entire packet must arrive at the router first."},{"type":"essay","q":"Explain store-and-forward and why it adds delay.","model":"Hosts break application-layer messages into packets, and routers forward each packet from one router to the next along the path. With store-and-forward the entire packet must arrive at a router before it can be transmitted on the next link, so every hop adds one transmission time L/R to the end-to-end delay."}]},{"id":"i10","title":"DELAY CALCULATIONS","qs":[{"type":"mcq","q":"For one packet of L bits over N links of rate R, the transmission delay is:","o":["L/R","N * (L/R)","(N-1) * L/R","P * L/R"],"a":1,"why":"One packet crosses N links, so N * (L/R)."},{"type":"tf","q":"For P packets over N links, the end-to-end delay is [P + (N-1)] * (L/R).","a":true,"why":"P packets go out on the first link, then the last packet crosses the remaining N-1 links."},{"type":"fill","q":"With L = 7.5 Mbits and R = 1.5 Mbps, one-hop transmission delay = __________ seconds.","a":["5","5s","5 sec","5 seconds"],"why":"7.5 / 1.5 = 5 seconds."},{"type":"essay","q":"Three packets are sent over two links of rate R. Explain why the delay is 4L/R.","model":"At 0 the source starts packet 1; at L/R packet 1 is at the router and the source starts packet 2; at 2L/R packet 1 is at the destination, packet 2 at the router and the source starts packet 3; at 3L/R packet 3 is at the router; at 4L/R it arrives. Using [P + (N-1)] * L/R with P = 3 and N = 2 gives (3+1) * L/R = 4L/R."}]}];
+var KEY='netquiz.v1', LECKEY='lec02';
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'{}');return d[LECKEY]||{}}catch(e){return{}}}
+function save(st){var d={};try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}d[LECKEY]=st;localStorage.setItem(KEY,JSON.stringify(d))}
+var state=load();
+function norm(s){return (s||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff ]/g,' ').replace(/\s+/g,' ').trim()}
+function setRes(i,q,r){state[i]=state[i]||[null,null,null,null];state[i][q]=r;save(state);renderScore()}
+function buildNav(){
+  var h='<p class="brand">COMPUTER NETWORKS<b>LECTURE NOTES</b></p>';
+  h+='<a class="item" href="index.html"><span class="n">&#8962;</span> Home</a>';
+  h+='<p class="grp">Lectures</p>';
+  LEC.forEach(function(l,idx){
+    var on=(idx===CUR);
+    h+='<div class="row"><a class="item '+(on?'on':'')+'" href="'+l.f+'"><span class="n">'+l.n+'</span><span>'+l.t+'</span></a><a class="q'+(on?' on':'')+'" href="'+l.q+'">Q</a></div>';
+  });
+  h+='<p class="grp">Performance</p><a class="item" href="summary.html"><span class="n">&#9679;</span> All lectures</a>';
+  document.getElementById('nav').innerHTML=h;
+}
+function buildQuiz(){
+  var h='';
+  IDEAS.forEach(function(idea,ii){
+    h+='<section class="idea" data-idea="'+ii+'"><h2><span>'+(ii+1<10?'0':'')+(ii+1)+'</span> '+idea.title+'</h2>';
+    idea.qs.forEach(function(q,qi){
+      h+='<div class="qcard" id="c-'+ii+'-'+qi+'"><p class="qtag">Q'+(qi+1)+' &middot; '+({mcq:'Multiple choice',tf:'True or false',fill:'Fill in the blank',essay:'Essay'})[q.type]+'</p><p class="qtext">'+q.q+'</p>';
+      if(q.type==='mcq'){
+        h+='<div class="opts">';
+        q.o.forEach(function(o,oi){h+='<button class="opt" data-i="'+ii+'" data-q="'+qi+'" data-o="'+oi+'">'+String.fromCharCode(65+oi)+'. '+o+'</button>'});
+        h+='</div>';
+      }else if(q.type==='tf'){
+        h+='<div class="opts"><button class="tf" data-i="'+ii+'" data-q="'+qi+'" data-o="1">True</button><button class="tf" data-i="'+ii+'" data-q="'+qi+'" data-o="0">False</button></div>';
+      }else if(q.type==='fill'){
+        h+='<div class="fillrow"><input class="fill" id="f-'+ii+'-'+qi+'" placeholder="type your answer"><button class="go" data-check="'+ii+'-'+qi+'">Check</button></div>';
+      }else{
+        h+='<textarea id="e-'+ii+'-'+qi+'" placeholder="write your answer"></textarea><div class="fillrow" style="margin-top:9px"><button class="go" data-reveal="'+ii+'-'+qi+'">Reveal model answer</button></div>';
+        h+='<div class="model" id="m-'+ii+'-'+qi+'">'+q.model+'</div>';
+        h+='<div class="selfgrade" id="g-'+ii+'-'+qi+'"><button class="go" data-self="'+ii+'-'+qi+'" data-r="right">I got it</button><button class="go ghost" data-self="'+ii+'-'+qi+'" data-r="wrong">I missed it</button></div>';
+      }
+      h+='<div class="fb" id="fb-'+ii+'-'+qi+'"></div></div>';
+    });
+    h+='</section>';
+  });
+  document.getElementById('quiz').innerHTML=h;
+}
+function showFb(ii,qi,right,why,correctText){
+  var fb=document.getElementById('fb-'+ii+'-'+qi);var c=document.getElementById('c-'+ii+'-'+qi);
+  c.classList.remove('right','wrong');c.classList.add(right?'right':'wrong');
+  fb.className='fb show '+(right?'right':'wrong');
+  fb.innerHTML='<span class="tag">'+(right?'Correct':'Not quite')+'</span>'+(correctText?' &middot; '+correctText:'')+'<div class="why">'+why+'</div>';
+}
+function renderScore(){
+  var right=0,wrong=0,ans=0;
+  IDEAS.forEach(function(idea,ii){(state[ii]||[]).forEach(function(r){if(r){ans++;if(r==='right')right++;else wrong++}})});
+  var total=IDEAS.reduce(function(a,b){return a+b.qs.length},0);
+  document.getElementById('scorebar').innerHTML=
+   '<span class="pill">Answered <b>'+ans+'</b> / '+total+'</span>'+
+   '<span class="pill ok">Right <b>'+right+'</b></span>'+
+   '<span class="pill no">Wrong <b>'+wrong+'</b></span>';
+  renderSummary(right,wrong,ans,total);
+}
+function renderSummary(right,wrong,ans,total){
+  var h='<h2>Performance summary &middot; lecture 1</h2>';
+  h+='<div class="sumgrid"><span class="pill ok">Right <b>'+right+'</b></span><span class="pill no">Wrong <b>'+wrong+'</b></span><span class="pill">Answered <b>'+ans+'</b> / '+total+'</span><span class="pill">Score <b>'+(ans?Math.round(100*right/ans):0)+'%</b></span></div>';
+  var review=[];
+  IDEAS.forEach(function(idea,ii){
+    var arr=state[ii]||[],r=0,w=0;
+    arr.forEach(function(x){if(x==='right')r++;if(x==='wrong')w++});
+    var st=w?'no':(r===idea.qs.length?'ok':'none');
+    h+='<div class="sumrow"><span>'+idea.title+'</span><span class="s '+st+'">'+(w?w+' to review':(r===idea.qs.length?'clear':'not finished'))+'</span></div>';
+    if(w)review.push(idea.title);
+  });
+  if(review.length){h+='<p class="review">Ideas to review:<ul>'+review.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></p>';}
+  h+='<p style="margin:16px 0 0"><button class="go ghost" id="reset">Reset this lecture</button></p>';
+  document.getElementById('summary').innerHTML=h;
+  var rb=document.getElementById('reset');
+  if(rb)rb.onclick=function(){state={};save(state);location.reload()};
+}
+function restoreAnswered(){
+  IDEAS.forEach(function(idea,ii){
+    idea.qs.forEach(function(q,qi){
+      var r=(state[ii]||[])[qi]; if(!r) return;
+      var card=document.getElementById('c-'+ii+'-'+qi);
+      if(q.type==='mcq'||q.type==='tf'){
+        Array.prototype.forEach.call(card.querySelectorAll('button.opt,button.tf'),function(b){
+          b.disabled=true;
+          var bo=+b.getAttribute('data-o');
+          var bc=(q.type==='mcq')?bo===q.a:((bo===1)===q.a);
+          if(bc)b.classList.add('sel','right');
+        });
+        var ct=(q.type==='mcq')?('Answer: '+String.fromCharCode(65+q.a)+'. '+q.o[q.a]):('Answer: '+(q.a?'True':'False'));
+        showFb(ii,qi,r==='right',q.why,ct);
+      } else if(q.type==='fill'){
+        showFb(ii,qi,r==='right',q.why,'Answer: '+q.a[0]);
+      } else {
+        document.getElementById('m-'+ii+'-'+qi).classList.add('show');
+        document.getElementById('g-'+ii+'-'+qi).classList.add('show');
+        showFb(ii,qi,r==='right',q.why,'');
+      }
+    });
+  });
+}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.id==='navtoggle'){document.getElementById('nav').classList.toggle('open');return}
+  if(t.classList.contains('opt')||t.classList.contains('tf')){
+    var ii=+t.getAttribute('data-i'),qi=+t.getAttribute('data-q'),oi=+t.getAttribute('data-o');
+    var q=IDEAS[ii].qs[qi];
+    var right=(q.type==='mcq')?oi===q.a:((oi===1)===q.a);
+    var card=document.getElementById('c-'+ii+'-'+qi);
+    Array.prototype.forEach.call(card.querySelectorAll('button.opt,button.tf'),function(b){
+      b.disabled=true;
+      var bo=+b.getAttribute('data-o');
+      var bc=(q.type==='mcq')?bo===q.a:((bo===1)===q.a);
+      if(bc)b.classList.add('sel','right');
+    });
+    if(!right)t.classList.add('sel','wrong');
+    var correctText=(q.type==='mcq')?('Answer: '+String.fromCharCode(65+q.a)+'. '+q.o[q.a]):('Answer: '+(q.a?'True':'False'));
+    showFb(ii,qi,right,q.why,correctText);
+    setRes(ii,qi,right?'right':'wrong');
+  }
+  if(t.hasAttribute&&t.hasAttribute('data-check')){
+    var p=t.getAttribute('data-check').split('-'),ii=+p[0],qi=+p[1];
+    var q=IDEAS[ii].qs[qi];var v=norm(document.getElementById('f-'+ii+'-'+qi).value);
+    var ok=q.a.some(function(a){return norm(a)===v})&&v.length>0;
+    showFb(ii,qi,ok,q.why,'Answer: '+q.a[0]);
+    setRes(ii,qi,ok?'right':'wrong');
+  }
+  if(t.hasAttribute&&t.hasAttribute('data-reveal')){
+    var p=t.getAttribute('data-reveal').split('-');
+    document.getElementById('m-'+p[0]+'-'+p[1]).classList.add('show');
+    document.getElementById('g-'+p[0]+'-'+p[1]).classList.add('show');
+  }
+  if(t.hasAttribute&&t.hasAttribute('data-self')){
+    var p=t.getAttribute('data-self').split('-');var r=t.getAttribute('data-r');
+    var q=IDEAS[+p[0]].qs[+p[1]];
+    showFb(+p[0],+p[1],r==='right',q.why,'');
+    setRes(+p[0],+p[1],r);
+  }
+});
+buildNav();buildQuiz();renderScore();restoreAnswered();
+</script>
+</body></html>
