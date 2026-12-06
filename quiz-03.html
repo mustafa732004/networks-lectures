@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching - Questions</title>
+<style>
+:root{--bg:#0d1117;--panel:#151b24;--line:#222b37;--fg:#d8dee7;--dim:#8b98a9;--faint:#5b6878;--accent:#7ee0a2;--bad:#ef7d7d;--warn:#e6c07b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+#navtoggle{position:fixed;top:10px;left:10px;z-index:40;display:none;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:16px}
+aside{position:fixed;top:0;left:0;bottom:0;width:250px;overflow-y:auto;background:#0b0f15;border-right:1px solid var(--line);padding:18px 14px 40px}
+aside .brand{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 4px}
+aside .brand b{display:block;color:var(--fg);font-size:13px;letter-spacing:.06em;margin-top:3px}
+aside .grp{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#3f4a57;margin:20px 0 8px}
+aside a.item{display:flex;gap:8px;align-items:baseline;padding:7px 6px;border-radius:7px;text-decoration:none;font-size:13px;color:var(--dim)}
+aside a.item:hover{background:#131a23;color:var(--fg)}
+aside a.item.on{background:#16211c;color:var(--accent)}
+aside a.item .n{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#46525f;min-width:16px}
+aside .row{display:flex;align-items:center;gap:6px}
+aside .row a.item{flex:1;min-width:0}
+aside a.q{font-size:10px;letter-spacing:.08em;border:1px solid var(--line);border-radius:5px;padding:2px 6px;color:#6f7d8d;text-decoration:none}
+aside a.q:hover{color:var(--fg);border-color:#33414f}
+aside a.q.on{color:var(--accent);border-color:#2f6b4a}
+main{margin-left:250px;padding:0 20px 80px;max-width:900px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line)}
+.bar a{color:var(--accent);text-decoration:none}
+h1{font-size:27px;line-height:1.15;margin:28px 0 6px;font-weight:650}
+.sub{color:var(--dim);margin:0 0 18px;font-size:15px}
+.scorebar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--dim)}
+.pill b{color:var(--fg)}
+.pill.ok b{color:var(--accent)} .pill.no b{color:var(--bad)}
+.idea{margin:0 0 30px}
+.idea h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0c2;margin:0 0 4px;font-weight:600}
+.idea h2 span{color:#3f4a57}
+.qcard{background:var(--panel);border:1px solid var(--line);border-left:2px solid #2b3a33;border-radius:9px;padding:14px 16px;margin:0 0 10px}
+.qcard.right{border-left-color:var(--accent)}
+.qcard.wrong{border-left-color:var(--bad)}
+.qtag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#55616f;margin:0 0 6px}
+.qtext{font-size:15px;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:7px}
+button.opt,button.tf{text-align:left;background:#101720;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:9px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+button.opt:hover,button.tf:hover{border-color:#33414f}
+button.opt.sel.right,button.tf.sel.right{border-color:var(--accent);background:#14211a}
+button.opt.sel.wrong,button.tf.sel.wrong{border-color:var(--bad);background:#241618}
+button.opt:disabled,button.tf:disabled{cursor:default;opacity:.9}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+input.fill{flex:1;min-width:180px;background:#101720;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:9px 12px;font-size:14px;font-family:inherit}
+textarea{width:100%;min-height:70px;background:#101720;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:10px 12px;font-size:14px;font-family:inherit;resize:vertical}
+button.go{background:#1b2733;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:9px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+button.go:hover{border-color:#3a4a5a}
+button.go.ghost{background:transparent;color:var(--dim)}
+.fb{margin-top:11px;font-size:13px;display:none}
+.fb.show{display:block}
+.fb .tag{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.fb.right .tag{color:var(--accent)} .fb.wrong .tag{color:var(--bad)}
+.fb .why{color:var(--dim);margin-top:5px}
+.model{background:#101720;border:1px dashed #2c3a48;border-radius:7px;padding:10px 12px;margin-top:10px;font-size:13.5px;color:#c3cedb;display:none}
+.model.show{display:block}
+.selfgrade{display:flex;gap:8px;margin-top:10px;display:none}
+.selfgrade.show{display:flex}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:34px}
+.summary h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0c2;margin:0 0 12px}
+.sumgrid{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.sumrow{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px solid #1a222c}
+.sumrow .s{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.sumrow .s.ok{color:var(--accent)} .sumrow .s.no{color:var(--bad)} .sumrow .s.none{color:#46525f}
+.review{font-size:13.5px;color:var(--warn);margin:12px 0 0}
+.review ul{margin:6px 0 0;padding-left:18px;color:var(--dim)}
+.foot{color:#4e5a68;font-size:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:820px){
+  #navtoggle{display:block}
+  aside{transform:translateX(-100%);transition:transform .2s;z-index:30;width:82vw;max-width:300px}
+  aside.open{transform:none;box-shadow:0 0 40px #000}
+  main{margin-left:0;padding:0 14px 70px}
+  h1{font-size:23px;margin-top:22px}
+  .bar{padding:14px 0 14px 54px;border-top:none}
+}
+</style>
+</head>
+<body>
+<button id="navtoggle" aria-label="Menu">&#9776;</button>
+<aside id="nav"></aside>
+<main>
+  <header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span id="barRight">LECTURE 3 · QUESTIONS</span></header>
+  <h1>Switching</h1>
+  <p class="sub">Four questions per idea: multiple choice, true or false, fill in the blank, and essay. Answer first, then reveal.</p>
+  <div class="scorebar" id="scorebar"></div>
+  <div id="quiz"></div>
+  <section class="summary" id="summary"></section>
+  <p class="foot">Questions are built only from the Switching deck. Scores are saved in this browser.</p>
+</main>
+<script>
+var CUR=2;
+var LEC=[
+ {n:'01',t:'Networks Introduction',f:'lecture-01.html',q:'quiz-01.html'},
+ {n:'02',t:'The Internet',f:'lecture-02.html',q:'quiz-02.html'},
+ {n:'03',t:'Switching',f:'lecture-03.html',q:'quiz-03.html'},
+ {n:'04',t:'Layered Network Architecture',f:'lecture-04.html',q:'quiz-04.html'},
+ {n:'05',t:'TCP/IP Network Architecture',f:'lecture-05.html',q:'quiz-05.html'},
+ {n:'06',t:'Network Performance Metrics',f:'lecture-06.html',q:'quiz-06.html'},
+ {n:'08',t:'Signal Encoding',f:'lecture-08.html',q:'quiz-08.html'},
+ {n:'09',t:'Signal Encoding (2)',f:'lecture-09.html',q:'quiz-09.html'},
+ {n:'09',t:'Data Link Layer (I)',f:'lecture-10.html',q:'quiz-10.html'}
+];
+var IDEAS=[{"id":"i1","title":"STORE-AND-FORWARD - MANY PACKETS","qs":[{"type":"mcq","q":"For P packets over N links of rate R, the end-to-end transmission delay is:","o":["P * L/R","(P + N - 1) * L/R","N * L/R","(P - 1) * N * L/R"],"a":1,"why":"P packets go out on the first link (P * L/R), then the last packet crosses the remaining N-1 links."},{"type":"tf","q":"All P packets are transmitted on the first link sequentially.","a":true,"why":"Step 1: transmit all P packets on the first link, which has to be done sequentially: P * (L/R)."},{"type":"fill","q":"Step 2 of the derivation is that the last packet goes through all remaining __________ links.","a":["n-1","n - 1","n minus 1"],"why":"The last packet crosses the remaining N-1 links, taking (N-1) * (L/R)."},{"type":"essay","q":"Derive the end-to-end delay for P packets over N links with store-and-forward.","model":"Step 1: all P packets are transmitted sequentially on the first link, taking P * (L/R). Step 2: the last packet then goes through the remaining N-1 links, taking (N-1) * (L/R); by then all earlier packets have been received. Total = [P + (N-1)] * (L/R)."}]},{"id":"i2","title":"QUEUEING DELAY AND LOSS","qs":[{"type":"mcq","q":"Why can packets be lost at a router?","o":["Because buffer space is finite","Because links are full duplex","Because of the IP header","Because of routing loops"],"a":0,"why":"Packet loss happens because buffer space is finite: the arriving packet or a queued packet is dropped."},{"type":"tf","q":"Queueing delay is variable and depends on the level of congestion.","a":true,"why":"Queueing delay is variable and depends on the level of congestion of the network."},{"type":"fill","q":"For each output link there is an output __________ (aka output queue) where packets are buffered if the link is busy.","a":["buffer"],"why":"Each output link has an output buffer, aka output queue."},{"type":"essay","q":"When does queueing happen and when does it turn into loss?","model":"Each packet switch has input and output links, and each output link has a buffer. Packets are buffered if the link is busy, which causes queueing delay, which is variable and depends on congestion. When the arrival rate in bits exceeds the link transmission rate, packets queue; if the buffer (memory) fills up, packets are dropped, which is packet loss."}]},{"id":"i3","title":"WHICH WAY TO GO","qs":[{"type":"mcq","q":"How does a router know which output link to use?","o":["It asks the destination host","It indexes the forwarding table with the destination IP address","It uses the MAC address in the frame","It floods the packet"],"a":1,"why":"The router examines the destination address in the packet header and indexes the forwarding table to find the outbound link."},{"type":"tf","q":"The destination IP address is carried in the packet header.","a":true,"why":"Each end system has an IP address, and the destination IP address is included in the packet header."},{"type":"fill","q":"A router takes a packet from an input link and forwards it to an __________ link.","a":["output"],"why":"Routers forward from an input link to an output link."},{"type":"essay","q":"Explain packet forwarding in the Internet.","model":"Each end system has an IP address, and the destination IP address is included in the packet header. A router takes the packet from an input link, examines the destination address and indexes its forwarding table to find the outbound link, then forwards the packet there."}]},{"id":"i4","title":"ROUTING VS FORWARDING","qs":[{"type":"mcq","q":"Which function determines the route from source to destination?","o":["Forwarding","Routing","Framing","Encoding"],"a":1,"why":"Routing determines the route taken by packets, e.g. with a shortest path routing algorithm."},{"type":"tf","q":"The forwarding table is set automatically by the routing algorithms.","a":true,"why":"Forwarding indexes the forwarding table, which is set automatically by the routing algorithms."},{"type":"fill","q":"Forwarding means moving packets from the router's input to the appropriate __________ link.","a":["output"],"why":"Forwarding moves packets from input to the appropriate output link."},{"type":"essay","q":"Distinguish routing from forwarding.","model":"Routing determines the route from source to destination taken by packets, for example with a shortest path routing algorithm. Forwarding moves packets from the router's input to the appropriate output link by indexing the forwarding table, which is set automatically by the routing algorithms. Routing is network-wide; forwarding is local and per packet."}]},{"id":"i5","title":"CIRCUIT SWITCHING","qs":[{"type":"mcq","q":"What is reserved in circuit switching?","o":["Only the buffer space","Resources on the path for the whole session","Only the destination port","Nothing"],"a":1,"why":"Resources are reserved during the communication session: switches and links on the path are reserved for that connection."},{"type":"tf","q":"In circuit switching a connection is established before information can be sent.","a":true,"why":"The connection is established before information can be sent, giving a guaranteed constant transmission rate."},{"type":"fill","q":"In circuit switching a connection is also called a __________.","a":["circuit"],"why":"Connection = circuit."},{"type":"essay","q":"Describe circuit switching and its trade-off.","model":"Resources are reserved during the communication session. A connection is established before any information is sent, and the switches and links on the path are reserved for that connection, giving a guaranteed constant transmission rate (connection = circuit), as in traditional telephone networks. The trade-off: dedicated resources mean no sharing, so a circuit segment is idle when the call does not use it."}]},{"id":"i6","title":"CIRCUIT SWITCHING - EXERCISE","qs":[{"type":"mcq","q":"With four switches each having 4 circuits per link, what is the maximum number of simultaneous connections in the network?","o":["4","8","16","32"],"a":2,"why":"4 connections A-B, 4 A-D, 4 D-C and 4 B-C give 16."},{"type":"tf","q":"All connections are between A and C: the maximum is 8.","a":true,"why":"4 through B plus 4 through D gives 8."},{"type":"fill","q":"Four connections A-C and four B-D can be accommodated: the answer is __________.","a":["yes"],"why":"2 connections A-B-C, 2 A-D-C, 2 D-A-B and 2 D-C-B fit all eight."},{"type":"essay","q":"Explain how four A-C and four B-D connections fit through the four links.","model":"Route 2 connections A-B-C, 2 A-D-C, 2 D-A-B and 2 D-C-B. Each of the four links then carries 4 circuits, which is exactly its capacity, so all eight connections fit."}]},{"id":"i7","title":"FDM AND TDM","qs":[{"type":"mcq","q":"In FDM, what is dedicated to each connection?","o":["A time slot","A frequency band","A buffer","A port"],"a":1,"why":"FDM: one frequency band is dedicated for each connection (telephone networks, FM radio)."},{"type":"tf","q":"In TDM one time slot in every frame is dedicated for a connection.","a":true,"why":"Time is divided into frames, frames into slots, and one slot per frame is dedicated to a connection."},{"type":"fill","q":"In TDM, if a source has no data to send, an __________ slot is sent.","a":["empty"],"why":"TDM wastes slots: an empty slot is sent when the source has nothing to send."},{"type":"essay","q":"Compare FDM and TDM, and give the fix for TDM's wasted slots.","model":"FDM dedicates a frequency band to each connection (telephone networks, FM radio) and needs sophisticated hardware to shift the signal into the right band. TDM divides time into frames and frames into slots, dedicating one slot per frame to a connection; but slots are wasted when a source has nothing to send, because an empty slot is sent. The fix is statistical or asynchronous TDM, which allocates slots on demand."}]},{"id":"i8","title":"STATISTICAL TDM","qs":[{"type":"mcq","q":"Why can statistical TDM support more devices than TDM?","o":["It uses more frequencies","It allocates slots on demand because devices are not always transmitting","It compresses the data","It reserves a slot per device"],"a":1,"why":"Attached devices are not all transmitting all of the time, so slots are allocated dynamically on demand."},{"type":"tf","q":"In statistical TDM the positional significance of slots is lost, so address information is required.","a":true,"why":"It is not known ahead which source's data is in which slot, so addressing is needed."},{"type":"fill","q":"Statistical TDM is used in __________-switched networks.","a":["packet"],"why":"Statistical TDM is the packet-switched variant."},{"type":"essay","q":"Explain statistical TDM and the problem it creates.","model":"Devices are not all transmitting all the time, so statistical (asynchronous) TDM allocates time slots dynamically on demand and can support more devices than TDM. The cost is that the positional significance of slots is lost: it is not known ahead which source's data will be in which slot, so address information is required to ensure proper delivery."}]},{"id":"i9","title":"CIRCUIT VS PACKET - USER CAPACITY","qs":[{"type":"mcq","q":"A 1 Mb/s link, 100 kb/s per active user, active 10% of the time: how many users does circuit switching support?","o":["1","10","35","100"],"a":1,"why":"1,000,000 / 100,000 = 10 users, because circuit switching divides the rate equally."},{"type":"tf","q":"Circuit switching gives each user a fixed share whether or not they are active.","a":true,"why":"The total rate is divided equally among users, so a reserved share is wasted when the user is idle."},{"type":"fill","q":"Packet switching allows __________ users to use the network than circuit switching.","a":["more"],"why":"Packet switching allows more users because resources are shared."},{"type":"essay","q":"Why does packet switching serve more users than circuit switching for the same link?","model":"Circuit switching divides the total rate equally, so 1 Mb/s with 100 kb/s per user gives 10 users, each with a reserved share that is wasted when they are idle. Packet switching shares the link statistically: users are active only about 10% of the time, so many more users can share the same link, with queueing only when more than the capacity worth of users are active at once."}]},{"id":"i10","title":"BINOMIAL AND THE 35 USERS","qs":[{"type":"mcq","q":"Which distribution is used for the probability of more than 10 active users?","o":["Poisson","Binomial","Exponential","Uniform"],"a":1,"why":"The binomial distribution: n independent Bernoulli trials with P(success) = p."},{"type":"tf","q":"With n = 35 users and p = 0.1, the probability of more than 10 active users is very low.","a":true,"why":"Pr(X > 10) = Pr(X >= 11) with n = 35 and p = 0.1 is very low."},{"type":"fill","q":"Pr(X = k) = C(n, k) * p^k * q^(__________).","a":["n-k","n - k"],"why":"The formula multiplies combinations by the probability of k successes and of n-k failures."},{"type":"essay","q":"Explain the conclusion of the 35-user example.","model":"With n = 35 users and p = 0.1, the probability that more than 10 are active at once is very low. When 10 or fewer are active the aggregate rate is at most 10 * 100 kbps = 1 Mbps, so packets flow without delay like circuit switching; that case happens with probability 0.9996. Ignoring the low-probability cases, packet switching gives the same performance as circuit switching while allowing more than three times the number of users."}]}];
+var KEY='netquiz.v1', LECKEY='lec03';
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'{}');return d[LECKEY]||{}}catch(e){return{}}}
+function save(st){var d={};try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}d[LECKEY]=st;localStorage.setItem(KEY,JSON.stringify(d))}
+var state=load();
+function norm(s){return (s||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff ]/g,' ').replace(/\s+/g,' ').trim()}
+function setRes(i,q,r){state[i]=state[i]||[null,null,null,null];state[i][q]=r;save(state);renderScore()}
+function buildNav(){
+  var h='<p class="brand">COMPUTER NETWORKS<b>LECTURE NOTES</b></p>';
+  h+='<a class="item" href="index.html"><span class="n">&#8962;</span> Home</a>';
+  h+='<p class="grp">Lectures</p>';
+  LEC.forEach(function(l,idx){
+    var on=(idx===CUR);
+    h+='<div class="row"><a class="item '+(on?'on':'')+'" href="'+l.f+'"><span class="n">'+l.n+'</span><span>'+l.t+'</span></a><a class="q'+(on?' on':'')+'" href="'+l.q+'">Q</a></div>';
+  });
+  h+='<p class="grp">Performance</p><a class="item" href="summary.html"><span class="n">&#9679;</span> All lectures</a>';
+  document.getElementById('nav').innerHTML=h;
+}
+function buildQuiz(){
+  var h='';
+  IDEAS.forEach(function(idea,ii){
+    h+='<section class="idea" data-idea="'+ii+'"><h2><span>'+(ii+1<10?'0':'')+(ii+1)+'</span> '+idea.title+'</h2>';
+    idea.qs.forEach(function(q,qi){
+      h+='<div class="qcard" id="c-'+ii+'-'+qi+'"><p class="qtag">Q'+(qi+1)+' &middot; '+({mcq:'Multiple choice',tf:'True or false',fill:'Fill in the blank',essay:'Essay'})[q.type]+'</p><p class="qtext">'+q.q+'</p>';
+      if(q.type==='mcq'){
+        h+='<div class="opts">';
+        q.o.forEach(function(o,oi){h+='<button class="opt" data-i="'+ii+'" data-q="'+qi+'" data-o="'+oi+'">'+String.fromCharCode(65+oi)+'. '+o+'</button>'});
+        h+='</div>';
+      }else if(q.type==='tf'){
+        h+='<div class="opts"><button class="tf" data-i="'+ii+'" data-q="'+qi+'" data-o="1">True</button><button class="tf" data-i="'+ii+'" data-q="'+qi+'" data-o="0">False</button></div>';
+      }else if(q.type==='fill'){
+        h+='<div class="fillrow"><input class="fill" id="f-'+ii+'-'+qi+'" placeholder="type your answer"><button class="go" data-check="'+ii+'-'+qi+'">Check</button></div>';
+      }else{
+        h+='<textarea id="e-'+ii+'-'+qi+'" placeholder="write your answer"></textarea><div class="fillrow" style="margin-top:9px"><button class="go" data-reveal="'+ii+'-'+qi+'">Reveal model answer</button></div>';
+        h+='<div class="model" id="m-'+ii+'-'+qi+'">'+q.model+'</div>';
+        h+='<div class="selfgrade" id="g-'+ii+'-'+qi+'"><button class="go" data-self="'+ii+'-'+qi+'" data-r="right">I got it</button><button class="go ghost" data-self="'+ii+'-'+qi+'" data-r="wrong">I missed it</button></div>';
+      }
+      h+='<div class="fb" id="fb-'+ii+'-'+qi+'"></div></div>';
+    });
+    h+='</section>';
+  });
+  document.getElementById('quiz').innerHTML=h;
+}
+function showFb(ii,qi,right,why,correctText){
+  var fb=document.getElementById('fb-'+ii+'-'+qi);var c=document.getElementById('c-'+ii+'-'+qi);
+  c.classList.remove('right','wrong');c.classList.add(right?'right':'wrong');
+  fb.className='fb show '+(right?'right':'wrong');
+  fb.innerHTML='<span class="tag">'+(right?'Correct':'Not quite')+'</span>'+(correctText?' &middot; '+correctText:'')+'<div class="why">'+why+'</div>';
+}
+function renderScore(){
+  var right=0,wrong=0,ans=0;
+  IDEAS.forEach(function(idea,ii){(state[ii]||[]).forEach(function(r){if(r){ans++;if(r==='right')right++;else wrong++}})});
+  var total=IDEAS.reduce(function(a,b){return a+b.qs.length},0);
+  document.getElementById('scorebar').innerHTML=
+   '<span class="pill">Answered <b>'+ans+'</b> / '+total+'</span>'+
+   '<span class="pill ok">Right <b>'+right+'</b></span>'+
+   '<span class="pill no">Wrong <b>'+wrong+'</b></span>';
+  renderSummary(right,wrong,ans,total);
+}
+function renderSummary(right,wrong,ans,total){
+  var h='<h2>Performance summary &middot; lecture 1</h2>';
+  h+='<div class="sumgrid"><span class="pill ok">Right <b>'+right+'</b></span><span class="pill no">Wrong <b>'+wrong+'</b></span><span class="pill">Answered <b>'+ans+'</b> / '+total+'</span><span class="pill">Score <b>'+(ans?Math.round(100*right/ans):0)+'%</b></span></div>';
+  var review=[];
+  IDEAS.forEach(function(idea,ii){
+    var arr=state[ii]||[],r=0,w=0;
+    arr.forEach(function(x){if(x==='right')r++;if(x==='wrong')w++});
+    var st=w?'no':(r===idea.qs.length?'ok':'none');
+    h+='<div class="sumrow"><span>'+idea.title+'</span><span class="s '+st+'">'+(w?w+' to review':(r===idea.qs.length?'clear':'not finished'))+'</span></div>';
+    if(w)review.push(idea.title);
+  });
+  if(review.length){h+='<p class="review">Ideas to review:<ul>'+review.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></p>';}
+  h+='<p style="margin:16px 0 0"><button class="go ghost" id="reset">Reset this lecture</button></p>';
+  document.getElementById('summary').innerHTML=h;
+  var rb=document.getElementById('reset');
+  if(rb)rb.onclick=function(){state={};save(state);location.reload()};
+}
+function restoreAnswered(){
+  IDEAS.forEach(function(idea,ii){
+    idea.qs.forEach(function(q,qi){
+      var r=(state[ii]||[])[qi]; if(!r) return;
+      var card=document.getElementById('c-'+ii+'-'+qi);
+      if(q.type==='mcq'||q.type==='tf'){
+        Array.prototype.forEach.call(card.querySelectorAll('button.opt,button.tf'),function(b){
+          b.disabled=true;
+          var bo=+b.getAttribute('data-o');
+          var bc=(q.type==='mcq')?bo===q.a:((bo===1)===q.a);
+          if(bc)b.classList.add('sel','right');
+        });
+        var ct=(q.type==='mcq')?('Answer: '+String.fromCharCode(65+q.a)+'. '+q.o[q.a]):('Answer: '+(q.a?'True':'False'));
+        showFb(ii,qi,r==='right',q.why,ct);
+      } else if(q.type==='fill'){
+        showFb(ii,qi,r==='right',q.why,'Answer: '+q.a[0]);
+      } else {
+        document.getElementById('m-'+ii+'-'+qi).classList.add('show');
+        document.getElementById('g-'+ii+'-'+qi).classList.add('show');
+        showFb(ii,qi,r==='right',q.why,'');
+      }
+    });
+  });
+}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.id==='navtoggle'){document.getElementById('nav').classList.toggle('open');return}
+  if(t.classList.contains('opt')||t.classList.contains('tf')){
+    var ii=+t.getAttribute('data-i'),qi=+t.getAttribute('data-q'),oi=+t.getAttribute('data-o');
+    var q=IDEAS[ii].qs[qi];
+    var right=(q.type==='mcq')?oi===q.a:((oi===1)===q.a);
+    var card=document.getElementById('c-'+ii+'-'+qi);
+    Array.prototype.forEach.call(card.querySelectorAll('button.opt,button.tf'),function(b){
+      b.disabled=true;
+      var bo=+b.getAttribute('data-o');
+      var bc=(q.type==='mcq')?bo===q.a:((bo===1)===q.a);
+      if(bc)b.classList.add('sel','right');
+    });
+    if(!right)t.classList.add('sel','wrong');
+    var correctText=(q.type==='mcq')?('Answer: '+String.fromCharCode(65+q.a)+'. '+q.o[q.a]):('Answer: '+(q.a?'True':'False'));
+    showFb(ii,qi,right,q.why,correctText);
+    setRes(ii,qi,right?'right':'wrong');
+  }
+  if(t.hasAttribute&&t.hasAttribute('data-check')){
+    var p=t.getAttribute('data-check').split('-'),ii=+p[0],qi=+p[1];
+    var q=IDEAS[ii].qs[qi];var v=norm(document.getElementById('f-'+ii+'-'+qi).value);
+    var ok=q.a.some(function(a){return norm(a)===v})&&v.length>0;
+    showFb(ii,qi,ok,q.why,'Answer: '+q.a[0]);
+    setRes(ii,qi,ok?'right':'wrong');
+  }
+  if(t.hasAttribute&&t.hasAttribute('data-reveal')){
+    var p=t.getAttribute('data-reveal').split('-');
+    document.getElementById('m-'+p[0]+'-'+p[1]).classList.add('show');
+    document.getElementById('g-'+p[0]+'-'+p[1]).classList.add('show');
+  }
+  if(t.hasAttribute&&t.hasAttribute('data-self')){
+    var p=t.getAttribute('data-self').split('-');var r=t.getAttribute('data-r');
+    var q=IDEAS[+p[0]].qs[+p[1]];
+    showFb(+p[0],+p[1],r==='right',q.why,'');
+    setRes(+p[0],+p[1],r);
+  }
+});
+buildNav();buildQuiz();renderScore();restoreAnswered();
+</script>
+</body></html>
