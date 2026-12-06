@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 9 - Signal Encoding (2)</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span class="bar-num">LECTURE 9</span></header>
+<main>
+<h1>Signal Encoding (2)</h1>
+<p class="sub">How to compare encoding schemes, then NRZ-L, NRZ-I, Bipolar-AMI, Pseudoternary, Manchester and Differential Manchester, plus modulation rate.</p>
+<p class="meta">Lecture 9 &middot; 15 blocks &middot; 26 slides in the deck</p>
+<p class="hint">Long lines scroll sideways inside their box.</p>
+<pre class="tree">QUICK RECAP
+        │
+        ├──→ Signal encoding techniques
+        ├──→ Digital-to-Digital: encoding schemes can be used to improve decoding accuracy
+        ├──→ Digital-to-Analog
+        ├──→ Analog-to-Digital
+        └──→ Analog-to-Analog</pre>
+<pre class="tree">HOW TO COMPARE ENCODING SCHEMES
+        │
+        ├──→ SIGNAL SPECTRUM (frequency)
+        │       └──→ a good design shapes the spectrum to minimize distortion by the channel
+        ├──→ CLOCKING
+        │       └──→ synchronize transmitter and receiver, either with an external clock
+        │            or with a sync mechanism based on the signal itself
+        ├──→ ERROR DETECTION
+        │       └──→ responsibility of the data link layer, above the signaling level
+        ├──→ SIGNAL INTERFERENCE AND NOISE IMMUNITY
+        │       └──→ certain schemes perform better in the presence of noise
+        └──→ COST AND COMPLEXITY
+                ├──→ the higher the signaling rate, the greater the cost
+                └──→ some schemes need a signaling rate GREATER than the data rate</pre>
+<pre class="tree">NRZ-L
+        │
+        │ Nonreturn to Zero - Level
+        ↓
+        ├──→ Easiest way to transmit digital signals: two different voltages for 0 and 1
+        ├──→ 0 = high level (+),  1 = low level (-)
+        ├──→ Voltage level is CONSTANT during a bit interval
+        ├──→ NO TRANSITION (no return to a zero voltage level)
+        └──→ More often a negative voltage represents one value and a positive the other</pre>
+<pre class="tree">NRZ-I
+        │
+        │ Nonreturn to Zero - Inverted (invert on ones)
+        ↓
+        ├──→ Maintains a constant voltage pulse for the duration of a bit time
+        ├──→ Data are encoded as the PRESENCE OR ABSENCE of a signal transition at the
+        │    beginning of the bit time
+        ├──→ TRANSITION (low to high, high to low) = binary 1
+        ├──→ NO TRANSITION = binary 0
+        └──→ NRZ-I is an example of DIFFERENTIAL ENCODING
+                ├──→ data are represented by CHANGES rather than levels
+                └──→ detecting a transition in noise is more reliable than comparing
+                     a value to a threshold</pre>
+<pre class="tree">BIPOLAR-AMI
+        │
+        │ Alternate Mark Inversion
+        ↓
+        ├──→ Use MORE THAN TWO signal levels
+        ├──→ Binary 0 = NO line signal (idle line)
+        ├──→ Binary 1 = positive or negative pulse
+        ├──→ Binary 1 pulses ALTERNATE in polarity (that is the AMI part)
+        │
+        ├──→ DISADVANTAGE
+        │       └──→ long string of 0s causes LOSS OF SYNCHRONIZATION
+        │
+        └──→ ADVANTAGES
+                ├──→ no loss of synchronization if a long string of 1s occurs
+                └──→ easy ERROR DETECTION: a violation of pulse alternation indicates an error
+
+SIGNAL SHAPE
+        │
+        ├──→ bits   :  1    1    0    1    1    0    1    1
+        ├──→ Tx amp :  a   -a    0    a   -a    0    a   -a
+        └──→ Rx amp :  a   -a    0    a    a    0    a   -a
+                └──→ the 5th bit breaks the alternation -&gt; error visible at the receiver</pre>
+<pre class="tree">PSEUDOTERNARY
+        │
+        ├──→ Binary 1 = ABSENCE of line signal
+        ├──→ Binary 0 = ALTERNATING positive and negative pulses
+        └──→ No advantage or disadvantage over Bipolar-AMI, and each is the basis
+             of some applications</pre>
+<pre class="tree">BIPOLAR / MULTILEVEL BINARY ISSUES
+        │
+        ├──→ SYNCHRONIZATION becomes challenging with long runs of 0s or 1s
+        │    (because there are no transitions)
+        ├──→ Fix 1: INSERT ADDITIONAL BITS that force transitions
+        │       └──→ used when the data rate is low
+        └──→ Fix 2: SCRAMBLE the data
+                └──→ used when the data rate is high</pre>
+<pre class="tree">IS MULTILEVEL BINARY EFFICIENT?
+        │
+        ├──→ Not as efficient as NRZ
+        │       └──→ each signal element bears only ONE bit
+        ├──→ With a 3 level system, each element could represent log2(3) = 1.58 bits
+        ├──→ LIMITATION: the receiver must distinguish THREE levels: +A, -A, 0
+        │       └──→ as opposed to only two levels in NRZ
+        ├──→ So multilevel binary requires approximately 3 dB MORE SIGNAL POWER for the
+        │    same probability of bit error as NRZ
+        └──→ The higher the difference between levels, the less the error probability</pre>
+<pre class="tree">MANCHESTER ENCODING
+        │
+        ├──→ MID-BIT TRANSITION
+        ├──→ That transition is the CLOCKING mechanism (self-clocking)
+        └──→ DATA
+                ├──→ Low-to-high transition = 1
+                └──→ High-to-low transition = 0</pre>
+<pre class="tree">DIFFERENTIAL MANCHESTER
+        │
+        ├──→ The MID-BIT transition provides CLOCKING ONLY
+        ├──→ 0 = transition at the BEGINNING of the bit interval
+        │       └──→ i.e. TWO transitions (beginning + middle)
+        ├──→ 1 = NO transition at the beginning of the bit interval
+        │       └──→ i.e. ONE transition, in the middle only
+        └──→ Employs DIFFERENTIAL ENCODING -&gt; more reliable in the presence of noise</pre>
+<pre class="tree">BIPHASE - PROS AND CONS
+        │
+        ├──→ PROS
+        │       ├──→ SYNCHRONIZATION (self-clocking codes)
+        │       ├──→ NO DC COMPONENT
+        │       └──→ ERROR DETECTION
+        │               ├──→ absence of an expected transition indicates an error
+        │               └──→ noise must invert the signal before AND after the expected
+        │                    transition to cause an undetected error
+        │
+        └──→ CONS
+                ├──→ at least one transition per bit time, and may have two
+                ├──→ maximum modulation rate is TWICE that of NRZ
+                └──→ requires MORE BANDWIDTH</pre>
+<pre class="tree">MODULATION RATE
+        │
+        ├──→ DATA RATE (bps)
+        ├──→ Tb : bit duration, where 1/Tb is the bit rate
+        └──→ MODULATION RATE (baud) = rate at which signal elements are generated</pre>
+<pre class="tree">MANCHESTER MODULATION RATE
+        │
+        ├──→ Minimum size of a signal = a pulse of HALF the duration of a bit interval
+        └──→ Maximum modulation rate = 2 / Tb</pre>
+<pre class="tree">NORMALIZED SIGNAL TRANSITION RATE
+        │
+        └──→ Consider the AVERAGE NUMBER OF SIGNAL TRANSITIONS per bit time
+             to characterize the modulation rate</pre>
+<pre class="tree">READINGS
+        │
+        └──→ &quot;Data and Computer Communications&quot;, William Stallings, 8th ed.
+                └──→ Section 5.1</pre>
+<nav class="pager">
+<a class="prev" href="lecture-08.html">&larr; Signal Encoding</a>
+<a class="next" href="lecture-10.html">Data Link Layer (I) &rarr;</a>
+</nav>
+</main>
+</div></body></html>
