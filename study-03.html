@@ -1,0 +1,700 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study mode</title><link rel="stylesheet" href="style.css">
+<style>
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;position:sticky;top:0;background:#0d1117;padding:8px 0;z-index:5}
+.tools button,.act button{background:#151b24;color:#d8dee7;border:1px solid #222b37;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
+.tools button.on{background:#16211c;color:#7ee0a2;border-color:#2f6b4a}
+.prog{font-size:13px;color:#8b98a9;margin:4px 0 10px}
+details.card{border:1px solid #222b37;border-radius:10px;margin:0 0 12px;background:#10151c}
+details.card.ok{border-left:3px solid #7ee0a2}details.card.no{border-left:3px solid #e6c07b}
+details.card summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;color:#d8dee7}
+details.card summary .num{font-family:ui-monospace,monospace;color:#5b6878;margin-right:8px}
+details.card summary .st{float:right;font-size:12px;color:#7ee0a2}
+details.card.no summary .st{color:#e6c07b}
+details.card pre.tree{margin:0 10px 10px}
+.act{display:flex;gap:8px;padding:0 10px 12px;flex-wrap:wrap}
+.chk{margin:0 10px 10px;padding:10px;background:#0f151d;border:1px dashed #2f6b4a;border-radius:8px;font-size:13px;color:#b9c4d0}.chk button{margin-top:6px;background:#151b24;color:#7ee0a2;border:1px solid #2f6b4a;border-radius:6px;padding:5px 10px}.ans{color:#7ee0a2;font-weight:700}
+.k{color:#7ee0a2;font-weight:600;border-bottom:1px dotted #2f6b4a;cursor:pointer}
+body.test .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;text-shadow:none;user-select:none}
+.card.testing .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;user-select:none}
+details.note summary{color:#8b98a9;font-weight:400}
+</style></head><body><div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span class="bar-num">STUDY MODE</span></header><main>
+<h1>Switching</h1><p class="sub">Study mode (sample). Tap a title to open or close. Green words are the key terms. Test me hides them, tap a box to reveal it.</p>
+<div class="tools"><button id="all">Open all</button><button id="none">Close all</button><button id="tm">Test all</button><button id="rs">Reset marks</button></div>
+<div class="prog" id="prog"></div>
+<details class="card" data-i="0"><summary><span class="num">01</span> STORE-AND-FORWARD - MANY PACKETS<span class="st"></span></summary><pre class="tree">        │
+        │ P packets, N links, rate R, packet size L, no propagation delay
+        ↓
+STEP 1
+        │
+        └──→ Transmit all P packets on the first link
+                ├──→ Has to be done sequentially
+                └──→ Takes P * (<span class="k" tabindex="0">L/R</span>) seconds
+
+STEP 2
+        │
+        └──→ The last packet goes through all remaining <span class="k" tabindex="0">N-1</span> links
+                └──→ Takes (<span class="k" tabindex="0">N-1</span>) * (<span class="k" tabindex="0">L/R</span>)
+
+BY THEN
+        │
+        └──→ All previous packets would have been received
+
+<span class="k" tabindex="0">TOTAL</span>
+        │
+        └──→ [ P + (N - 1) ] * (<span class="k" tabindex="0">L/R</span>)</pre><div class="chk"><b>Quick check:</b> The last packet goes through all remaining _____ links<br><button class="shw">Show answer</button> <span class="ans" hidden>N-1</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="1"><summary><span class="num">02</span> QUEUEING DELAY AND LOSS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Each packet switch (router or simple switch) has input links and output links
+        ├──→ For each output link: an <span class="k" tabindex="0">OUTPUT BUFFER</span> (aka output queue)
+        ├──→ Packets are buffered if the link is busy
+        │
+        ├──→ <span class="k" tabindex="0">QUEUEING DELAY</span>
+        │       ├──→ Variable
+        │       └──→ Depends on the level of congestion of the network
+        │
+        └──→ <span class="k" tabindex="0">PACKET LOSS</span>
+                ├──→ Because buffer space is finite
+                └──→ Either the arriving packet or one of the queued packets is dropped
+
+<span class="k" tabindex="0">WHEN</span> IT <span class="k" tabindex="0">HAPPENS</span>
+        │
+        ├──→ Arrival rate (in bits) to the link &gt; transmission rate of the link
+        ├──→ -&gt; packets queue, wait to be transmitted on the link
+        └──→ -&gt; packets can be dropped (lost) if memory (buffer) fills up</pre><div class="chk"><b>Quick check:</b> For each output link: an _____ BUFFER (aka output queue)<br><button class="shw">Show answer</button> <span class="ans" hidden>OUTPUT</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="2"><summary><span class="num">03</span> WHICH WAY TO GO?<span class="st"></span></summary><pre class="tree">        │
+        │ Router takes a packet from an input link and forwards it to an output link
+        ↓
+<span class="k" tabindex="0">WHICH OUTPUT LINK</span>?
+        │
+        ├──→ Each end system has an IP <span class="k" tabindex="0">ADDRESS</span>
+        ├──→ Destination IP address is included in the packet <span class="k" tabindex="0">HEADER</span>
+        └──→ Router examines the destination address and indexes the <span class="k" tabindex="0">FORWARDING TABLE</span>
+             to find the outbound link</pre><div class="chk"><b>Quick check:</b> Each end system has an IP _____<br><button class="shw">Show answer</button> <span class="ans" hidden>ADDRESS</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="3"><summary><span class="num">04</span> TWO KEY FUNCTIONS OF THE NETWORK CORE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">ROUTING</span>
+        │       ├──→ Determines the route from source to destination taken by packets
+        │       └──→ E.g. shortest path routing algorithm
+        │
+        └──→ <span class="k" tabindex="0">FORWARDING</span>
+                ├──→ Move packets from the router&#x27;s input to the appropriate output link
+                ├──→ Index the forwarding table
+                └──→ (the table is set automatically by the routing algorithms)</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="4"><summary><span class="num">05</span> CIRCUIT SWITCHING<span class="st"></span></summary><pre class="tree">        │
+        │ The second fundamental approach to move data through a network
+        ↓
+<span class="k" tabindex="0">TWO APPROACHES</span>
+        │
+        ├──→ <span class="k" tabindex="0">PACKET SWITCHING</span> (e.g. in the Internet)
+        └──→ <span class="k" tabindex="0">CIRCUIT SWITCHING</span>
+
+<span class="k" tabindex="0">HOW CIRCUIT SWITCHING WORKS</span>
+        │
+        ├──→ Resources are <span class="k" tabindex="0">RESERVED</span> during the communication session
+        ├──→ Connection is established <span class="k" tabindex="0">BEFORE</span> information can be sent
+        ├──→ Switches and links on the path are reserved for that connection
+        ├──→ Guaranteed <span class="k" tabindex="0">CONSTANT</span> transmission rate
+        ├──→ Connection = <span class="k" tabindex="0">CIRCUIT</span>
+        └──→ Example: traditional telephone networks</pre><div class="chk"><b>Quick check:</b> _____ SWITCHING (e.g. in the Internet)<br><button class="shw">Show answer</button> <span class="ans" hidden>PACKET</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="5"><summary><span class="num">06</span> CIRCUIT SWITCHING - DEDICATED RESOURCES<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Each link has 4 circuits
+        ├──→ A call gets the 2nd circuit in the top link and the 1st circuit in the right link
+        ├──→ Dedicated resources: NO <span class="k" tabindex="0">SHARING</span>
+        ├──→ Circuit-like (guaranteed) performance
+        └──→ Circuit segment is <span class="k" tabindex="0">IDLE</span> if not used by the call (no sharing)</pre><div class="chk"><b>Quick check:</b> Dedicated resources: NO _____<br><button class="shw">Show answer</button> <span class="ans" hidden>SHARING</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="6"><summary><span class="num">07</span> CIRCUIT SWITCHING - EXERCISE<span class="st"></span></summary><pre class="tree">        │
+        │ Four switches A, B, C, D, with 4 circuits per link
+        ↓
+Q1  Max simultaneous connections in the network?
+        │
+        └──→ 16   (4 connections A-&gt;B, 4 A-&gt;D, 4 D-&gt;C, 4 B-&gt;C)
+
+Q2  All connections between A and C, maximum?
+        │
+        └──→ 8    (through B and through D)
+
+Q3  Four connections <span class="k" tabindex="0">A-C</span> and four <span class="k" tabindex="0">B-D</span>, all at once?
+        │
+        ├──→ <span class="k" tabindex="0">YES</span>
+        ├──→ 2 connections: A -&gt; B -&gt; C
+        ├──→ 2 connections: A -&gt; D -&gt; C
+        ├──→ 2 connections: D -&gt; A -&gt; B
+        └──→ 2 connections: D -&gt; C -&gt; B</pre><div class="chk"><b>Quick check:</b> Q3  Four connections _____ and four B-D, all at once?<br><button class="shw">Show answer</button> <span class="ans" hidden>A-C</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="7"><summary><span class="num">08</span> FDM<span class="st"></span></summary><pre class="tree">        │
+        │ Frequency Division Multiplexing
+        ↓
+        ├──→ One <span class="k" tabindex="0">FREQUENCY BAND</span> is dedicated for each connection
+        ├──→ Telephone networks
+        ├──→ FM radio stations
+        └──→ Requires sophisticated hardware to shift the signal into the
+             appropriate frequency band</pre><div class="chk"><b>Quick check:</b> One _____ BAND is dedicated for each connection<br><button class="shw">Show answer</button> <span class="ans" hidden>FREQUENCY</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="8"><summary><span class="num">09</span> TDM<span class="st"></span></summary><pre class="tree">        │
+        │ Time Division Multiplexing (normal or synchronous <span class="k" tabindex="0">TDM</span>)
+        ↓
+        ├──→ Time divided into <span class="k" tabindex="0">FRAMES</span>
+        ├──→ Frame divided into <span class="k" tabindex="0">TIME SLOTS</span>
+        └──→ One time slot in every frame is dedicated for a connection
+
+<span class="k" tabindex="0">PROBLEM</span>
+        │
+        ├──→ In <span class="k" tabindex="0">TDM</span> time slots are <span class="k" tabindex="0">WASTED</span>
+        ├──→ If a source does not have data to send, an <span class="k" tabindex="0">EMPTY SLOT</span> is sent
+        └──→ Solution: statistical or asynchronous <span class="k" tabindex="0">TDM</span></pre><div class="chk"><b>Quick check:</b> Frame divided into _____ SLOTS<br><button class="shw">Show answer</button> <span class="ans" hidden>TIME</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="9"><summary><span class="num">10</span> STATISTICAL TDM<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Used in packet-switched networks
+        ├──→ Attached devices are not all transmitting all of the time
+        ├──→ Dynamically allocate time slots ON <span class="k" tabindex="0">DEMAND</span>
+        └──→ Can support <span class="k" tabindex="0">MORE</span> devices than <span class="k" tabindex="0">TDM</span>
+
+<span class="k" tabindex="0">HOWEVER</span>
+        │
+        ├──→ Positional significance of slots is <span class="k" tabindex="0">LOST</span>
+        ├──→ Not known ahead which source&#x27;s data will be in which particular time slot
+        └──→ <span class="k" tabindex="0">ADDRESS INFORMATION</span> is required to ensure proper delivery</pre><div class="chk"><b>Quick check:</b> Dynamically allocate time slots ON _____<br><button class="shw">Show answer</button> <span class="ans" hidden>DEMAND</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="10"><summary><span class="num">11</span> CIRCUIT VS PACKET - HOW MANY USERS?<span class="st"></span></summary><pre class="tree">        │
+        │ 1 Mb/s link, each user needs 100 kb/s when active, active 10% of the time
+        ↓
+<span class="k" tabindex="0">CIRCUIT SWITCHING</span>
+        │
+        └──→ Divide the total rate by 100 kb/s
+                └──→ 10^6 / (100 * 10^3) = 10 <span class="k" tabindex="0">USERS</span>
+
+<span class="k" tabindex="0">PACKET SWITCHING</span>
+        │
+        └──→ How many users can share the same 1 Mb/s link?
+                └──→ More, because a user is only active 10% of the time</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="11"><summary><span class="num">12</span> BINOMIAL DISTRIBUTION - RECAP<span class="st"></span></summary><pre class="tree">        │
+        ├──→ n trials of an experiment
+        ├──→ Each trial is a <span class="k" tabindex="0">BERNOULLI TRIAL</span>: success or fail
+        ├──→ P(success) = p,  P(fail) = q = 1 - p
+        └──→ X = number of successes in n independent trials
+
+<span class="k" tabindex="0">FORMULA</span>
+        │
+        └──→ Pr(X = k) = C(n, k) * p^k * q^(n-k)
+                ├──→ C(n, k) = number of combinations for k successes and (n-k) failures
+                ├──→ p^k      = probability of k successes
+                └──→ q^(n-k)  = probability of n-k failures</pre><div class="chk"><b>Quick check:</b> Each trial is a _____ TRIAL: success or fail<br><button class="shw">Show answer</button> <span class="ans" hidden>BERNOULLI</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="12"><summary><span class="num">13</span> PACKET SWITCHING - THE PROBABILITY<span class="st"></span></summary><pre class="tree">        │
+        │ Same link: 1 Mb/s, 100 kb/s per active user, 10% active
+        ↓
+<span class="k" tabindex="0">SETUP</span>
+        │
+        ├──→ Total number of users n = 35
+        ├──→ Active = success, p = 0.1
+        └──→ X monitors the number of active users
+
+<span class="k" tabindex="0">QUESTION</span>
+        │
+        └──→ Pr(X &gt; 10) = Pr(X &gt;= 11) with k = 11, 12, ..., 35
+                └──→ <span class="k" tabindex="0">VERY LOW</span> probability</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="13"><summary><span class="num">14</span> WHAT THAT MEANS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ 10 or fewer active users -&gt; aggregate arrival rate &lt;= 10 * 100 kbps = 1 Mbps
+        │       └──→ packets flow without delay, like circuit switching
+        │       └──→ this case happens with probability 0.9996
+        │
+        ├──→ more than 10 active users -&gt; packets begin to queue
+        │       └──→ happens with a very low probability
+        │
+        └──→ <span class="k" tabindex="0">CONCLUSION</span>
+                ├──→ ignoring the low-probability cases, packet switching gives the same
+                │    performance as circuit switching
+                └──→ but does so while allowing <span class="k" tabindex="0">MORE THAN THREE TIMES</span> the number of users</pre><div class="chk"><b>Quick check:</b> but does so while allowing _____ THAN THREE TIMES the number of users<br><button class="shw">Show answer</button> <span class="ans" hidden>MORE</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="14"><summary><span class="num">15</span> READINGS<span class="st"></span></summary><pre class="tree">        │
+        └──→ &quot;Computer Networking: A Top Down Approach&quot;, Kurose and Ross, 7th ed.
+                └──→ Sections 1.3.1, 1.3.2</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="15"><summary><span class="num">16</span> SLIDE 2 NOTES - QUICK RECAP – PREVIOUS LECTURE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ How to connect to the internet: DSL connection or connection through
+        │     the Cable network.
+        ├──→ Hierarchical structure of the Internet at different tiers of ISPs and
+        │     how these ISPs connected together.
+        ├──→ one of the main challenges in the internet is the security threats
+        │     (virus and worms and DOS and DDOS).
+        ├──→ History: starts with a network of 4 nodes.
+        └──→ packet switching: it is a way to forward packet inside the network.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="16"><summary><span class="num">17</span> SLIDE 4 NOTES - PACKET SWITCHING: STORE-AND-FORWARD (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        └──→ Delay: from the source begins to send the first packet until the
+              destination receives the last packet.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="17"><summary><span class="num">18</span> SLIDE 6 NOTES - PACKET SWITCHING: QUEUEING DELAY AND LOSS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ we need buffers as data flows through a network, different rates of
+        │     transmission occur between routers and network transport, which can
+        │     create network congestion.
+        ├──→ Queuing delay depends on level of congestion of the network (how many
+        │     packets are already in the router buffer) and hence the queuing delay
+        │     is variable.
+        ├──→ as the buffer is finite, some packets can arrive at the router and
+        │     find it is full so Either arriving packet or one of the queued packets
+        │     are dropped
+        ├──→ (based on the replacement policy used) so packet loss happens.
+        └──→ Routers use buffers at both input and output ports to temporarily
+              store packets before they are processed or forwarded.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="18"><summary><span class="num">19</span> SLIDE 7 NOTES - PACKET SWITCHING: QUEUEING DELAY AND LOSS (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        └──→ if the total amount of data stand by node A and B at some point is
+              higher than the amount of data that the router can push into the
+              output link then, the packet will have to be queued at the output
+              link.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="19"><summary><span class="num">20</span> SLIDE 8 NOTES - PACKET SWITCHING - WHICH WAY TO GO?<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The router uses the local forwarding table to decide which output link
+        │     will be used to push the packet onto.
+        ├──→ Ip address is a logical address as it change from a network to another
+        │     (it depends on the network and the connection session).
+        ├──→ Pcs, Switch and router all have MAC address.
+        ├──→ MAC address is printed on the router&#x27;s information label.
+        ├──→ packet header contains control data (additional data/meta data as the
+        │     destination address) that helps sending the packet.
+        └──→ the actual data is called the payload in the internet jargon.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="20"><summary><span class="num">21</span> SLIDE 9 NOTES - NETWORK CORE - TWO KEY FUNCTIONS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The two most important functions that happen in the network core are
+        │     routing and forwarding (both together allow us to move the packet all
+        │     over the network to reach the destination).
+        ├──→ Routing:
+        ├──→ routing algorithms are used to automatically fill in/populated the
+        │     entries in the local forwarding table.
+        ├──→ whenever a new destination address appears, the forwarding will be
+        │     recalculated to add an entry for that address.
+        ├──→ indexing the forwarding table means checking the packet header and
+        │     then check the forwarding table to find the corresponding output link.
+        ├──→ route is the way/path from source to destination taken by packets to
+        │     reach the correct destination.
+        ├──→ What is shortest path algorithm explain with example?
+        ├──→ Let G be a weighted graph representing a highway structure. Suppose
+        │     that the weight of an edge represents the travel time. For example, to
+        │     plan monthly business trips, a salesperson wants to find the shortest
+        │     path (that is, the path with the smallest weight) from her or his city
+        │     to every other city in the graph.
+        ├──→ Dijkstra&#x27;s algorithm is an algorithm for finding the shortest paths
+        │     between nodes in a graph, which may represent, for example, road
+        │     networks.
+        ├──→ Link:
+        ├──→ https://ecomputernotes.com/data-structures/graphs/explain-shortest-
+        │     path-algorithm
+        ├──→ What is a forwarding table?
+        ├──→ These are tables that define how a frame will be forwarded out of a
+        │     given switch or router in the network. These tables work by matching
+        │     specific header fields, such as the IP destination address, and when a
+        │     match occurs, forwarding the frame to a specified egress port.
+        ├──→ routing vs forwarding tables
+        ├──→ Link:
+        ├──→ https://www.baeldung.com/cs/routing-vs-forwarding-tables
+        ├──→ What does ping tell you?
+        ├──→ What Is Ping? The ping utility relies on the Internet Control Message
+        │     Protocol (ICMP) at the internet layer of TCP/IP. Its most basic use is
+        │     to confirm network connectivity between two hosts.
+        ├──→ Ping works by sending an Internet Control Message Protocol (ICMP) Echo
+        │     Request to a specified interface on the network and waiting for a
+        │     reply. When a ping command is issued, a ping signal is sent to a
+        │     specified address.
+        ├──→ Link:
+        ├──→ https://www.techtarget.com/searchnetworking/definition/ping#:~:text=Pi
+        │     ng%20works%20by%20sending%20an,sent%20to%20a%20specified%20address.
+        ├──→ What is Shortest Path Routing?
+        ├──→ It refers to the algorithms that help to find the shortest path
+        │     between a sender and receiver for routing the data packets through the
+        │     network in terms of shortest distance, minimum cost, and minimum time.
+        ├──→ It is mainly for building a graph or subnet containing routers as
+        │     nodes and edges as communication lines connecting the nodes.
+        ├──→ Hop count is one of the parameters that is used to measure the
+        │     distance.
+        ├──→ * Hop count: It is the number that indicates how many routers are
+        │     covered. If the hop count is 6, there are 6 routers/nodes and the
+        │     edges connecting them.
+        ├──→ * Another metric is a geographic distance like kilometers.
+        ├──→ We can find the label on the arc as the function of bandwidth, average
+        │     traffic, distance, communication cost, measured delay, mean queue
+        │     length, etc.
+        ├──→ Common Shortest Path Algorithms
+        ├──→ * Dijkstra’s Algorithm
+        ├──→ * Bellman Ford’s Algorithm
+        ├──→ * Floyd Warshall’s Algorithm
+        ├──→ Dijkstra’s Algorithm
+        ├──→ The Dijkstra’s Algorithm is a greedy algorithm that is used to find
+        │     the minimum distance between a node and all other nodes in a given
+        │     graph. Here we can consider node as a router and graph as a network.
+        │     It uses weight of edge .ie, distance between the nodes to find a
+        │     minimum distance route.
+        ├──→ Link:
+        └──→ https://www.geeksforgeeks.org/shortest-path-algorithm-in-computer-
+              network/</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="21"><summary><span class="num">22</span> SLIDE 10 NOTES - CIRCUIT SWITCHING<span class="st"></span></summary><pre class="tree">        │
+        ├──→ in circuit switching, the resources (buffer, links, routers) that are
+        │     required during the communication session are reserved ahead which is
+        │     in contrast to the packet switching which has shared resources (so the
+        │     packet might have to wait and queue and can even be dropped as the
+        │     resources are shared between multiple users/multiple connections).
+        ├──→ in packet switching, there is no need for connection setup but there
+        │     is no guarantee that the packet arrive at the router will find a space
+        │     in the router to be transmitted immediately in contrast to circuit
+        │     switching as you have to set up a connection and as soon as you set it
+        │     up, you have guaranteed connection that is not shared with anyone, it
+        │     is specific for this connection.
+        ├──→ example for circuit switched network:  traditional telephone networks.
+        ├──→ what are the cons and pros of packet and circuit switching?
+        ├──→ Advantages of circuit switching:
+        ├──→ 1) Decreases the delay the user experiences before and during a call.
+        ├──→ The call will be done with a steady bandwidth (constant transmission
+        │     rate), dedicated channel, and consistent data rate.
+        ├──→ Packets are always delivered in the correct order.
+        ├──→ Disadvantages of circuit switching:
+        ├──→ Great for only voice communication
+        ├──→ Doesn’t use resources efficiently as
+        ├──→ in case the circuit remains idle (in case its ended users are ), the
+        │     reserved resources cannot be shared even if they are not used.
+        ├──→ 3) Dedicated channels for circuit switching are unavailable for any
+        │     other use
+        ├──→ 4) There is a higher cost to dedicate one channel per use
+        ├──→ Advantages of packet switching:
+        ├──→ More efficient than circuit switching
+        ├──→ Data packets are able to find the destination without the use of a
+        │     dedicated channel (by using headers that contain the source and
+        │     destination addresses)
+        ├──→ Reduces lost data packets through allowing for resending of packets
+        ├──→ More cost-effective since there is no need for a dedicated channel for
+        │     voice or data traffic
+        ├──→ Disadvantages of packet switching:
+        ├──→ each packet will be transmitted at the full link capacity but it may
+        │     need to wait (suffering from delay)or may be dropped (there is no
+        │     guarantee in which time in will be delivered).
+        ├──→ There is a lack of security for data packets during transmission (so
+        │     Protocols needed for reliable data transfer and congestion control).
+        ├──→ Important link:
+        ├──→ https://www.datto.com/library/whats-the-difference-between-circuit-vs-
+        │     packet-switching
+        ├──→ The term circuit-switched in mobile communications refers to
+        │     the switching technique used traditionally for real-time services such
+        │     as voice. With Circuit-Switched or CS, a dedicated circuit is engaged
+        │     for the entire duration of a conversation between two users.
+        ├──→ Link:
+        ├──→ https://commsbrief.com/difference-between-circuit-switched-packet-swit
+        │     ched/#:~:text=The%20term%20circuit%2Dswitched%20in,a%20conversation%20
+        │     between%20two%20users.
+        └──→ https://www.computerworld.com/article/2593382/networking-packet-
+              switched-vs-circuit-switched-networks.html</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="22"><summary><span class="num">23</span> SLIDE 11 NOTES - CIRCUIT SWITCHING<span class="st"></span></summary><pre class="tree">        │
+        ├──→ one link is divided into 4 circuits (which are 4 simultaneous
+        │     connections so each link can support 4 simultaneous connections).
+        ├──→ one circuit of the link, will get one fourth of the transmission
+        │     capacity.
+        └──→ if during the connection, the sender remains silent, the circuit
+              segment is still reserved for the connection although there is no
+              actual data send over it and it would not be able to be shared with
+              other users (inefficiency and disadvantage of circuit switching as the
+              resources cannot be shared even if they are not used).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="23"><summary><span class="num">24</span> SLIDE 12 NOTES - CIRCUIT SWITCHING (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        └──→ The switched are named A, B, C and D.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="24"><summary><span class="num">25</span> SLIDE 13 NOTES - CIRCUIT SWITCHING (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        └──→ c) Note that if we make all 4 connections from A to C through B, we
+              will block the route from D to B.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="25"><summary><span class="num">26</span> SLIDE 14 NOTES - CIRCUIT SWITCHING - FDM<span class="st"></span></summary><pre class="tree">        │
+        ├──→ 1) In physics, the term frequency refers to the number of waves that
+        │     pass a fixed point in unit time.
+        ├──→ 2) Frequency is the rate at which current changes direction per
+        │     second. It is measured in hertz (Hz), an international unit of measure
+        │     where 1 hertz is equal to 1 cycle per second. Hertz (Hz) = One hertz
+        │     is equal to one cycle per second.
+        ├──→ 3) The faster you shake the rope, the more wave signals you send, the
+        │     more ones and zeros your friend receives. That&#x27;s why higher
+        │     frequencies, which emit more cycles per second (more shakes of the
+        │     rope) than lower frequencies, are capable of transmitting data at
+        │     higher speeds.
+        ├──→ Link:
+        ├──→ https://www.britannica.com/science/frequency-physics
+        ├──→ https://www.fluke.com/en/learn/blog/electrical/what-is-frequency#:~:te
+        │     xt=Frequency%20is%20the%20rate%20at,to%20one%20cycle%20per%20second.
+        ├──→ https://cdt.org/insights/techsplanations-part-6-mobile-connectivity-
+        │     an-incomplete-explanation-of-the-radio-spectrum/#:~:text=The%20faster%
+        │     20you%20shake%20the,transmitting%20data%20at%20higher%20speeds.
+        ├──→ High frequency signals are more easily attenuated (weakened) than low
+        │     frequency signals they have more energy and travel through a medium by
+        │     vibrating it more rapidly.
+        ├──→ High-frequency waves have shorter wavelengths, which makes them more
+        │     susceptible to scattering by small obstacles or irregularities in the
+        │     medium through which they travel. This scattering can cause energy to
+        │     be redirected away from the original path, leading to greater
+        │     attenuation.
+        ├──→ Link:
+        ├──→ https://www.quora.com/Why-do-high-frequency-waves-attenuate-more-than-
+        │     low-frequency-waves#:~:text=High%20frequency%20signals%20are%20more,by
+        │     %20vibrating%20it%20more%20rapidly.
+        ├──→ https://www.quora.com/Why-do-high-frequency-waves-attenuate-more-than-
+        │     low-frequency-waves#:~:text=High%20frequency%20signals%20are%20more,by
+        │     %20vibrating%20it%20more%20rapidly.
+        ├──→ FDM and TDM are two techniques used to share a link between multiple
+        │     users.
+        ├──→ In the previous slides we saw that in circuit switching the link is
+        │     divided (which is can be done by using multiplexing (means combining
+        │     the signal for sharing) in which multiple signal is combined into one
+        │     signal to share a medium /to be sent over a shared link) into multiple
+        │     circuits/connections.
+        ├──→ Multiplexing can be done using FDM (used in telephone networks which
+        │     uses FM radio stations where each station sends  signals at a certain
+        │     frequency that’s different from a frequency of another channel).
+        ├──→ FM is short for frequency modulation, which refers to the means of
+        │     encoding the audio signal on the carrier frequency. FM full power, low
+        │     power, translator and booster stations operate in the 88 – 108 MHz
+        │     band.
+        ├──→ A frequency band is simply the range/interval of radio frequencies
+        │     used to transmit a signal over a telecom network.
+        ├──→ Link:
+        ├──→ https://www.fcc.gov/general/fm-radio#:~:text=FM%20is%20short%20for%20f
+        │     requency,the%2088%20%E2%80%93%20108%20MHz%20band.
+        ├──→ Note:
+        ├──→ In FDM: connections happen in parallel, the division happens at the
+        │     frequency not the time.
+        ├──→ multiplexing (combining the signal for sharing) means having multiple
+        │     signals that are combined into one signal to be sent over a shared
+        │     link.
+        ├──→ each station sends signals at different frequency.
+        ├──→ each user is allowed to send its data using a different frequency
+        │     band.
+        ├──→ -Mixers are widely used to shift signals from one frequency range to
+        │     another.
+        ├──→ -How does the radio spectrum work?
+        ├──→ A radio wave is an electromagnetic wave propagated by an
+        │     antenna. Radio waves have different frequencies, and by tuning
+        │     a radio receiver to a specific frequency you can pick up a specific
+        │     signal. Your FM (frequency modulated) radio can tune in to that
+        │     specific frequency and give you clear reception of that station.
+        ├──→ Spectrum includes the range of frequencies.
+        ├──→ But each wave has frequency to work in it.
+        ├──→ And each wave type works on different frequencies.
+        ├──→ Link:
+        ├──→ https://electronics.howstuffworks.com/radio-spectrum.htm
+        ├──→ Frequency is a measure of the number of cycles that are done per unit
+        │     of time and is generally measured in hertz.
+        ├──→ Wavelength is the distance between successive crests of a wave,
+        │     especially points in a sound wave or electromagnetic wave.
+        ├──→ A frequency band is an interval in the frequency domain, delimited by
+        │     a lower frequency and an upper frequency. The term may refer to a
+        │     radio band or an interval of some other spectrum.
+        ├──→ What is meant by radio spectrum?
+        ├──→ Radio spectrum is the part of the electromagnetic spectrum ranging
+        │     from 1 Hz to 3000 GHz (3 THz). Electromagnetic waves in this frequency
+        │     range, called radio waves, have become widely used in modern
+        │     technology, particularly in telecommunication.
+        ├──→ Radio waves have the longest wavelengths in the electromagnetic
+        │     spectrum.
+        ├──→ Link:
+        ├──→ https://www.transportation.gov/pnt/what-radio-spectrum
+        ├──→ Important note:
+        ├──→ Waves and electromagnetic fields are analog, meaning thay are
+        │     continuous signals capable of smooth fluctuation.
+        ├──→ An anntena is an electrical device that converts electrical signals to
+        │     electromagnetic waves and vice versa, i.e Electromagnetic waves to
+        │     Electrical signal as well.
+        ├──→ At the transimitter:
+        ├──→ The electril current cupplied to the antenna makes the electrons
+        │     viberat. These vibrations of electrons generate electromagnetic
+        │     radiation which travels as radio waves.
+        ├──→ At the receiver:
+        ├──→ When the waves arrive at the receiver atenna, they make elctrons
+        │     viberat inside it . This produces electrical current that recreates
+        │     the original signal.
+        ├──→ Link;
+        ├──→ https://testbook.com/question-answer/antenna-is-an-electrical-device-
+        │     which-converts--5ffe87e95bc3c473de4a7104#:~:text=An%20antenna%20is%20a
+        │     n%20electrical,antenna%20makes%20the%20electrons%20vibrate.
+        ├──→ Is computer a digital electronic device?
+        ├──→ A digital computer is an electronic device capable of holding large
+        │     amounts of data and of carrying out arithmetical computations and
+        │     groups of logical processes at high speed.
+        ├──→ Electronic device is an overarching term that refers to a hardware
+        │     whose function is to control the flow of electrical energy for the
+        │     purpose of processing information or controlling a system.
+        ├──→ Link:
+        ├──→ https://www.sciencedirect.com/topics/engineering/digital-computer#:~:t
+        │     ext=A%20digital%20computer%20is%20an,logical%20processes%20at%20high%2
+        │     0speed.
+        ├──→ https://study.com/learn/lesson/electronic-devices-systems-types-exampl
+        │     es.html#:~:text=independent%20or%20integrated.-
+        │     ,Electronic%20device%20is%20an%20overarching%20term%20that%20refers%20
+        │     to%20a,mobile%20devices%2C%20and%20smart%20televisions.
+        ├──→ Electric Signals are obtained from Transducers which convert physical
+        │     quantities like Pressure, Temperature or Velocity in to a Voltage or
+        │     Current signal.
+        ├──→ There are many devices to convert these into digital signals. Analog
+        │     to digital converters (ADC) produce either Parallel or Serial Digital
+        │     outputs, corresponding to the Signal input.
+        ├──→ Link:
+        ├──→ https://www.quora.com/Who-converts-an-electric-signal-to-a-digital-
+        │     signal-and-digital-signal-to-electric-signal
+        ├──→ With time division multiplexing the data for each virtual circuit is
+        │     sent down the physical circuit at a different time. The physical
+        │     circuit will switch rapidly between virtual circuits to avoid causing
+        │     undue latency. There will be headers of some sort to identify which
+        │     data belongs to which virtual circuit. The virtual circuits may be
+        │     either be fixed data rate with garuanteed delivery (e.g. a phone call)
+        │     or variable data rate with the possibility of dropping data (e.g. a
+        │     &quot;broadband&quot; internet connection).
+        ├──→ Link:
+        ├──→ https://networkengineering.stackexchange.com/questions/28007/how-does-
+        │     fdm-and-tdm-work-in-relation-to-circuit-switching#:~:text=With%20time%
+        │     20division%20multiplexing%20the,to%20avoid%20causing%20undue%20latency
+        │     .
+        └──→ Wavelength-division multiplexing (WDM) is the technique of
+              transmitting multiple channels of information through a single optical
+              fiber by sending multiple light beams of different wavelengths through
+              the fiber.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="26"><summary><span class="num">27</span> SLIDE 15 NOTES - CIRCUIT SWITCHING – TDM (NORMAL OR SYNCHRONOUS TDM<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Another type of multiplexing/sharing the link is called TDM (divide
+        │     the time whereas FDM (divide the frequency)).
+        ├──→ FDM is a comparatively an expensive multiplexing technique than the
+        │     TDM. FDM offers low efficiency because the technique is more prone to
+        │     cause interference while transmission. Whereas, TDM is highly
+        │     efficient because the chances of interference are less in its case.
+        ├──→ Link:
+        ├──→ https://circuitglobe.com/difference-between-fdm-and-tdm.html#:~:text=F
+        │     DM%20is%20a%20comparatively%20an,are%20less%20in%20its%20case.
+        ├──→ The TDM method is a more flexible technique than the FDM method. In
+        │     TDM, at a specific time, all the bandwidth is used by one user.
+        ├──→ Link:
+        ├──→ https://www.linquip.com/blog/difference-between-fdm-and-tdm/#:~:text=T
+        │     he%20TDM%20method%20is%20a,between%20communication%20channels%20occurs
+        │     %20rarely.
+        ├──→ As the signals are getting transmitted in different time slots in TDM
+        │     thus it leads to propagation delays. However, FDM does not cause a
+        │     delay in propagation.
+        ├──→ Link:
+        ├──→ https://circuitglobe.com/difference-between-fdm-and-tdm.html
+        ├──→ TDM like sharing a classroom (shared link) between multiple lectures
+        │     (multiple connections that need to share this link) occurring at
+        │     different time.
+        ├──→ time is divided into frames and each frame has a fixed duration and
+        │     divided into a number of time slots where each slot is dedicated for
+        │     different user.
+        ├──→ each user is transmitting using the whole frequency band but only
+        │     during its dedicated slot (for one second for example) in round robin
+        │     fashion.
+        └──→ In FDM an available bandwidth is divided among different users.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="27"><summary><span class="num">28</span> SLIDE 16 NOTES - CIRCUIT SWITCHING - TDM (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Why TDM is not efficient?
+        ├──→ waste time slots that are unused / a lot of slots are wasted.
+        ├──→ Note that also in FDM, if there is channel that is not in use, then it
+        │     sits idle and cannot be used by other users to increase or share
+        │     capacity.
+        ├──→ FDM and TDM are often used in tandem, to create even more channels in
+        │     a given frequency range. The common practice is to divide the channel
+        │     with FDM, so that you have a dedicated channel with a smaller
+        │     frequency range. Each of the FDM channels is then occupied by multiple
+        │     channels that are multiplexed using TDM.  Read more: Difference
+        │     Between FDM and TDM | Difference
+        │     Between http://www.differencebetween.net/technology/difference-
+        │     between-fdm-and-tdm/#ixzz7CgjryEVL
+        ├──→ Link:
+        └──→ http://www.differencebetween.net/technology/difference-between-fdm-
+              and-tdm/#:~:text=FDM%20and%20TDM%20are%20often,that%20are%20multiplexe
+              d%20using%20TDM.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="28"><summary><span class="num">29</span> SLIDE 17 NOTES - STATISTICAL TDM<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Statistical TDM is used in packet switching network.
+        ├──→ In Statistical TDM, instead of pre-assigning and fixing time slot for
+        │     a specific connection, the allocation is Dynamically and on demand.
+        ├──→ As we use the Statistical TDM, the first frame contains only data from
+        │     A and B (because these are the users that have data to send), the
+        │     second frame contains only data from C and D and then we will have the
+        │     unused capacity that can be used to accommodate more users so
+        │     Statistical TDM can support more devices than in the case when we use
+        │     normal TDM and we lost a lot of slots.
+        ├──→ WDM: When FDM is used in optical communication systems it is called
+        │     WDM.
+        ├──→ In many cases, WDM is combined with TDM.
+        ├──→ Link:
+        └──→ http://users.eecs.northwestern.edu/~rberry/ECE333/Lectures/lec21.pdf</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="29"><summary><span class="num">30</span> SLIDE 18 NOTES - STATISTICAL TDM (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ the position of the packet inside the frame doesn’t indicate anything
+        │     about the sender nor the receiver so we need to add the destination
+        │     address inside the time slot so we need an extra overhead to indicate
+        │     the destination address inside the time slot.
+        └──→ the unused capacity in statistical TDM can be used to accomodate more
+              users/more connections but in synchronous TDM empty packets are sent
+              and cann’t be shared by any other users so it is a waste .</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="30"><summary><span class="num">31</span> SLIDE 19 NOTES - CIRCUIT SWITCHING VS. PACKET SWITCHING<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Circuit switching requires resource reservation but packet switching
+        │     doesn&#x27;t require that so by using statistical TDM in packet switching
+        │     we can allow more users to use the network.
+        ├──→ we want to compare packet switching to Circuit switching, we want to
+        │     have some numbers that indicate which of those is actually better.
+        ├──→ transmission rate of the link is Mb/s.
+        └──→ In Circuit switching, the link is shared equally among all the users
+              so we have to divide the total transmission rate by the transmission
+              rate of each user (so each user gets an equal part of the link).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="31"><summary><span class="num">32</span> SLIDE 21 NOTES - CIRCUIT SWITCHING VS. PACKET SWITCHING (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        └──→ A probability distribution is a statistical function that describes
+              all the possible values and likelihoods that a random variable can
+              take within a given range.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="32"><summary><span class="num">33</span> SLIDE 22 NOTES - CIRCUIT SWITCHING VS. PACKET SWITCHING (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ we have two possible outcomes, a probability of success and a
+        │     probability of failure and the total number of users (=35) and we need
+        │     to have the probability of success or failure in the sequence of
+        │     experiment.
+        ├──→ The Bernoulli distribution represents the success or failure of a
+        │     single Bernoulli trial. The Binomial Distribution represents the
+        │     number of successes and failures in n independent Bernoulli trials for
+        │     some given value of n.
+        └──→ In the theory of probability and statistics, a Bernoulli
+              trial (or binomial trial) is a random experiment with exactly two
+              possible outcomes, &quot;success&quot; and &quot;failure&quot;, in which the probability
+              of success is the same every time the experiment is conducted.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="33"><summary><span class="num">34</span> SLIDE 23 NOTES - CIRCUIT SWITCHING VS. PACKET SWITCHING (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ In Binomial Distribution:
+        ├──→ We have some experiment and we do n trials of the exact same
+        │     experiment, each trial is called a Bernoulli trial because one
+        │     experiment on its own is create what is called a Bernoulli
+        │     distribution.
+        ├──→ The Bernoulli distribution represents the success or failure of a
+        │     single Bernoulli trial. The Binomial Distribution represents the
+        │     number of successes and failures in n independent Bernoulli trials for
+        │     some given value of n.
+        └──→ So, in Binomial Distribution, you have a series of N Bernoulli trials
+              and each trail/experiment has two possible outcomes either succeed or
+              fails.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="34"><summary><span class="num">35</span> SLIDE 24 NOTES - CIRCUIT SWITCHING VS. PACKET SWITCHING (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Random variable X will count number of successes in n independent
+        │     Bernoulli trial and we want to calculate the probability that X=K (K
+        │     successes in n trials).
+        └──→ We want to calculate k successful attempts of the experiment.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="35"><summary><span class="num">36</span> SLIDE 25 NOTES - CIRCUIT SWITCHING VS. PACKET SWITCHING (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ K identifies the number of active users.
+        ├──→ P=0.1 as the probability of user being active is 10%.
+        ├──→ The probability being around 0.0004 is very low (the probability of
+        │     having more than 10 users at the same time is very low) so we can
+        │     safely disregard this case.
+        ├──→ Link:
+        └──→ https://stattrek.com/online-calculator/binomial</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="36"><summary><span class="num">37</span> SLIDE 26 NOTES - CIRCUIT SWITCHING VS. PACKET SWITCHING (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ for 10 or fewer simultaneous users, the aggregate arrival rate doesn’t
+        │     exceed the arrival rate of the link.
+        ├──→ the probability of more than 10 active users is very low.
+        ├──→ packets will begin to queue for more than 10 simultaneous active
+        │     users.
+        ├──→ Conclusion:
+        ├──→ packet switching offers a comparable performance compared to the
+        │     circuit switching as it can accommodate more users (allow much more
+        │     users to use the system (three times the number of users allowed in
+        │     the circuit switching case)) with low probability for the need to
+        │     queuing.
+        ├──→ Because the probability of having more than 10 simultaneously active
+        │     users is minuscule (tiny small) in this example, packet switching
+        │     provides essentially the same performance as circuit switching, but
+        │     does so while allowing for more than three times the number of users.
+        └──→ In circuit switching , it can support only 10 users but in packet
+              switching it can support three times that number, 35 simultaneous
+              users with very low probability of queuing packets inside the network.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+</main></div>
+<script>
+var KEY='netstudy.v1.l03',st=JSON.parse(localStorage.getItem(KEY)||'{}');
+var cs=[].slice.call(document.querySelectorAll('details.card'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st))}
+function paint(){var ok=0,no=0;cs.forEach(function(c){var v=st[c.dataset.i];c.classList.toggle('ok',v==='ok');c.classList.toggle('no',v==='no');c.querySelector('.st').textContent=v==='ok'?'got it':(v==='no'?'review':'');if(v==='ok')ok++;if(v==='no')no++});
+document.getElementById('prog').textContent='Got it: '+ok+' / '+cs.length+'   Review: '+no}
+cs.forEach(function(c){
+ c.querySelector('.rec').onclick=function(e){e.preventDefault();c.open=true;c.classList.toggle('testing');[].forEach.call(c.querySelectorAll('.k'),function(k){k.classList.remove('show')})};
+ c.querySelector('.got').onclick=function(){st[c.dataset.i]='ok';save();paint()};
+ c.querySelector('.rev').onclick=function(){st[c.dataset.i]='no';save();paint()};
+ [].forEach.call(c.querySelectorAll('.k'),function(k){k.onclick=function(){k.classList.toggle('show')}});
+});
+document.getElementById('all').onclick=function(){cs.forEach(function(c){c.open=true})};
+document.getElementById('none').onclick=function(){cs.forEach(function(c){c.open=false})};
+document.getElementById('tm').onclick=function(){var b=document.getElementById('tm');document.body.classList.toggle('test');b.classList.toggle('on');b.textContent=document.body.classList.contains('test')?'Show all terms':'Test all';[].forEach.call(document.querySelectorAll('.k'),function(k){k.classList.remove('show')});};
+document.getElementById('rs').onclick=function(){st={};save();paint()};
+[].forEach.call(document.querySelectorAll('.shw'),function(b){b.onclick=function(){var a=b.parentNode.querySelector('.ans');a.hidden=!a.hidden}});
+paint();
+</script><script src="nav.js" data-cur="2"></script></body></html>
