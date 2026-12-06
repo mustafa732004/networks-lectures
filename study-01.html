@@ -1,0 +1,407 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study mode - Lecture 1</title><link rel="stylesheet" href="style.css">
+<style>
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;position:sticky;top:0;background:#0d1117;padding:8px 0;z-index:5}
+.tools button,.act button{background:#151b24;color:#d8dee7;border:1px solid #222b37;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
+.tools button.on{background:#16211c;color:#7ee0a2;border-color:#2f6b4a}
+.prog{font-size:13px;color:#8b98a9;margin:4px 0 10px}
+details.card{border:1px solid #222b37;border-radius:10px;margin:0 0 12px;background:#10151c}
+details.card.ok{border-left:3px solid #7ee0a2}details.card.no{border-left:3px solid #e6c07b}
+details.card summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;color:#d8dee7}
+details.card summary .num{font-family:ui-monospace,monospace;color:#5b6878;margin-right:8px}
+details.card summary .st{float:right;font-size:12px;color:#7ee0a2}
+details.card.no summary .st{color:#e6c07b}
+details.card pre.tree{margin:0 10px 10px}
+.act{display:flex;gap:8px;padding:0 10px 12px;flex-wrap:wrap}
+.k{color:#7ee0a2;font-weight:600;border-bottom:1px dotted #2f6b4a;cursor:pointer}
+body.test .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;text-shadow:none;user-select:none}
+.card.testing .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;user-select:none}
+details.note summary{color:#8b98a9;font-weight:400}
+</style></head><body><div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span class="bar-num">STUDY MODE</span></header><main>
+<h1>Networks Introduction</h1><p class="sub">Study mode (sample). Tap a title to open or close. Green words are the key terms. Test me hides them, tap a box to reveal it.</p>
+<div class="tools"><button id="all">Open all</button><button id="none">Close all</button><button id="tm">Test all</button><button id="rs">Reset marks</button></div>
+<div class="prog" id="prog"></div>
+<details class="card" data-i="0"><summary><span class="num">01</span> NETWORKS INTRODUCTION<span class="st"></span></summary><pre class="tree">        │
+        │ Lecture 1 covers
+        ↓
+<span class="k" tabindex="0">GOALS</span>
+        │
+        ├──→ Get familiar with networks
+        ├──→ Understand <span class="k" tabindex="0">MOTIVATION</span> (why networks are important)
+        ├──→ Understand <span class="k" tabindex="0">DEFINITION</span> (what is a computer network)
+        ├──→ Learn <span class="k" tabindex="0">BASIC TERMINOLOGY</span> and <span class="k" tabindex="0">COMPONENTS</span>
+        └──→ Focus on the <span class="k" tabindex="0">INTERNET</span> as an example network</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="1"><summary><span class="num">02</span> MOTIVATION<span class="st"></span></summary><pre class="tree">        │
+        │ Why are computer networks important?
+        ↓
+<span class="k" tabindex="0">DAILY LIFE INTEGRATION</span>
+        │
+        ├──→ Part of our daily lives
+        ├──→ Online lectures
+        ├──→ Smartphones
+        ├──→ Internet of Things (IoT)
+        └──→ ... (evolving applications)
+
+<span class="k" tabindex="0">ENGINEER RESPONSIBILITY</span>
+        │
+        │ As a computer science engineer you need to learn
+        ↓
+<span class="k" tabindex="0">KNOWLEDGE REQUIREMENTS</span>
+        │
+        ├──→ How networks work
+        ├──→ Their challenges
+        └──→ Contribute to solving their issues</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="2"><summary><span class="num">03</span> WHAT IS A COMPUTER NETWORK?<span class="st"></span></summary><pre class="tree">        │
+        │ Definition
+        ↓
+<span class="k" tabindex="0">BASIC NETWORK</span>
+        │
+        │ Network = two or more nodes connected by a link
+        ↓
+<span class="k" tabindex="0">NODES</span>
+        │
+        ├──→ PC
+        ├──→ Smartphone
+        ├──→ Switch
+        └──→ Router
+<span class="k" tabindex="0">LINKS</span>
+        │
+        ├──→ Cable
+        └──→ Wireless medium</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="3"><summary><span class="num">04</span> COMPUTER NETWORK (cont&#x27;d)<span class="st"></span></summary><pre class="tree">        │
+        │ Extended definition
+        ↓
+<span class="k" tabindex="0">INTERCONNECTED NETWORKS</span>
+        │
+        └──→ Network = two or more networks connected by two or more nodes</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="4"><summary><span class="num">05</span> WHAT ARE COMPUTER NETWORKS USED FOR?<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">SHARING RESOURCES</span>
+        │       ├──→ Printers
+        │       └──→ Scanners
+        │
+        └──→ <span class="k" tabindex="0">TRANSFERRING FILES</span>
+                └──→ jpg, mp3, any data ...</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="5"><summary><span class="num">06</span> NETWORK COMPONENTS - DEVICES<span class="st"></span></summary><pre class="tree">        │
+        │ Devices connected by a network
+        ↓
+<span class="k" tabindex="0">HOSTS</span> = <span class="k" tabindex="0">END SYSTEMS</span>
+        │
+        ├──→ PC, smartphone, laptop, watches, ...
+        └──→ Running network applications
+
+<span class="k" tabindex="0">PACKET SWITCHES</span>
+        │
+        │ forward packets (chunks of data)
+        ↓
+<span class="k" tabindex="0">SWITCHES</span>
+        │
+        └──→ Connect computers within a network
+<span class="k" tabindex="0">ROUTERS</span>
+        │
+        └──→ Connect multiple networks together</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="6"><summary><span class="num">07</span> NETWORK COMPONENTS - LINKS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">GUIDED MEDIA</span>
+        │       ├──→ Coaxial cable (used e.g. in cable TV)
+        │       ├──→ Fiber optic cables (Internet overseas links)
+        │       └──→ Twisted pair copper wire (Ethernet)
+        │
+        └──→ <span class="k" tabindex="0">UNGUIDED MEDIA</span>
+                └──→ Radio spectrum (used e.g. in WiFi and satellite)</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="7"><summary><span class="num">08</span> NETWORK COMPONENTS - OPTIONS FOR CONNECTIONS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">DIRECT CONNECTIVITY</span>
+        │       ├──→ Point-to-Point (<span class="k" tabindex="0">PPP</span>)
+        │       └──→ Direct connection between two devices
+        │
+        └──→ <span class="k" tabindex="0">MULTIACCESS TOPOLOGY</span>
+                ├──→ Multiple Access
+                ├──→ Multiple sending and receiving nodes
+                ├──→ Connected to the same channel
+                └──→ E.g. <span class="k" tabindex="0">LAN</span> in a building</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="8"><summary><span class="num">09</span> OPTIONS FOR CONNECTIONS (cont&#x27;d)<span class="st"></span></summary><pre class="tree">        │
+        └──→ <span class="k" tabindex="0">INDIRECT CONNECTIVITY</span>
+                │
+                ├──→ <span class="k" tabindex="0">SWITCHED</span>
+                │       └──→ Devices are connected through one or more Switches
+                │
+                └──→ <span class="k" tabindex="0">INTERNETWORK</span>
+                        └──→ Collection of individual networks connected by routers</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="9"><summary><span class="num">10</span> NETWORK ARCHITECTURES<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">CLIENT-SERVER NETWORKS</span>
+        │       ├──→ One or more central computers (= server) manage shared resources
+        │       └──→ Most common in the Internet
+        │
+        └──→ <span class="k" tabindex="0">PEER-TO-PEER</span> (<span class="k" tabindex="0">P2P</span>) <span class="k" tabindex="0">NETWORKS</span>
+                ├──→ Shared resources are available to all devices
+                ├──→ Each computer acts as both client and server
+                └──→ Most common in home networks</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="10"><summary><span class="num">11</span> MAIN NETWORK TYPES<span class="st"></span></summary><pre class="tree">        │
+        │ Classification based on geographic span
+        ↓
+<span class="k" tabindex="0">NETWORK TYPES</span>
+        │
+        ├──→ <span class="k" tabindex="0">LOCAL AREA NETWORK</span> (<span class="k" tabindex="0">LAN</span>)
+        │       └──→ In a building or across multiple buildings in close proximity (school, business, ...)
+        │
+        ├──→ <span class="k" tabindex="0">WIDE AREA NETWORK</span> (<span class="k" tabindex="0">WAN</span>)
+        │       └──→ Groups of LANs interconnected over long distances
+        │
+        └──→ <span class="k" tabindex="0">OTHER TYPES</span>
+                ├──→ Metropolitan Area Network (<span class="k" tabindex="0">MAN</span>)
+                ├──→ Campus Area Network (<span class="k" tabindex="0">CAN</span>)
+                └──→ Personal Area Network (<span class="k" tabindex="0">PAN</span>)
+
+<span class="k" tabindex="0">SIZE ORDER</span>
+        │
+        └──→ <span class="k" tabindex="0">WAN</span> &gt; <span class="k" tabindex="0">MAN</span> &gt; <span class="k" tabindex="0">CAN</span> &gt; <span class="k" tabindex="0">LAN</span> &gt; <span class="k" tabindex="0">PAN</span></pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="11"><summary><span class="num">12</span> A CLOSER LOOK AT NETWORK STRUCTURE<span class="st"></span></summary><pre class="tree">        │
+        ↓
+<span class="k" tabindex="0">NETWORK EDGE</span>
+        │
+        ├──→ <span class="k" tabindex="0">HOSTS</span>: clients and servers
+        └──→ Servers often in data centers</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="12"><summary><span class="num">13</span> NETWORK EDGE (cont&#x27;d)<span class="st"></span></summary><pre class="tree">        │
+        │ Hosts send packets of data
+        ↓
+<span class="k" tabindex="0">PACKETIZATION</span>
+        │
+        ├──→ Takes application message
+        ├──→ Breaks into smaller chunks, known as <span class="k" tabindex="0">PACKETS</span>, of length L bits
+        └──→ Transmits packet into access network at transmission rate R
+
+<span class="k" tabindex="0">LINK CAPACITY</span>
+        │
+        ├──→ Link transmission rate R
+        ├──→ aka link capacity
+        └──→ aka link bandwidth
+
+<span class="k" tabindex="0">PACKET TRANSMISSION TIME</span>
+        │
+        └──→ time needed to transmit L-bit packet into link = L(bits) / R(bits/sec)</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="13"><summary><span class="num">14</span> ACCESS NETWORKS<span class="st"></span></summary><pre class="tree">        │
+        │ The network that physically connects an end system to the first router
+        ↓
+<span class="k" tabindex="0">EXAMPLES</span>
+        │
+        ├──→ Residential access network
+        ├──→ Institutional access network
+        └──→ Mobile access network</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="14"><summary><span class="num">15</span> RESIDENTIAL ACCESS NETWORK<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Wireless access point (54 Mbps)
+        ├──→ Router, firewall, <span class="k" tabindex="0">NAT</span>
+        ├──→ Wired Ethernet (1 Gbps)
+        ├──→ Cable or <span class="k" tabindex="0">DSL</span> modem
+        └──→ to/from headend or central office
+
+<span class="k" tabindex="0">WIDE AREA WIRELESS ACCESS NETWORK</span>
+        │
+        └──→ Connects to Internet</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="15"><summary><span class="num">16</span> THE INTERNET<span class="st"></span></summary><pre class="tree">        │
+        │ What is the Internet?
+        ↓
+<span class="k" tabindex="0">NETWORK</span> OF <span class="k" tabindex="0">NETWORKS</span>
+        │
+        ├──→ End systems connect into the Internet via an access Internet Service Provider (<span class="k" tabindex="0">ISP</span>)
+        └──→ Access ISPs themselves must be connected</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="16"><summary><span class="num">17</span> THE INTERNET - SERVICE VIEW<span class="st"></span></summary><pre class="tree">        │
+        └──→ The Internet is an infrastructure that provides services to applications:
+                ├──→ Web
+                ├──→ VoIP
+                ├──→ Email
+                ├──→ Games
+                ├──→ E-commerce
+                └──→ Social nets, ...</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="17"><summary><span class="num">18</span> COMMUNICATION IN THE INTERNET<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Computers communicate using 0&#x27;s and 1&#x27;s
+        ├──→ The same goes for networks
+        └──→ How are 0&#x27;s and 1&#x27;s transmitted in a network?
+                └──→ That&#x27;s what <span class="k" tabindex="0">PROTOCOLS</span> are there for</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="18"><summary><span class="num">19</span> WHAT IS A PROTOCOL?<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">HUMAN PROTOCOL</span>
+        │       ├──→ &quot;What&#x27;s the time?&quot;
+        │       ├──→ &quot;I have a question&quot;
+        │       ├──→ Introductions
+        │       ├──→ ... specific messages sent
+        │       └──→ ... specific actions taken on receipt or on other events
+        │
+        └──→ <span class="k" tabindex="0">COMPUTER NETWORK PROTOCOL</span>
+                └──→ Machines instead of humans, same idea: format, order, actions
+
+<span class="k" tabindex="0">DEFINITION</span>
+        │
+        └──→ &quot;A protocol defines the <span class="k" tabindex="0">FORMAT</span> and the <span class="k" tabindex="0">ORDER</span> of messages exchanged
+             between two or more communicating entities, as well as the <span class="k" tabindex="0">ACTIONS</span>
+             taken on the transmission and/or receipt of a message or other event.&quot;</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="19"><summary><span class="num">20</span> READINGS<span class="st"></span></summary><pre class="tree">        │
+        └──→ &quot;Computer Networking: A Top Down Approach&quot;, Kurose and Ross, 7th ed.
+                └──→ Sections 1.1 and 1.2</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="20"><summary><span class="num">21</span> SLIDE 1 NOTES - LECTURE 1<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Important note:
+        ├──→ Network vs. Internetwork:
+        ├──→ The difference between the two is that a network could be defined as a
+        │     group of locally connected computers (Eg: Computers connected in an
+        │     office buliding); whereas, An internetwork is a collection of
+        │     individual networks, connected by intermediate networking devices,
+        │     that functions as a single large network.
+        ├──→ Link:
+        └──→ https://www.quora.com/What-is-the-difference-between-a-network-and-an-
+              internetwork#:~:text=%C2%B7%208y-
+              ,The%20difference%20between%20the%20two%20is%20that%20a%20network%20co
+              uld,as%20a%20single%20large%20network.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="21"><summary><span class="num">22</span> SLIDE 3 NOTES - 2. MOTIVATION<span class="st"></span></summary><pre class="tree">        │
+        ├──→ ubiquities The Internet of Things (IoT) describes the network of
+        │     physical objects—“things”—that are embedded with sensors, software,
+        │     and other technologies for the purpose of connecting and exchanging
+        │     data with other devices and systems over the internet. These devices
+        │     range from ordinary household objects to sophisticated industrial
+        │     tools.
+        ├──→ Link:
+        └──→ https://www.oracle.com/eg/internet-of-things/what-is-iot/</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="22"><summary><span class="num">23</span> SLIDE 5 NOTES - 3. WHAT IS A COMPUTER NETWORK? (CONT’)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ More general definition than the one in the previous slide.
+        └──→ A network is a connection of networks (so we can have two or more
+              networks and these networks are connected by two or more nodes).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="23"><summary><span class="num">24</span> SLIDE 6 NOTES - WHAT ARE COMPUTER NETWORKS USED FOR?<span class="st"></span></summary><pre class="tree">        │
+        └──→ or video conferencing.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="24"><summary><span class="num">25</span> SLIDE 7 NOTES - 4. NETWORK COMPONENTS - DEVICES<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Called hosts as they host application (as zoom application) that they
+        │     need to connect.
+        ├──→ Called end systems as they lie at the end of the network (not inside
+        │     the network).
+        └──→ Forward packets= deliver it to other network or to other node.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="25"><summary><span class="num">26</span> SLIDE 8 NOTES - 4. NETWORK COMPONENTS - LINKS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Is a telephone cable the same as a Ethernet cable?
+        ├──→ Ethernet and telephone cables look fairly similar and it is not
+        │     uncommon to get the two mixed up. The key difference between the two
+        │     is the size of the plastic connectors on the ends of the cable.
+        │     Telephones use an RJ11/RJ12 connector whereas Ethernet uses RJ45.
+        │     RJ11/RJ12 only uses 4-6 pins whereas RJ45 uses 8 pins.
+        ├──→ Terrestrial radio’s only advantage is that it’s still in the dashboard
+        │     of every car sold. (Though some electric cars, such as Tesla’s, come
+        │     without AM radio.)
+        ├──→ A satellite dish is a dish-shaped type of parabolic antenna designed
+        │     to receive or transmit information by radio waves to or from a
+        │     communication satellite.
+        ├──→ In terrestrial radio broadcasting the radio waves are broadcast by a
+        │     land-based radio station, while in satellite radio the radio waves are
+        │     broadcast by a satellite in Earth orbit. To receive the content the
+        │     listener must have a broadcast radio receiver (radio).
+        ├──→ Link:
+        ├──→ https://en.wikipedia.org/wiki/Radio_broadcasting#:~:text=In%20terrestr
+        │     ial%20radio%20broadcasting%20the,broadcast%20radio%20receiver%20(radio
+        │     ).
+        ├──→ Satellite internet is a common technology in rural areas where homes
+        │     don’t have access to other broadband internet options such as cable,
+        │     fiber optics or DSL connections. Although satellite internet provides
+        │     a slower connection, it’s available in 50 states.
+        ├──→ Satellite internet comes with a high monthly internet cost. It costs
+        │     more than cable, fiber or DSL. Starlight announced they’re raising the
+        │     price of its satellite dish to $599.
+        ├──→ Link:
+        └──→ https://www.forbes.com/home-improvement/internet/what-is-satellite-int
+              ernet/#:~:text=Satellite%20internet%20is%20a%20common,it&#x27;s%20available
+              %20in%2050%20states.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="26"><summary><span class="num">27</span> SLIDE 9 NOTES - 4 . NETWORK COMPONENTS - OPTIONS FOR CONNECTIONS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ T-connector used in multiple access topology
+        ├──→ Link:
+        └──→ https://www.nakivo.com/blog/types-of-network-topology-explained/</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="27"><summary><span class="num">28</span> SLIDE 13 NOTES - 6 . MAIN NETWORK TYPES<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The size of the network.
+        ├──→ LAN can be wired or wireless (WLAN or wireless LAN when you connect
+        │     your laptop wirelessly so it is still limited in geographic span
+        │     across multiple buildings).
+        ├──→ What is the Metropolitan Area Network?
+        └──→ A metropolitan area network (MAN) is a computer network that connects
+              computers within a metropolitan area, which could be a single large
+              city, multiple cities and towns, or any given large area with multiple
+              buildings.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="28"><summary><span class="num">29</span> SLIDE 14 NOTES - 7. A CLOSER LOOK AT NETWORK STRUCTURE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ network edge: devices that are at the end of the network.
+        ├──→ All data centers are essentially buildings that provides space, power
+        │     and cooling for network infrastructure.
+        ├──→ These hosts can be either clients like your pc, your smartphone and
+        │     can be also servers and usually servers are often in data centers.
+        └──→ (at home, you have devices that need to connect)</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="29"><summary><span class="num">30</span> SLIDE 15 NOTES - 7. A CLOSER LOOK AT NETWORK STRUCTURE (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ end systems at the network edge, send packages.
+        ├──→ Access network: the network that allows the host to connect to the
+        │     internet.
+        └──→ Transmission rate: the number of bits that can be pushed onto the link
+              in one second.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="30"><summary><span class="num">31</span> SLIDE 16 NOTES - 7. A CLOSER LOOK AT NETWORK STRUCTURE (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ your home network is your access network because it’s the network that
+        │     allows you to connect to connect to the internet and allows you to
+        │     connect to the first router.
+        ├──→ Access network: the network that allows the host to connect to the
+        │     internet.
+        ├──→ Access network: the network that allows the end system to have access
+        │     to the network.
+        └──→ Access network: the first network that connects the end system to the
+              first router.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="31"><summary><span class="num">32</span> SLIDE 17 NOTES - 7. A CLOSER LOOK AT NETWORK STRUCTURE (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Wireless devices: smartphone and labtop, computer and some other home
+        │     appliance (fridge) which are all end systems and all these are
+        │     connected via an access point and a router and a modem to a serive
+        │     provier (ISP).
+        ├──→ Wireless access point is used to connect wireless devices to the wired
+        │     network (allow the wireless devices to connect to the wired network),
+        │     it extents the capability of the router by adding wireless capability.
+        ├──→ Router is the one that connects you to the ISP.
+        ├──→ Modem (modeluate and demodulate) converts from digital data to analog
+        │     signal.
+        ├──→ A firewall is a network security device designed to monitor, filter,
+        │     and control incoming and outgoing network traffic based on
+        │     predetermined security rules.
+        ├──→ Link:
+        ├──→ https://www.fortinet.com/resources/cyberglossary/firewall#:~:text=A%20
+        │     firewall%20is%20a%20network,network%20and%20untrusted%20external%20net
+        │     works.
+        ├──→ On the physical link, it is analog electromagnetic wave.
+        └──→ inside the device, it is deigital only zeros and one.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="32"><summary><span class="num">33</span> SLIDE 18 NOTES - 7. A CLOSER LOOK AT NETWORK STRUCTURE (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ This is the network you use when you access the internet from your
+        │     smart phone or smart car or broadband usb modem.
+        └──→ The isp here is you cellular provider.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="33"><summary><span class="num">34</span> SLIDE 20 NOTES - 8. THE INTERNET (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Why we look to the internet as a service as it consists of an
+        │     infrastructure (all the fiber optics links, all devices and all
+        │     switches and all these infrastructure provide service to application
+        │     than run on your device).
+        └──→ Zoom, Skype and Whatsapp applications use VOIP technology.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="34"><summary><span class="num">35</span> SLIDE 22 NOTES - 8.THE INTERNET (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ when you want to ask someone the time, first you have greetings back
+        │     and forth and then you ask whether the person knows the time or not
+        │     and then the person replies, this is the typical senario?!!
+        ├──→ Simiraly, computer networks should have a similar protocol that allows
+        │     them to connect (to send and receive data).
+        └──→ for example, we have a pc and a server and the pc needs to access some
+              webpage so first of all, we need to set up a connection between the pc
+              and the server so, the pc send a TCP connection set up request (asks
+              for a tcp connection), the server replies back to the pc and send a
+              TCP connection reply (based on that, this is equivelent to the
+              greetings in our human protocol) afterwards, the pc send HTTP get
+              request message (asking for a specific webpage) so the pc asks the
+              server to send this specific page, finally, the server send the file
+              and when the pc receives the file and can see the webpage with all its
+              images and text.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="35"><summary><span class="num">36</span> SLIDE 23 NOTES - 8. THE INTERNET (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        └──→ The protocol control the flow of messages inside the network.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+</main></div>
+<script>
+var KEY='netstudy.v1.l1',st=JSON.parse(localStorage.getItem(KEY)||'{}');
+var cs=[].slice.call(document.querySelectorAll('details.card'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st))}
+function paint(){var ok=0,no=0;cs.forEach(function(c){var v=st[c.dataset.i];c.classList.toggle('ok',v==='ok');c.classList.toggle('no',v==='no');c.querySelector('.st').textContent=v==='ok'?'got it':(v==='no'?'review':'');if(v==='ok')ok++;if(v==='no')no++});
+document.getElementById('prog').textContent='Got it: '+ok+' / '+cs.length+'   Review: '+no}
+cs.forEach(function(c){
+ c.querySelector('.rec').onclick=function(e){e.preventDefault();c.open=true;c.classList.toggle('testing');[].forEach.call(c.querySelectorAll('.k'),function(k){k.classList.remove('show')})};
+ c.querySelector('.got').onclick=function(){st[c.dataset.i]='ok';save();paint()};
+ c.querySelector('.rev').onclick=function(){st[c.dataset.i]='no';save();paint()};
+ [].forEach.call(c.querySelectorAll('.k'),function(k){k.onclick=function(){k.classList.toggle('show')}});
+});
+document.getElementById('all').onclick=function(){cs.forEach(function(c){c.open=true})};
+document.getElementById('none').onclick=function(){cs.forEach(function(c){c.open=false})};
+document.getElementById('tm').onclick=function(){var b=document.getElementById('tm');document.body.classList.toggle('test');b.classList.toggle('on');b.textContent=document.body.classList.contains('test')?'Show all terms':'Test all';[].forEach.call(document.querySelectorAll('.k'),function(k){k.classList.remove('show')});};
+document.getElementById('rs').onclick=function(){st={};save();paint()};
+paint();
+</script><script src="nav.js" data-cur="0"></script></body></html>
