@@ -146,6 +146,356 @@ SIGNAL SHAPE
         │
         └──→ &quot;Data and Computer Communications&quot;, William Stallings, 8th ed.
                 └──→ Section 5.1</pre>
+<p class="hint">SPEAKER NOTES from the deck, slide by slide (the text the lecturer wrote under each slide).</p>
+<pre class="tree">SLIDE 3 NOTES - DIGITAL-TO-DIGITAL ENCODING SCHEMES
+        │
+        ├──→ In unipolar, both Zeros and ones are represented by positive voltage
+        │     or by negative voltage.
+        └──→ RZ (Return to Zero) – This is a type of Unipolar scheme where bit 0 is
+              represented by the zero voltage and bit 1 by the positive voltage.</pre>
+<pre class="tree">SLIDE 5 NOTES - DIGITAL-TO-DIGITAL ENCODING SCHEMES
+        │
+        ├──→ The signal spectrum describes a signal&#x27;s magnitude and phase
+        │     characteristics as a function of frequency.
+        ├──→ The magnitude describes the strength of each frequency in the signal.
+        ├──→ The phase describes the sine/cosine phase of each frequency.
+        ├──→ Link:
+        ├──→ https://www.sciencedirect.com/topics/engineering/signal-amplitude#:~:t
+        │     ext=The%20most%20simple%20one%20considers,current%20or%20Volts%20for%2
+        │     0voltage.
+        ├──→ https://www.britannica.com/science/amplitude-physics
+        ├──→ https://support.huawei.com/enterprise/en/doc/EDOC1000113315/c3242b10/p
+        │     ower-and-signal-strength
+        ├──→ Order of magnitude:
+        ├──→ Link:
+        ├──→ https://en.wikipedia.org/wiki/Order_of_magnitude#:~:text=Order%20of%20
+        │     magnitude%20is%20a,of%2010%20of%20each%20other.
+        ├──→ Now, it’s a law of physics that for a constant amplitude of a wave,
+        │     the energy content increases with frequency.
+        ├──→ Link:
+        ├──→ https://www.reddit.com/r/audiophile/comments/1d18jn6/power_vs_frequenc
+        │     y_question/?rdt=46871
+        ├──→ How to implement the synchronization between transmitter and receiver?
+        ├──→ Answer (having two techniques to implement the synchronization ):
+        ├──→ having an external clock that will be sent as a separate signal so we
+        │     need to send the encoded signal (that encodes the actual data) and the
+        │     clock signal which is an extra overhead (so if we have some encoding
+        │     scheme that includes clocking as a separate signal that is not good).
+        └──→ there are other techniques that include the synchronization implicitly
+              inside the sent signal elements which is good because we are doing two
+              things in one (reduce the overhead).</pre>
+<pre class="tree">SLIDE 6 NOTES - DIGITAL-TO-DIGITAL ENCODING SCHEMES
+        │
+        └──→ The short answer is that &quot;Interference&quot; is in-band (same / close
+              frequencies and possibly signaling), &quot;Noise&quot; is out-of-band.</pre>
+<pre class="tree">SLIDE 8 NOTES - NONRETURN TO ZERO - LEVEL (NRZ-L)
+        │
+        ├──→ NRZ-L: the voltage level for each bit is constant so, zero is
+        │     represented as high voltage and one is represented as low voltage.
+        ├──→ no return to a zero voltage level: as it is either positive or
+        │     negative voltage.
+        ├──→ How is negative voltage generated?
+        ├──→ To convert positive voltage to negative voltage, we can use regulator
+        │     circuitry that also stores energy. Capacitors and inductors are basic
+        │     electronic components that can store energy, and both can be used to
+        │     generate negative voltages.
+        ├──→ Link:
+        └──→ https://www.allaboutcircuits.com/technical-articles/can-voltage-be-
+              negative-understanding-negative-voltage/#:~:text=To%20convert%20positi
+              ve%20voltage%20to,used%20to%20generate%20negative%20voltages.</pre>
+<pre class="tree">SLIDE 10 NOTES - NONRETURN TO ZERO - INVERTED (NRZ-I)
+        │
+        ├──→ here we assume that the signal starts at negative voltage.
+        ├──→ NRZ-I: for the zero, we don’t have a transition at the beginning but
+        │     for the one we have a transition (one sometimes gets positive voltage
+        │     and sometimes gets negative voltage as it is differential which means
+        │     it encodes the change of the signal rather than a fixed value for each
+        │     binary value).
+        └──→ so one and zero may have different values depending on their position
+              in the bit string.</pre>
+<pre class="tree">SLIDE 12 NOTES - BIPOLAR-AMI
+        │
+        ├──→ In Bipolar-AMI, zero is represented by idle voltage (no voltage) and
+        │     one is represented by either positive or negative (alternating
+        │     positive and negative voltage) so it will keep alternating depending
+        │     on what the value of the previous one was.
+        ├──→ What is the disadvantage of the Bipolar-AMI  encoding technique?
+        └──→ Answer: if we have a long string of 0s this will be represented by
+              just no line signal for a long time which causes loss of
+              synchronization because there is no change in the signal you can
+              synchronize at the sender and the receiver and you cannot distinguish
+              between that a dead line (a dead signal) and long string of 0s.</pre>
+<pre class="tree">SLIDE 13 NOTES - BIPOLAR-AMI (CONT’D)
+        │
+        ├──→ No loss of synchronization if a long string of 1s occurs as one will
+        │     alternate (the signal continue alternating so there will be no loss of
+        │     synchronization).
+        ├──→ Even if two consecutive ones have flipped, it will detect the error.
+        ├──→ the amplitude is the voltage.
+        └──→ Note that it can detected error but it cannot do error correction.</pre>
+<pre class="tree">SLIDE 15 NOTES - PSEUDOTERNARY
+        │
+        └──→ Pseudoternary: swapping between zeros and ones in the Bipolar-AMI
+              scheme, one is represented by idle voltage (no voltage) and zero is
+              represented by either positive or negative (alternating positive and
+              negative voltage) so it will keep alternating depending on what the
+              value of the previous zero was.</pre>
+<pre class="tree">SLIDE 16 NOTES - BIPOLAR/MULTILEVEL BINARY ISSUES
+        │
+        ├──→ Bipolar techniques (Bipolar-AMI and Pseudoternary) are also called
+        │     Multilevel techniques/Multilevel Binary.
+        ├──→ Why Synchronization becomes challenging with long runs of 0’s or 1’s
+        │     in the Bipolar techniques?
+        ├──→ Answer:
+        ├──→ long string of zeros will be idle for the Bipolar AMI technique.
+        ├──→ long string of ones will be idle for the Pseudoternary technique.
+        ├──→ and both will cause loss of synchronization as there is no transitions
+        │     in the signal.
+        ├──→ How to solve the loss of Synchronization becomes in the Bipolar
+        │     techniques?
+        ├──→ Answer:
+        ├──→ enforce a signal transition as follows:
+        ├──→ first solution: Can insert additional bits (enforces a single one
+        │     after 8 zeros or enforces a single zero after 8 ones) that force
+        │     transitions (used when data rate is low) but if the data rate is high,
+        │     this solution will create an overhead.
+        └──→ second solution: Scramble data, by swapping the data bits to create a
+              new string that will create transitions inside the signal so the
+              synchronization will not be lost (used when data rate is high).</pre>
+<pre class="tree">SLIDE 17 NOTES - BIPOLAR/MULTILEVEL BINARY ISSUES (CONT’D)
+        │
+        ├──→ the number of levels can be increased to represent more data
+        │     combination, if we have two levels only, we can represent two values
+        │     (two bits, we have two options either a zero or one, each level can
+        │     either represent a zero or represent a one, signal level carries one
+        │     bit only but if we have more levels, we can represent each two bits
+        │     using one level).
+        ├──→ so, theoretically, if we increasing the number of levels for the
+        │     Bipolar technique, this means that we should be able to represent more
+        │     bits using one level but what happened is that we only, each signal
+        │     element encodes only one bit.
+        ├──→ if we looked at a three level system, theoretically log23 = 1.58 bits
+        │     not an integer but theoretically this means we are wasting some
+        │     bandwidth.
+        ├──→ looking at it in a different way, for the Bipolar AMI, because we have
+        │     three levels, this means that the receiver has to distinguish now
+        │     between three levels instead of two levels as in NRZ.
+        ├──→ In order to have the same bit error probability for the system with
+        │     more levels, we have to increase the power of the signal to increase
+        │     the distance between levels because the higher the difference between
+        │     levels of the scheme then, the noise won’t be able to affect the
+        │     signal as much such that it creates an error so the error probability
+        │     drops.
+        ├──→ Does increasing frequency increase voltage?
+        ├──→ The Electromagnetic Induction article shows that the higher the
+        │     frequency, the greater AC voltage and signal induced in the conductor.
+        ├──→ Link:
+        ├──→ https://support.radiodetection.com/hc/en-
+        │     gb/articles/115005573206-Effects-of-AC-Frequency#:~:text=The%20Electro
+        │     magnetic%20Induction%20article%20shows,signal%20induced%20in%20the%20c
+        │     onductor.
+        ├──→ As we know, as frequencies becomes higher, bandwidth becomes higher.
+        │     And, according to channel capacity theorem, channel capacity increases
+        │     with higher bandwidth. Also, energy is directly proportional to
+        │     frequency(E=hf). So, if frequency increases, signals possesses higher
+        │     energy and can travel far.
+        ├──→ Link:
+        ├──→ https://dsp.stackexchange.com/questions/28846/why-is-moving-towards-
+        │     higher-frequencies-so-important-in-frequency-spectrum#:~:text=As%20we%
+        │     20know%2C%20as%20frequencies,energy%20and%20can%20travel%20far.
+        ├──→ important Link:
+        └──→ https://electronics.stackexchange.com/questions/171320/does-
+              increasing-the-amplitude-of-a-signal-also-increase-the-data-rate</pre>
+<pre class="tree">SLIDE 19 NOTES - MANCHESTER ENCODING
+        │
+        ├──→ Unlike the previous schemes we discussed, we have a mid bit transition
+        │     meaning that if we look at one bit there is a transition at the middle
+        │     and this is mainly used as a clocking mechanism.
+        ├──→ How the data is encoded in this technique?
+        ├──→ Manchester: zero is represented as a specific transition from high
+        │     voltage to low voltage and one is represented by the opposite
+        │     transition (specific transition) from the low voltage in the middle of
+        │     the bit interval.
+        └──→ the mid bit transition is meant for clocking only.</pre>
+<pre class="tree">SLIDE 21 NOTES - DIFFERENTIAL MANCHESTER ENCODING
+        │
+        ├──→ Assume the most recent signal was high.
+        ├──→ Differential Manchester: it works on the change of the signal rather
+        │     than a fixed value for each binary value, first suppose we have a
+        │     positive voltage in the most preceding signal, any zero will revert
+        │     the current voltage at the start of the bit interval and then it will
+        │     go again to the opposite in the middle but for one, we only have one
+        │     transition but because it is deferential, one differentiate depending
+        │     on the previous value.
+        ├──→ * any zero will revert the current voltage and go the opposite in the
+        │     middle (suppose the start is positive).
+        ├──→ * any one will start as the current voltage and go the opposite in the
+        │     middle.
+        ├──→ in the differential Manchester we are able to differentiate between
+        │     zeros and ones based on the signal changes once (for the one) or twice
+        │     (for the zero).
+        ├──→ Why differential encoding techniques is more reliable?
+        ├──→ Answer:
+        ├──→ because it is differential, similar to any differential techniques, it
+        │     is better when we have noise, it is more reliable in the presence of
+        │     noise because detecting change is better than detecting an absolute
+        │     value.
+        ├──→ As detecting the change is better than detecting the absolute value.
+        ├──→ At the normal manchester technique, we have a specific value that
+        │     encodes the zero which is high to low (so look at high to low, this
+        │     will be zero regardless of where we are in the signal, all zeros have
+        │     a high to low transition and there is only one transition in the
+        │     middle) and all ones have a low to high transition (constant
+        │     transition way for each bit).
+        ├──→ Differential manchester is similar to NRZ-I, as it doesnot encode a
+        │     specific value for each bit instead, it is encoded as a change and
+        │     thats why it is named differential.
+        └──→ in Differential manchester, the mid-bit transition still available and
+              it is only for clocking.</pre>
+<pre class="tree">SLIDE 22 NOTES - SLIDES ARE BASED ON THOSE PROVIDED BY THE AUTHORS 
+        │
+        ├──→ Why Manchester and Differential Manchester are called self-clocking
+        │     codes?
+        ├──→ Answer:
+        ├──→ Because, the synchronization is built in into the signal itself by
+        │     using the mid bit transition so there is no need for a separate signal
+        │     for clocking (which is a good thing).
+        ├──→ Manchester and differential machester donot include any DC components.
+        ├──→ both impose error detection as if we know that some transitions must
+        │     happen if, these transition are missing then, this give us some
+        │     indication that some error has happen in the signal while it was
+        │     transimitted and for the noise to invert the signal in such a way for
+        │     us not to be able to detect the error, the noise must invert the
+        │     signal before and after the expected transition to cause an error
+        │     thats not detected and this have a very lower probability of occurance
+        │     (if we need to change multiple sequential bits, this has a lower
+        │     probability than only changing one bit so Manchester and differential
+        │     Manchester are more robust to errors (give us hint if error occured or
+        │     not).
+        ├──→ Remember, more signal rate requires more bandwidth but if we look at
+        │     the Manchester techniques, we see that at some times, it might even
+        │     require two transitions per bit so this means that we have a higher
+        │     signaling rate (as we include the data and the clock the signal has to
+        │     change alot much more than the manchester (we have an extra change for
+        │     the differential manchester) even the manchester itself includes
+        │     higher signaling rate than the other techniques) but it comes at the
+        │     cost of needing higher signals rate.
+        ├──→ we can achieve using these Biphase techniques a modulation rate as
+        │     twice as much as NRZ so this require more bandwidth.
+        ├──→ Modulation rate=signaling rate and it is calculated in baud.
+        ├──→ Important note:
+        ├──→ More transitions imply more bandwidth consumed.
+        ├──→ Link:
+        ├──→ https://electronics.stackexchange.com/questions/672513/why-do-more-
+        │     transitions-imply-more-bandwidth-consumed
+        ├──→ Does bandwidth depend on frequency?
+        ├──→ So the maximum bandwidth that signal could have is 200KHz. If the
+        │     signal were at 100MHz, the maximum bandwidth it could have is 200MHz.
+        │     Bandwidth is the difference between two frequency points. There are
+        │     100 MHz of bandwidth between 400 and 500 MHz.
+        ├──→ Simplistically, 1MHz is 1Mbps.
+        ├──→ Link:
+        ├──→ https://www.quora.com/What-is-the-relation-between-bandwidth-and-frequ
+        │     ency#:~:text=So%20the%20maximum%20bandwidth%20that,it%20could%20have%2
+        │     0is%20200MHz.&amp;text=Bandwidth%20is%20the%20difference%20between,between
+        │     %20400%20and%20500%20MHz.
+        └──→ https://www.quora.com/How-do-I-convert-bandwidth-MHz-to-Mbps</pre>
+<pre class="tree">SLIDE 23 NOTES - MODULATION RATE
+        │
+        ├──→ Assume that we have a string of ones transimitted at data rate called
+        │     Tb=1 MBPS so each bit will have time=1/Tb so each bit will have a time
+        │     for 1microsecond (one bit is sent in 1microsecond).
+        ├──→ if we look at the modulation rate for NRZI and for the machester
+        │     technique, for NRZI will keep changing, will keep inverting the signal
+        │     for each one from low to high and from high to low so it will change
+        │     at the same rate the data is transimitted but the normal manchester
+        │     will have a tranistion in the middle of the bit and one is encoded as
+        │     a transition from low to high so during this 1microsecond in which a
+        │     bit is sent, the normal manchester will have to change twice so the
+        │     modulation rate is as twice as the NRZI (the rate at which the signal
+        │     elements are generated) that why the manchester require more
+        │     bandwidth.
+        ├──→ As the data rate= Tb, each bit will have a time that equals 1/ Tb .
+        ├──→ If Tb=1 mega/second then the bit time=1/Tb second=1/mega second=10-6
+        │     second =1 microsecond
+        ├──→ from the example it is obvious that the signal rate (modulation rate)
+        │     of the Manchester technique is as twice as the NRZ and that’s why the
+        │     Manchester requires more bandwidth.
+        └──→ the Biphase technique needs modulation rate that as twice as the NRZ
+              (the signal changes as the rate as the data is transmitted) which
+              requires more bandwidth.</pre>
+<pre class="tree">SLIDE 24 NOTES - MODULATION RATE (CONT’D)
+        │
+        ├──→ Modulation rate=signaling rate
+        └──→ In manchester, we have a maximum modulation rate thats equal to 2/Tb
+              which is twice as much as NRZI.</pre>
+<pre class="tree">SLIDE 25 NOTES - MODULATION RATE (CONT’D)
+        │
+        ├──→ we can analyze the modlation rate for these techniques even more, we
+        │     will look at three cases, the minimum possible for each technique, the
+        │     maximum possible for each technique and the specific case of
+        │     alternating ones and zeros and for each case, we will look at the
+        │     different encoding schemes and see the average number of signal
+        │     transition per bit time for these case.
+        ├──→ Above is an example for the minimum possible and the maximum possible
+        │     and a specific case for alternating ones and zeros to know the average
+        │     number of signal transitions per bit time.
+        ├──→ 1) -NRZ-L: both for all zeros or all ones, we will not have any
+        │     transitions at the signal because all zeros will have positive voltage
+        │     and all ones will have negative voltage so this will incur zero
+        │     transitions (this is the minimum signal transitions that we can
+        │     achieve using the NRZ-L).
+        ├──→ The maximum is when we alternating one and zero so the signal level
+        │     will keep changing from positive to negative and from negative to
+        │     positive so will have an average of one signal transition per bit
+        │     time.
+        ├──→ NRZ-L: if we have alternating ones and zeros so the signal level will
+        │     keep changing from positive to negative to positive to negative so,
+        │     the average number of signal transitions per bit time=the maximum=1.
+        ├──→ 2)  NRZ-I, the minimum number of signal transitions per bit time=0
+        │     which is in the case where we have all zeros as for zero there is no
+        │     inversion so there will not be any transitions at the signal and this
+        │     will incur an average of zero signal transition per bit time.
+        ├──→ NRZ-I, the maximum number of signal transitions per bit time=1 which
+        │     is in the case where we have all ones as we invert each one so we will
+        │     have one inversion per bit time.
+        ├──→ NRZ-I, if the sting is “10101010”, we will have an have an average of
+        │     half signal transition per bit time because each one will cause a
+        │     transition but for the zero it will remain so the signal will change
+        │     at half the rate.
+        ├──→ 3) -Bipolar–AMI, encodes zero as an idle signal so, there will not be
+        │     any changes in the signal which gives us an average of zero signal
+        │     transitions.
+        ├──→ Bipolar–AMI, if we have all ones, the signal will keep alternating so
+        │     we will have a signal transition for each bit, this will be a maximum
+        │     of 1.
+        ├──→ Bipolar–AMI, if the string is “10101010”, the first one will be
+        │     positive and then the zero will be idle and the next one will be
+        │     negative so there will be one change for each bit so this is the same
+        │     as the maximum case.
+        ├──→ 4) -Pseudoternary, the same the Bipolar–AMI but the cases are inverted
+        │     as in the Pseudoternary, the ones are represented as an idle signal
+        │     and zeros are represented using alternating positive and negative
+        │     signals so the same statistics apply for this one is well.
+        ├──→ 5) -Manchester, if we have the string is “10101010”,the minimum
+        │     transition will be one transition per bit as one is Low-to-high
+        │     transition and zero is high-to-low transition so there will be
+        │     transition in the middle of the bit so the average for each one is one
+        │     transition so the average for all of them will be one transition.
+        ├──→ Manchester, the maximum happens when we have a string of all ones or
+        │     all zeros as for example if we have all zeros string, zero has to
+        │     transit from high to low so if we have two consecutive zeros, the next
+        │     zero will have to go back to high in order to be able to go back to
+        │     low this cause an average of two signal transition per bit time.
+        ├──→ 6) -Differential Manchester, the minimum happens when we have all ones
+        │     as it does not create an extra transition for ones, it creates an
+        │     extra transition at the beginning of the zero so for a string of all
+        │     ones, the minimum happens and =1 and for a string of all zeros (each
+        │     zero has to transit at the beginning and at the middle so we will have
+        │     for each bit two transitions which gives us an average of 2 signal
+        │     transitions per bit time), the maximum happens and =2.
+        └──→ Differential Manchester, if we have the sting is “10101010”, zero
+              incurs two transitions and one incurs one transition so (1+2)/2=1.5.</pre>
 <nav class="pager">
 <a class="prev" href="lecture-08.html">&larr; Signal Encoding</a>
 <a class="next" href="lecture-10.html">Data Link Layer (I) &rarr;</a>
