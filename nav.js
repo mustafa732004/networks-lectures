@@ -12,7 +12,7 @@ var css='#navtoggle{position:fixed;top:10px;left:10px;z-index:40;display:none;ba
 '@media(max-width:820px){#navtoggle{display:block}#sidenav{transform:translateX(-100%);transition:transform .2s;width:82vw;max-width:300px}#sidenav.open{transform:none;box-shadow:0 0 40px #000}.wrap{padding-top:44px}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var h='<p class="brand">COMPUTER NETWORKS<b>LECTURE NOTES</b></p><div class="row"><a class="item'+(cur==='home'?' on':'')+'" href="index.html"><span class="n">&#8962;</span> Home</a></div><p class="grp">Lectures (notes and Q)</p>';
-LEC.forEach(function(l,i){h+='<div class="row"><a class="item'+(cur===String(i)?' on':'')+'" href="'+l[2]+'"><span class="n">'+l[0]+'</span><span>'+l[1]+'</span></a><a class="q" href="'+l[3]+'">Q</a></div>';});
+LEC.forEach(function(l,i){h+='<div class="row"><a class="item'+(cur===String(i)?' on':'')+'" href="'+l[2]+'"><span class="n">'+l[0]+'</span><span>'+l[1]+'</span></a><a class="q" href="'+l[3].replace('quiz','study')+'">S</a><a class="q" href="'+l[3]+'">Q</a></div>';});
 h+='<p class="grp">Performance</p><div class="row"><a class="item" href="summary.html"><span class="n">&#9679;</span> All lectures</a></div>';
 var nav=document.createElement('aside');nav.id='sidenav';nav.innerHTML=h;
 var b=document.createElement('button');b.id='navtoggle';b.setAttribute('aria-label','Menu');b.innerHTML='&#9776;';
