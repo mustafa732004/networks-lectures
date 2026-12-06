@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 1 - Questions</title>
+<style>
+:root{--bg:#0d1117;--panel:#151b24;--line:#222b37;--fg:#d8dee7;--dim:#8b98a9;--faint:#5b6878;--accent:#7ee0a2;--bad:#ef7d7d;--warn:#e6c07b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+#navtoggle{position:fixed;top:10px;left:10px;z-index:40;display:none;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:16px}
+aside{position:fixed;top:0;left:0;bottom:0;width:250px;overflow-y:auto;background:#0b0f15;border-right:1px solid var(--line);padding:18px 14px 40px}
+aside .brand{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 4px}
+aside .brand b{display:block;color:var(--fg);font-size:13px;letter-spacing:.06em;margin-top:3px}
+aside .grp{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#3f4a57;margin:20px 0 8px}
+aside a.item{display:flex;gap:8px;align-items:baseline;padding:7px 6px;border-radius:7px;text-decoration:none;font-size:13px;color:var(--dim)}
+aside a.item:hover{background:#131a23;color:var(--fg)}
+aside a.item.on{background:#16211c;color:var(--accent)}
+aside a.item .n{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#46525f;min-width:16px}
+aside a.item .q{margin-left:auto;font-size:10px;letter-spacing:.08em;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#6f7d8d}
+aside a.item.on .q{color:var(--accent);border-color:#2f6b4a}
+main{margin-left:250px;padding:0 20px 80px;max-width:900px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line)}
+.bar a{color:var(--accent);text-decoration:none}
+h1{font-size:27px;line-height:1.15;margin:28px 0 6px;font-weight:650}
+.sub{color:var(--dim);margin:0 0 18px;font-size:15px}
+.scorebar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--dim)}
+.pill b{color:var(--fg)}
+.pill.ok b{color:var(--accent)} .pill.no b{color:var(--bad)}
+.idea{margin:0 0 30px}
+.idea h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0c2;margin:0 0 4px;font-weight:600}
+.idea h2 span{color:#3f4a57}
+.qcard{background:var(--panel);border:1px solid var(--line);border-left:2px solid #2b3a33;border-radius:9px;padding:14px 16px;margin:0 0 10px}
+.qcard.right{border-left-color:var(--accent)}
+.qcard.wrong{border-left-color:var(--bad)}
+.qtag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#55616f;margin:0 0 6px}
+.qtext{font-size:15px;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:7px}
+button.opt,button.tf{text-align:left;background:#101720;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:9px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+button.opt:hover,button.tf:hover{border-color:#33414f}
+button.opt.sel.right,button.tf.sel.right{border-color:var(--accent);background:#14211a}
+button.opt.sel.wrong,button.tf.sel.wrong{border-color:var(--bad);background:#241618}
+button.opt:disabled,button.tf:disabled{cursor:default;opacity:.9}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+input.fill{flex:1;min-width:180px;background:#101720;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:9px 12px;font-size:14px;font-family:inherit}
+textarea{width:100%;min-height:70px;background:#101720;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:10px 12px;font-size:14px;font-family:inherit;resize:vertical}
+button.go{background:#1b2733;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:9px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+button.go:hover{border-color:#3a4a5a}
+button.go.ghost{background:transparent;color:var(--dim)}
+.fb{margin-top:11px;font-size:13px;display:none}
+.fb.show{display:block}
+.fb .tag{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.fb.right .tag{color:var(--accent)} .fb.wrong .tag{color:var(--bad)}
+.fb .why{color:var(--dim);margin-top:5px}
+.model{background:#101720;border:1px dashed #2c3a48;border-radius:7px;padding:10px 12px;margin-top:10px;font-size:13.5px;color:#c3cedb;display:none}
+.model.show{display:block}
+.selfgrade{display:flex;gap:8px;margin-top:10px;display:none}
+.selfgrade.show{display:flex}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:34px}
+.summary h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0c2;margin:0 0 12px}
+.sumgrid{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.sumrow{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px solid #1a222c}
+.sumrow .s{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.sumrow .s.ok{color:var(--accent)} .sumrow .s.no{color:var(--bad)} .sumrow .s.none{color:#46525f}
+.review{font-size:13.5px;color:var(--warn);margin:12px 0 0}
+.review ul{margin:6px 0 0;padding-left:18px;color:var(--dim)}
+.foot{color:#4e5a68;font-size:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:820px){
+  #navtoggle{display:block}
+  aside{transform:translateX(-100%);transition:transform .2s;z-index:30;width:82vw;max-width:300px}
+  aside.open{transform:none;box-shadow:0 0 40px #000}
+  main{margin-left:0;padding:0 14px 70px}
+  h1{font-size:23px;margin-top:56px}
+  .bar{padding-top:56px;border-top:none}
+}
+</style>
+</head>
+<body>
+<button id="navtoggle" aria-label="Menu">&#9776;</button>
+<aside id="nav"></aside>
+<main>
+  <header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span id="barRight">LECTURE 1 &middot; QUESTIONS</span></header>
+  <h1>Networks Introduction</h1>
+  <p class="sub">Four questions per idea: multiple choice, true or false, fill in the blank, and essay. Answer first, then reveal.</p>
+  <div class="scorebar" id="scorebar"></div>
+  <div id="quiz"></div>
+  <section class="summary" id="summary"></section>
+  <p class="foot">Questions are built only from Lecture 1 of the deck. Scores are saved in this browser.</p>
+</main>
+<script>
+var LEC=[
+ {n:'01',t:'Networks Introduction',f:'lecture-01.html',q:'quiz-01.html'},
+ {n:'02',t:'The Internet',f:'lecture-02.html',q:'quiz-02.html'},
+ {n:'03',t:'Switching',f:'lecture-03.html',q:'quiz-03.html'},
+ {n:'04',t:'Layered Network Architecture',f:'lecture-04.html',q:'quiz-04.html'},
+ {n:'05',t:'TCP/IP Network Architecture',f:'lecture-05.html',q:'quiz-05.html'},
+ {n:'06',t:'Network Performance Metrics',f:'lecture-06.html',q:'quiz-06.html'},
+ {n:'08',t:'Signal Encoding',f:'lecture-08.html',q:'quiz-08.html'},
+ {n:'09',t:'Signal Encoding (2)',f:'lecture-09.html',q:'quiz-09.html'},
+ {n:'09',t:'Data Link Layer (I)',f:'lecture-10.html',q:'quiz-10.html'}
+];
+var IDEAS=[
+{id:'i1',title:'GOALS AND MOTIVATION',qs:[
+ {type:'mcq',q:'Which of these is one of the goals of Lecture 1?',o:['Learn to configure routers','Understand what a computer network is','Write network applications','Design a new protocol'],a:1,why:'The goals are: get familiar with networks, motivation, definition, basic terminology and components, and focus on the Internet as an example.'},
+ {type:'tf',q:'The lecture uses the Internet as an example of a computer network.',a:true,why:'That is the last goal: focus on the INTERNET as an example network.'},
+ {type:'fill',q:'As a computer science engineer you need to learn how networks work, their __________, and contribute to solving their issues.',a:['challenges','challenge'],why:'The slide says: how networks work, their challenges, and hopefully contribute to solving some of their issues.'},
+ {type:'essay',q:'Why does the lecture say a computer science engineer must learn about networks?',model:'Because networks are part of daily life (online lectures, smartphones, IoT, and evolving applications). As an engineer you need to know how they work, what their challenges are, and contribute to solving their issues.'}
+]},
+{id:'i2',title:'WHAT IS A COMPUTER NETWORK',qs:[
+ {type:'mcq',q:'How is a network defined in the lecture?',o:['Two or more links connected by a node','Two or more nodes connected by a link','A set of applications running on one host','A router with several cables'],a:1,why:'Network = two or more nodes connected by a link.'},
+ {type:'tf',q:'A node can be a PC, a smartphone, a switch or a router.',a:true,why:'The slide lists PC, smartphone, switch and router as nodes.'},
+ {type:'fill',q:'Network = two or more __________ connected by a link.',a:['nodes','node'],why:'The definition is built on nodes and links.'},
+ {type:'essay',q:'Give the extended definition of a computer network, with one example of a node and one of a link.',model:'A network is two or more networks connected by two or more nodes. A node can be a PC, smartphone, switch or router; a link can be a cable or a wireless medium.'}
+]},
+{id:'i3',title:'WHAT NETWORKS ARE USED FOR',qs:[
+ {type:'mcq',q:'Which two uses of computer networks does the lecture give?',o:['Routing and forwarding','Sharing resources and transferring files','Encoding and modulation','Billing and monitoring'],a:1,why:'The slide gives sharing resources (printers, scanners) and transferring files (jpg, mp3, any data).'},
+ {type:'tf',q:'Printers and scanners are examples of shared resources.',a:true,why:'They are the two examples under SHARING RESOURCES.'},
+ {type:'fill',q:'Transferring files: jpg, mp3, __________ data ...',a:['any'],why:'The slide says jpg, mp3, any data.'},
+ {type:'essay',q:'Name the two main uses of computer networks and give one example of each.',model:'Sharing resources (printers, scanners) and transferring files (jpg, mp3, any data).'}
+]},
+{id:'i4',title:'NETWORK COMPONENTS - DEVICES',qs:[
+ {type:'mcq',q:'Which device connects multiple networks together?',o:['Switch','Router','Host','Access point'],a:1,why:'Switches connect computers within a network; routers connect multiple networks together.'},
+ {type:'tf',q:'Hosts are also called end systems and they run network applications.',a:true,why:'Hosts = end systems, running network applications.'},
+ {type:'fill',q:'Packet switches forward __________ (chunks of data).',a:['packets','packet'],why:'Packet switches forward packets, the chunks of data.'},
+ {type:'essay',q:'Distinguish hosts, switches and routers.',model:'Hosts (end systems) are the devices running network applications, such as PCs, smartphones, laptops and watches. Switches connect computers within a network. Routers connect multiple networks together. Both switches and routers are packet switches that forward packets.'}
+]},
+{id:'i5',title:'NETWORK COMPONENTS - LINKS',qs:[
+ {type:'mcq',q:'Which of these is an UNGUIDED medium?',o:['Coaxial cable','Fiber optic cable','Twisted pair copper wire','Radio spectrum'],a:3,why:'Guided media are coaxial cable, fiber optic and twisted pair. Radio spectrum (WiFi, satellite) is unguided.'},
+ {type:'tf',q:'Twisted pair copper wire is the guided medium used in Ethernet.',a:true,why:'The slide lists twisted pair copper wire: Ethernet.'},
+ {type:'fill',q:'Fiber optic cables are used for Internet __________ links.',a:['overseas','oversea'],why:'The slide says fiber optic cables: Internet overseas links.'},
+ {type:'essay',q:'Compare guided and unguided media, with one example of each and where it is used.',model:'Guided media carry the signal along a physical path: coaxial cable (cable TV), fiber optic (Internet overseas links), twisted pair copper (Ethernet). Unguided media do not: radio spectrum, used in WiFi and satellite.'}
+]},
+{id:'i6',title:'OPTIONS FOR CONNECTIONS',qs:[
+ {type:'mcq',q:'Several sending and receiving nodes connected to the same channel is called:',o:['Point-to-point','Multiple access','Internetwork','Circuit switching'],a:1,why:'Multiple access: multiple sending and receiving nodes connected to the same channel, e.g. a LAN in a building.'},
+ {type:'tf',q:'Point-to-Point (PPP) is a direct connection between two devices.',a:true,why:'PPP is the example given for direct connectivity.'},
+ {type:'fill',q:'An __________ is a collection of individual networks connected by routers.',a:['internetwork'],why:'Indirect connectivity has two forms: switched and internetwork.'},
+ {type:'essay',q:'Explain direct versus indirect connectivity, naming the two forms of each.',model:'Direct connectivity: point-to-point (PPP), a direct connection between two devices, and multiple access, several nodes on the same channel (a LAN in a building). Indirect connectivity: switched, where devices connect through one or more switches, and internetwork, a collection of individual networks connected by routers.'}
+]},
+{id:'i7',title:'NETWORK ARCHITECTURES',qs:[
+ {type:'mcq',q:'In which architecture does each computer act as both client and server?',o:['Client-server','Peer-to-peer','Internetwork','Multiple access'],a:1,why:'In P2P, shared resources are available to all devices and each computer acts as both client and server; it is most common in home networks.'},
+ {type:'tf',q:'Client-server is the most common architecture in the Internet.',a:true,why:'The slide says client-server is most common in the Internet; P2P is most common in home networks.'},
+ {type:'fill',q:'In a client-server network, one or more central computers (= __________) manage shared resources.',a:['server','servers'],why:'The central computer is the server.'},
+ {type:'essay',q:'Compare client-server and peer-to-peer networks, and say where each is most common.',model:'Client-server: one or more central computers (servers) manage shared resources, most common in the Internet. P2P: shared resources are available to all devices and each computer acts as both client and server, most common in home networks.'}
+]},
+{id:'i8',title:'MAIN NETWORK TYPES',qs:[
+ {type:'mcq',q:'Which type is a group of LANs interconnected over long distances?',o:['LAN','PAN','WAN','CAN'],a:2,why:'WAN = groups of LANs interconnected over long distances.'},
+ {type:'tf',q:'The size order from largest to smallest is WAN > MAN > CAN > LAN > PAN.',a:true,why:'That is the size order on the slide.'},
+ {type:'fill',q:'A __________ Area Network covers a building or several buildings in close proximity, like a school or a business.',a:['local','lan'],why:'LAN: in a building or across multiple buildings in close proximity.'},
+ {type:'essay',q:'Classify networks by geographic span, giving the full size order.',model:'Classification is by geographic span: LAN (a building or nearby buildings), WAN (groups of LANs over long distances), and other types MAN, CAN, PAN. Size order: WAN > MAN > CAN > LAN > PAN.'}
+]},
+{id:'i9',title:'NETWORK STRUCTURE AND ACCESS',qs:[
+ {type:'mcq',q:'What is an access network?',o:['The network that physically connects an end system to the first router','The mesh of routers in the core','The servers inside a data center','The link between two routers'],a:0,why:'That is the definition on the slide; examples are residential, institutional and mobile access networks.'},
+ {type:'tf',q:'Link transmission rate R is also called link capacity or link bandwidth.',a:true,why:'The slide gives all three names for R.'},
+ {type:'fill',q:'Packetization breaks an application message into packets of length __________ bits.',a:['l'],why:'Packets of length L bits, transmitted into the access network at rate R.'},
+ {type:'essay',q:'Describe what a host does at the network edge when it sends data, and name the three examples of access networks.',model:'The host takes the application message, breaks it into packets of length L bits, and transmits each packet into the access network at transmission rate R. Examples of access networks: residential, institutional and mobile.'}
+]},
+{id:'i10',title:'THE INTERNET AND PROTOCOLS',qs:[
+ {type:'mcq',q:'Which view says the Internet is an infrastructure that provides services to applications?',o:['The nuts-and-bolts view','The service view','The protocol view','The edge view'],a:1,why:'The service view: Web, VoIP, email, games, e-commerce, social nets.'},
+ {type:'tf',q:'Access ISPs themselves must be connected to each other.',a:true,why:'End systems reach the Internet through an access ISP, and access ISPs must themselves be connected.'},
+ {type:'fill',q:'A protocol defines the __________ and the order of messages exchanged between two or more communicating entities.',a:['format'],why:'Format and order of messages, plus the actions taken on transmission and receipt.'},
+ {type:'essay',q:'Define a protocol in the lecture words and give one human-protocol example.',model:'A protocol defines the format and the order of messages exchanged between two or more communicating entities, as well as the actions taken on the transmission and/or receipt of a message or other event. A human example: asking "what is the time?", or an introduction.'}
+]}
+];
+var KEY='netquiz.v1', LECKEY='lec01';
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'{}');return d[LECKEY]||{}}catch(e){return{}}}
+function save(st){var d={};try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}d[LECKEY]=st;localStorage.setItem(KEY,JSON.stringify(d))}
+var state=load();
+function norm(s){return (s||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff ]/g,' ').replace(/\s+/g,' ').trim()}
+function setRes(i,q,r){state[i]=state[i]||[null,null,null,null];state[i][q]=r;save(state);renderScore()}
+function buildNav(){
+  var h='<p class="brand">COMPUTER NETWORKS<b>LECTURE NOTES</b></p>';
+  h+='<a class="item" href="index.html"><span class="n">&#8962;</span> Home</a>';
+  h+='<p class="grp">Lectures</p>';
+  LEC.forEach(function(l,idx){
+    var on=(idx===0);
+    h+='<a class="item '+(on?'on':'')+'" href="'+l.f+'"><span class="n">'+l.n+'</span><span>'+l.t+'</span><span class="q">Q</span></a>';
+  });
+  h+='<p class="grp">Performance</p><a class="item" href="summary.html"><span class="n">&#9679;</span> All lectures</a>';
+  document.getElementById('nav').innerHTML=h;
+}
+function buildQuiz(){
+  var h='';
+  IDEAS.forEach(function(idea,ii){
+    h+='<section class="idea" data-idea="'+ii+'"><h2><span>'+(ii+1<10?'0':'')+(ii+1)+'</span> '+idea.title+'</h2>';
+    idea.qs.forEach(function(q,qi){
+      h+='<div class="qcard" id="c-'+ii+'-'+qi+'"><p class="qtag">Q'+(qi+1)+' &middot; '+({mcq:'Multiple choice',tf:'True or false',fill:'Fill in the blank',essay:'Essay'})[q.type]+'</p><p class="qtext">'+q.q+'</p>';
+      if(q.type==='mcq'){
+        h+='<div class="opts">';
+        q.o.forEach(function(o,oi){h+='<button class="opt" data-i="'+ii+'" data-q="'+qi+'" data-o="'+oi+'">'+String.fromCharCode(65+oi)+'. '+o+'</button>'});
+        h+='</div>';
+      }else if(q.type==='tf'){
+        h+='<div class="opts"><button class="tf" data-i="'+ii+'" data-q="'+qi+'" data-o="1">True</button><button class="tf" data-i="'+ii+'" data-q="'+qi+'" data-o="0">False</button></div>';
+      }else if(q.type==='fill'){
+        h+='<div class="fillrow"><input class="fill" id="f-'+ii+'-'+qi+'" placeholder="type your answer"><button class="go" data-check="'+ii+'-'+qi+'">Check</button></div>';
+      }else{
+        h+='<textarea id="e-'+ii+'-'+qi+'" placeholder="write your answer"></textarea><div class="fillrow" style="margin-top:9px"><button class="go" data-reveal="'+ii+'-'+qi+'">Reveal model answer</button></div>';
+        h+='<div class="model" id="m-'+ii+'-'+qi+'">'+q.model+'</div>';
+        h+='<div class="selfgrade" id="g-'+ii+'-'+qi+'"><button class="go" data-self="'+ii+'-'+qi+'" data-r="right">I got it</button><button class="go ghost" data-self="'+ii+'-'+qi+'" data-r="wrong">I missed it</button></div>';
+      }
+      h+='<div class="fb" id="fb-'+ii+'-'+qi+'"></div></div>';
+    });
+    h+='</section>';
+  });
+  document.getElementById('quiz').innerHTML=h;
+}
+function showFb(ii,qi,right,why,correctText){
+  var fb=document.getElementById('fb-'+ii+'-'+qi);var c=document.getElementById('c-'+ii+'-'+qi);
+  c.classList.remove('right','wrong');c.classList.add(right?'right':'wrong');
+  fb.className='fb show '+(right?'right':'wrong');
+  fb.innerHTML='<span class="tag">'+(right?'Correct':'Not quite')+'</span>'+(correctText?' &middot; '+correctText:'')+'<div class="why">'+why+'</div>';
+}
+function renderScore(){
+  var right=0,wrong=0,ans=0;
+  IDEAS.forEach(function(idea,ii){(state[ii]||[]).forEach(function(r){if(r){ans++;if(r==='right')right++;else wrong++}})});
+  var total=IDEAS.reduce(function(a,b){return a+b.qs.length},0);
+  document.getElementById('scorebar').innerHTML=
+   '<span class="pill">Answered <b>'+ans+'</b> / '+total+'</span>'+
+   '<span class="pill ok">Right <b>'+right+'</b></span>'+
+   '<span class="pill no">Wrong <b>'+wrong+'</b></span>';
+  renderSummary(right,wrong,ans,total);
+}
+function renderSummary(right,wrong,ans,total){
+  var h='<h2>Performance summary &middot; lecture 1</h2>';
+  h+='<div class="sumgrid"><span class="pill ok">Right <b>'+right+'</b></span><span class="pill no">Wrong <b>'+wrong+'</b></span><span class="pill">Answered <b>'+ans+'</b> / '+total+'</span><span class="pill">Score <b>'+(ans?Math.round(100*right/ans):0)+'%</b></span></div>';
+  var review=[];
+  IDEAS.forEach(function(idea,ii){
+    var arr=state[ii]||[],r=0,w=0;
+    arr.forEach(function(x){if(x==='right')r++;if(x==='wrong')w++});
+    var st=w?'no':(r===idea.qs.length?'ok':'none');
+    h+='<div class="sumrow"><span>'+idea.title+'</span><span class="s '+st+'">'+(w?w+' to review':(r===idea.qs.length?'clear':'not finished'))+'</span></div>';
+    if(w)review.push(idea.title);
+  });
+  if(review.length){h+='<p class="review">Ideas to review:<ul>'+review.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></p>';}
+  h+='<p style="margin:16px 0 0"><button class="go ghost" id="reset">Reset this lecture</button></p>';
+  document.getElementById('summary').innerHTML=h;
+  var rb=document.getElementById('reset');
+  if(rb)rb.onclick=function(){state={};save(state);restoreAll();renderScore()};
+}
+function restoreAll(){
+  IDEAS.forEach(function(idea,ii){
+    idea.qs.forEach(function(q,qi){
+      var r=(state[ii]||[])[qi];
+      var c=document.getElementById('c-'+ii+'-'+qi);c.classList.remove('right','wrong');
+      var fb=document.getElementById('fb-'+ii+'-'+qi);fb.className='fb';fb.innerHTML='';
+      if(q.type==='mcq'||q.type==='tf'){
+        var btns=document.querySelectorAll('#c-'+ii+'-'+qi+' button.opt, #c-'+ii+'-'+qi+' button.tf');
+        Array.prototype.forEach.call(btns,function(b){
+          b.classList.remove('sel','right','wrong');b.disabled=false;
+          if(r){
+            b.disabled=true;
+            var o=parseInt(b.getAttribute('data-o'),10);
+            var correct=(q.type==='mcq')?o===q.a:((o===1)===q.a);
+            if(correct&&(q.type==='tf'?((o===1)===q.a):(o===q.a)))b.classList.add('sel','right');
+            if(o===parseInt(state[ii+'_pick'+qi]||-1,10)){}
+          }
+        });
+      }
+      if(q.type==='essay'){
+        var m=document.getElementById('m-'+ii+'-'+qi),g=document.getElementById('g-'+ii+'-'+qi);
+        if(m)m.classList.remove('show'); if(g)g.classList.remove('show');
+      }
+      if(q.type==='fill'){var f=document.getElementById('f-'+ii+'-'+qi);if(f)f.value='';}
+    });
+  });
+}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.id==='navtoggle'){document.getElementById('nav').classList.toggle('open');return}
+  if(t.classList.contains('opt')||t.classList.contains('tf')){
+    var ii=+t.getAttribute('data-i'),qi=+t.getAttribute('data-q'),oi=+t.getAttribute('data-o');
+    var q=IDEAS[ii].qs[qi];
+    var right=(q.type==='mcq')?oi===q.a:((oi===1)===q.a);
+    var card=document.getElementById('c-'+ii+'-'+qi);
+    Array.prototype.forEach.call(card.querySelectorAll('button.opt,button.tf'),function(b){
+      b.disabled=true;
+      var bo=+b.getAttribute('data-o');
+      var bc=(q.type==='mcq')?bo===q.a:((bo===1)===q.a);
+      if(bc)b.classList.add('sel','right');
+    });
+    if(!right)t.classList.add('sel','wrong');
+    var correctText=(q.type==='mcq')?('Answer: '+String.fromCharCode(65+q.a)+'. '+q.o[q.a]):('Answer: '+(q.a?'True':'False'));
+    showFb(ii,qi,right,q.why,correctText);
+    setRes(ii,qi,right?'right':'wrong');
+  }
+  if(t.hasAttribute&&t.hasAttribute('data-check')){
+    var p=t.getAttribute('data-check').split('-'),ii=+p[0],qi=+p[1];
+    var q=IDEAS[ii].qs[qi];var v=norm(document.getElementById('f-'+ii+'-'+qi).value);
+    var ok=q.a.some(function(a){return norm(a)===v})&&v.length>0;
+    showFb(ii,qi,ok,q.why,'Answer: '+q.a[0]);
+    setRes(ii,qi,ok?'right':'wrong');
+  }
+  if(t.hasAttribute&&t.hasAttribute('data-reveal')){
+    var p=t.getAttribute('data-reveal').split('-');
+    document.getElementById('m-'+p[0]+'-'+p[1]).classList.add('show');
+    document.getElementById('g-'+p[0]+'-'+p[1]).classList.add('show');
+  }
+  if(t.hasAttribute&&t.hasAttribute('data-self')){
+    var p=t.getAttribute('data-self').split('-');var r=t.getAttribute('data-r');
+    var q=IDEAS[+p[0]].qs[+p[1]];
+    showFb(+p[0],+p[1],r==='right',q.why,'');
+    setRes(+p[0],+p[1],r);
+  }
+});
+buildNav();buildQuiz();renderScore();
+</script>
+</body></html>
