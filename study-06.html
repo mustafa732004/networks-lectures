@@ -1,0 +1,323 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study mode</title><link rel="stylesheet" href="style.css">
+<style>
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;position:sticky;top:0;background:#0d1117;padding:8px 0;z-index:5}
+.tools button,.act button{background:#151b24;color:#d8dee7;border:1px solid #222b37;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
+.tools button.on{background:#16211c;color:#7ee0a2;border-color:#2f6b4a}
+.prog{font-size:13px;color:#8b98a9;margin:4px 0 10px}
+details.card{border:1px solid #222b37;border-radius:10px;margin:0 0 12px;background:#10151c}
+details.card.ok{border-left:3px solid #7ee0a2}details.card.no{border-left:3px solid #e6c07b}
+details.card summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;color:#d8dee7}
+details.card summary .num{font-family:ui-monospace,monospace;color:#5b6878;margin-right:8px}
+details.card summary .st{float:right;font-size:12px;color:#7ee0a2}
+details.card.no summary .st{color:#e6c07b}
+details.card pre.tree{margin:0 10px 10px}
+.act{display:flex;gap:8px;padding:0 10px 12px;flex-wrap:wrap}
+.chk{margin:0 10px 10px;padding:10px;background:#0f151d;border:1px dashed #2f6b4a;border-radius:8px;font-size:13px;color:#b9c4d0}.chk button{margin-top:6px;background:#151b24;color:#7ee0a2;border:1px solid #2f6b4a;border-radius:6px;padding:5px 10px}.ans{color:#7ee0a2;font-weight:700}
+.k{color:#7ee0a2;font-weight:600;border-bottom:1px dotted #2f6b4a;cursor:pointer}
+body.test .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;text-shadow:none;user-select:none}
+.card.testing .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;user-select:none}
+details.note summary{color:#8b98a9;font-weight:400}
+</style></head><body><div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span class="bar-num">STUDY MODE</span></header><main>
+<h1>Network Performance Metrics</h1><p class="sub">Study mode (sample). Tap a title to open or close. Green words are the key terms. Test me hides them, tap a box to reveal it.</p>
+<div class="tools"><button id="all">Open all</button><button id="none">Close all</button><button id="tm">Test all</button><button id="rs">Reset marks</button></div>
+<div class="prog" id="prog"></div>
+<details class="card" data-i="0"><summary><span class="num">01</span> FOUR SOURCES OF PACKET DELAY<span class="st"></span></summary><pre class="tree">        │
+        ├──→ d(proc)  : nodal processing
+        ├──→ d(queue) : queuing
+        ├──→ d(trans) : transmission
+        ├──→ d(prop)  : propagation
+        │
+        └──→ d(total) = d(proc) + d(queue) + d(trans) + d(prop)</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="1"><summary><span class="num">02</span> NODAL PROCESSING - d(proc)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Check bit errors
+        └──→ Determine output link</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="2"><summary><span class="num">03</span> QUEUING DELAY - d(queue)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Time waiting for transmission
+        └──→ Depends on the <span class="k" tabindex="0">CONGESTION LEVEL</span> of the router</pre><div class="chk"><b>Quick check:</b> Depends on the _____ LEVEL of the router<br><button class="shw">Show answer</button> <span class="ans" hidden>CONGESTION</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="3"><summary><span class="num">04</span> TRANSMISSION DELAY - d(trans)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ L : packet length (bits)
+        ├──→ R : link bandwidth / transmission rate (bps)
+        └──→ d(trans) = L / R</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="4"><summary><span class="num">05</span> PROPAGATION DELAY - d(prop)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ d : length of the physical link
+        ├──→ s : propagation speed
+        └──→ d(prop) = d / s</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="5"><summary><span class="num">06</span> EXAMPLE - PROPAGATION AND TRANSMISSION<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">PROPAGATION</span>
+        │       ├──→ Distance between host A and host B = 4000 km
+        │       ├──→ Propagation speed in the medium ~ 2 * 10^5 km/sec
+        │       └──→ one-way propagation delay = 4000 / (2*10^5) = 0.02 s = 20 ms
+        │
+        └──→ <span class="k" tabindex="0">TRANSMISSION</span>
+                ├──→ Channel of 14 Kbps bandwidth
+                ├──→ Packet of 1 Kbit
+                └──→ transmission delay = 1 Kbit / 14 Kbps = 0.0714 s = 71.4 ms</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="6"><summary><span class="num">07</span> QUEUING DELAY - REVISITED<span class="st"></span></summary><pre class="tree">        │
+        │ The most complicated delay
+        ↓
+        ├──→ Can vary from packet to packet (NOT constant)
+        ├──→ Is affected by the rate of packet arrival / packet arrival pattern
+        ├──→ Is affected by the link transmission rate
+        └──→ <span class="k" tabindex="0">STATISTICAL MEASURES</span> are used to characterize it
+                ├──→ Average queuing delay
+                ├──→ Variance of queuing delay
+                └──→ Pr(delay &gt; threshold)</pre><div class="chk"><b>Quick check:</b> _____ MEASURES are used to characterize it<br><button class="shw">Show answer</button> <span class="ans" hidden>STATISTICAL</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="7"><summary><span class="num">08</span> TRAFFIC INTENSITY<span class="st"></span></summary><pre class="tree">        │
+        ├──→ a : average packet arrival rate (packets/sec)
+        ├──→ L : packet length (bits)
+        ├──→ R : link bandwidth (bps)
+        ├──→ average <span class="k" tabindex="0">BIT</span> arrival rate = L * a bits/second
+        └──→ <span class="k" tabindex="0">TRAFFIC INTENSITY</span> = L*a / R
+
+WHAT IT TELLS YOU
+        │
+        ├──→ L*a/R -&gt; 0 : average queuing delay SMALL
+        ├──→ L*a/R -&gt; 1 : average queuing delay LARGE
+        └──→ L*a/R &gt; 1 : more &quot;work&quot; arriving than can be serviced,
+                         average delay <span class="k" tabindex="0">INFINITE</span></pre><div class="chk"><b>Quick check:</b> average _____ arrival rate = L * a bits/second<br><button class="shw">Show answer</button> <span class="ans" hidden>BIT</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="8"><summary><span class="num">09</span> ARRIVAL PATTERN 1 - REGULAR<span class="st"></span></summary><pre class="tree">        │
+        ├──→ One packet every <span class="k" tabindex="0">L/R</span> seconds
+        ├──→ Packet length = L bits, link transmission rate = R bps
+        └──→ <span class="k" tabindex="0">QUEUING DELAY</span> = 0 (no queuing delay)</pre><div class="chk"><b>Quick check:</b> One packet every _____ seconds<br><button class="shw">Show answer</button> <span class="ans" hidden>L/R</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="9"><summary><span class="num">10</span> ARRIVAL PATTERN 2 - BURSTS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ N packets arrive <span class="k" tabindex="0">SIMULTANEOUSLY</span> every (<span class="k" tabindex="0">L/R</span>) * N seconds
+        ├──→ Packet length = L bits, link transmission rate = R bps
+        │
+        ├──→ 2nd packet -&gt; (<span class="k" tabindex="0">L/R</span>) seconds delay (1 packet ahead of it)
+        ├──→ ...
+        ├──→ Nth packet -&gt; (<span class="k" tabindex="0">N-1</span>) * (<span class="k" tabindex="0">L/R</span>) seconds delay
+        │
+        └──→ <span class="k" tabindex="0">AVERAGE DELAY</span>
+                ├──→ DelaySum = 0 + <span class="k" tabindex="0">L/R</span> + 2<span class="k" tabindex="0">L/R</span> + ... + (<span class="k" tabindex="0">N-1</span>)(<span class="k" tabindex="0">L/R</span>)
+                ├──→          = [1 + 2 + ... + (<span class="k" tabindex="0">N-1</span>)] * (<span class="k" tabindex="0">L/R</span>)
+                └──→          = (<span class="k" tabindex="0">N-1</span>)/2 * (<span class="k" tabindex="0">L/R</span>)</pre><div class="chk"><b>Quick check:</b> N packets arrive _____ every (L/R) * N seconds<br><button class="shw">Show answer</button> <span class="ans" hidden>SIMULTANEOUSLY</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="10"><summary><span class="num">11</span> REAL TRAFFIC<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Patterns 1 and 2 are &quot;theoretical&quot; arrival patterns
+        ├──→ In real life, packet arrival is RANDOM
+        ├──→ Packets are spaced apart by random amounts of time
+        └──→ E.g. Poisson process with exponential interarrival times between packets</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="11"><summary><span class="num">12</span> PACKET LOSS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The queue (aka buffer) preceding a link has FINITE capacity
+        ├──→ A packet arriving to a FULL queue is dropped (aka lost)
+        └──→ A lost packet may be retransmitted by the previous node, by the source
+             end system, or not at all</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="12"><summary><span class="num">13</span> THROUGHPUT<span class="st"></span></summary><pre class="tree">        │
+        ├──→ End-to-end throughput is one network performance measure
+        │       └──→ rate at which the destination host is receiving a file
+        │
+        ├──→ <span class="k" tabindex="0">INSTANTANEOUS</span> throughput: rate at a given point in time
+        │
+        └──→ AVERAGE throughput
+                ├──→ For a file of F bits sent from A to B
+                ├──→ If it takes T seconds to transfer the whole file
+                └──→ average throughput = F / T (bps)</pre><div class="chk"><b>Quick check:</b> _____ throughput: rate at a given point in time<br><button class="shw">Show answer</button> <span class="ans" hidden>INSTANTANEOUS</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="13"><summary><span class="num">14</span> BOTTLENECK LINK<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Rs &lt; Rc : average end-to-end throughput = Rs
+        ├──→ Rs &gt; Rc : average end-to-end throughput = Rc
+        ├──→ <span class="k" tabindex="0">BOTTLENECK LINK</span> = the link on the end-to-end path that constrains throughput
+        └──→ With N links of rates R1, R2, ..., RN
+                └──→ <span class="k" tabindex="0">THROUGHPUT</span> = min{R1, R2, ..., RN}</pre><div class="chk"><b>Quick check:</b> _____ = min{R1, R2, ..., RN}<br><button class="shw">Show answer</button> <span class="ans" hidden>THROUGHPUT</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="14"><summary><span class="num">15</span> THROUGHPUT - INTERNET SCENARIO 1<span class="st"></span></summary><pre class="tree">        │
+        ├──→ In the network core, transmission rates are MUCH HIGHER than Rs and Rc
+        ├──→ Constraints come typically from the <span class="k" tabindex="0">ACCESS</span> network
+        ├──→ Assume no other traffic
+        └──→ <span class="k" tabindex="0">THROUGHPUT</span> = min{Rs, Rc}</pre><div class="chk"><b>Quick check:</b> In the network core, transmission rates are _____ HIGHER than Rs and Rc<br><button class="shw">Show answer</button> <span class="ans" hidden>MUCH</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="15"><summary><span class="num">16</span> THROUGHPUT - INTERNET SCENARIO 2<span class="st"></span></summary><pre class="tree">        │
+        ├──→ 10 simultaneous downloads
+        ├──→ 1 link in the network core is SHARED (transmission rate = R)
+        │
+        ├──→ If R &gt;&gt;&gt; Rs and Rc
+        │       └──→ <span class="k" tabindex="0">THROUGHPUT</span> = min{Rs, Rc}
+        │
+        └──→ If Rs = 2 Mbps, Rc = 1 Mbps, R = 5 Mbps
+                ├──→ the common link is equally divided among all downloads
+                ├──→ <span class="k" tabindex="0">THROUGHPUT</span> = min{Rs, Rc, <span class="k" tabindex="0">R/10</span>}
+                └──→            = min{2, 1, 0.5} = 0.5 Mbps</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="16"><summary><span class="num">17</span> PRACTICE QUESTION<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Send a 30 Mbit <span class="k" tabindex="0">MP3</span> file from a source host to a destination host
+        ├──→ All links have a transmission rate of 10 Mbps
+        ├──→ Propagation speed = 2 * 10^8 m/s
+        ├──→ Distance between source and destination = 10,000 km
+        ├──→ One link, the file is sent as ONE MESSAGE
+        ├──→ What is the total delay? (queuing and processing negligible)
+        └──→ How many bits has the source transmitted when the first bit arrives?</pre><div class="chk"><b>Quick check:</b> Send a 30 Mbit _____ file from a source host to a destination host<br><button class="shw">Show answer</button> <span class="ans" hidden>MP3</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="17"><summary><span class="num">18</span> PRACTICE QUESTION - ANSWER<span class="st"></span></summary><pre class="tree">        │
+        ├──→ L = 30 Mbit, R = 10 Mbps, s = 2*10^8 m/s, dist = 10000 km
+        ├──→ D(total) = d(proc) + d(queue) + d(trans) + d(prop)
+        ├──→          = 0 + 0 + <span class="k" tabindex="0">L/R</span> + dist/speed
+        ├──→          = 3 s + 0.05 s
+        ├──→          = 3.05 SECONDS
+        │
+        └──→ In the 0.05 s of propagation delay, a total of 0.5 Mbits
+             would have been transmitted by the time the first bit arrives</pre><div class="chk"><b>Quick check:</b> = 0 + 0 + _____ + dist/speed<br><button class="shw">Show answer</button> <span class="ans" hidden>L/R</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="18"><summary><span class="num">19</span> READINGS<span class="st"></span></summary><pre class="tree">        │
+        └──→ &quot;Computer Networking: A Top Down Approach&quot;, Kurose and Ross, 7th ed.
+                └──→ Section 1.4</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="19"><summary><span class="num">20</span> SLIDE 3 NOTES - FOUR SOURCES OF PACKET DELAY<span class="st"></span></summary><pre class="tree">        │
+        └──→ Nodal delay (total delay)=nodal processing delay + transmission delay
+              + queuing delay + propagation delay</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="20"><summary><span class="num">21</span> SLIDE 4 NOTES - NODAL PROCESSING DPROC<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Does router perform error checking?
+        ├──→ Routers may perform some error detection, but they will not perform
+        │     error corrections.
+        ├──→ Link:
+        ├──→ https://networkengineering.stackexchange.com/questions/47057/does-a-
+        │     router-perform-an-error-detection-and-correction#:~:text=Routers%20may
+        │     %20perform%20some%20error,frames%20with%20a%20bad%20FCS.
+        ├──→ Determine output link
+        └──→ By indexing the forwarding table</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="21"><summary><span class="num">22</span> SLIDE 5 NOTES - QUEUING DELAY DQUEUE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Queuing delay happens at the buffer of the router.
+        ├──→ Definition of the Queuing delay:
+        ├──→ The time the packet has to wait in the router/switch queue before it
+        │     can be transmitted onto the link.
+        ├──→ Depends on congestion level of router (depends on the transmission
+        │     delay of each of the preceding packets): the number of packets that
+        │     have arrived before the incoming packet.
+        └──→ congestion level of router depends on the number of packets that are
+              preceding in the buffer.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="22"><summary><span class="num">23</span> SLIDE 6 NOTES - TRANSMISSION DELAY DTRANS<span class="st"></span></summary><pre class="tree">        │
+        └──→ Transmission Delay : time required to push all the bits of the packet
+              onto the link.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="23"><summary><span class="num">24</span> SLIDE 7 NOTES - PROPAGATION DELAY DPROP<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The packet propagates over the link to reach the destination.
+        ├──→ Propagation Delay : The time required by one bit to propagate over the
+        │     link.
+        └──→ where d is the distance between router A and router B and s is the
+              propagation speed (close to the speed of light) of the link.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="24"><summary><span class="num">25</span> SLIDE 10 NOTES - QUEUING DELAY (REVISITED)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Packet arrival pattern: The process at which the packet arrives.
+        ├──→ Delay happens when you have too much incoming packets and lower number
+        │     of outgoing packets (you are not transmitting enough packets) so the
+        │     buffer size increases.
+        ├──→ to quantify the queuing delay, statistical measures are used.
+        ├──→ -Average queuing delay is used to refer to the average amount of
+        │     queuing delay that a packet may experience to (for example the average
+        │     delay is 1second and it varies by a certain amount).
+        ├──→ -What Is Variance?
+        ├──→ The term variance refers to a statistical measurement of the spread
+        │     between numbers in a data set. More specifically, variance measures
+        │     how far each number in the set is from the mean and thus from every
+        │     other number in the set.
+        ├──→ Link:
+        └──→ https://www.investopedia.com/terms/v/variance.asp</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="25"><summary><span class="num">26</span> SLIDE 11 NOTES - QUEUEING DELAY (REVISITED)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Average packet arrival rate (How many packets arrive per second):
+        │     average number of packets arrived per second.
+        └──→ For example, a system may have ten customers arrive on average each
+              hour.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="26"><summary><span class="num">27</span> SLIDE 13 NOTES - QUEUEING DELAY (REVISITED)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ to enhance queuing delay we need La to be much smaller than R.
+        ├──→ Input rate is the avg. bit arrival rate and the output rate is the
+        │     transmission rate (R).
+        └──→ the queue builds up when the input to the node is larger than the
+              output from the node so, we need a way to compare both using the ratio
+              between the input rate and the output rate which us the traffic
+              intensity.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="27"><summary><span class="num">28</span> SLIDE 14 NOTES - QUEUEING DELAY (REVISITED)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ to have no queue, we need La to be smaller than R.
+        ├──→ 1-The traffic intensity=0, if the numerator (La) equals zero which
+        │     implies that a=0 (having no arrivals (no packets arriving)) so no
+        │     queue will form so the average queuing delay will be small which is
+        │     similar on the road where there is no cars.
+        ├──→ 2-If traffic intensity-&gt;1 (in this case, La sometimes is larger than R
+        │     (similar to the congested highway) and sometimes it is smaller than R
+        │     so the average is approximately 1), the average queuing delay will
+        │     build and increase (if La&gt;R, the queue will start to form and if La&lt;R,
+        │     the queue will start to shrink).
+        ├──→ as soon as the traffic intensity be close 1, the average queuing delay
+        │     increases exponentially.
+        └──→ 3-If traffic intensity&gt;1, there are more work arriving than that can
+              be serviced and the queue will build and it will never shrink so the
+              average delay is infinite (but this case will not happen as the
+              average delay is infinite is corresponding to having an infinite
+              buffer but what happen is when the buffer filled up, any other
+              arriving packets will be dropped).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="28"><summary><span class="num">29</span> SLIDE 15 NOTES - PACKET ARRIVAL PATTERNS<span class="st"></span></summary><pre class="tree">        │
+        └──→ The packet arrival pattern affects the queuing delay.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="29"><summary><span class="num">30</span> SLIDE 16 NOTES - PACKET ARRIVAL PATTERNS<span class="st"></span></summary><pre class="tree">        │
+        └──→ Note: transmission delay=L/R</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="30"><summary><span class="num">31</span> SLIDE 19 NOTES - PACKET ARRIVAL PATTERNS (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        └──→ Gauss formula for the sum of the first n integers, namely
+              that 1+2+3+\ldots +n=\frac{1}{2}n(n+1)</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="31"><summary><span class="num">32</span> SLIDE 20 NOTES - PACKET ARRIVAL PATTERNS (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ packet arrivals are modeled using the Poisson process (a random
+        │     process with interarrival times between the packets which are
+        │     distributed exponentially).
+        └──→ queuing theory is the field that used to study arrival pattern to
+              queues in general.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="32"><summary><span class="num">33</span> SLIDE 22 NOTES - THROUGHPUT<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Throughput refers to the overall effective transmission rate.
+        ├──→ Link:
+        ├──→ https://eng.libretexts.org/Bookshelves/Computer_Science/Networks/Book%
+        │     3A_An_Introduction_to_Computer_Networks_(Dordal)/01%3A_An_Overview_of_
+        │     Networks/1.02%3A_Data_Rate_Throughput_and_Bandwidth
+        ├──→ Instantaneous throughput: the rate at which destination host is
+        │     receiving a file at certain amount of time (certain instant in time).
+        ├──→ Instantaneous throughput: the rate that is displayed when you
+        │     downloading a file so it is keeps changing depending on the rate that
+        │     you are receiving the file at this current moment (instant of time).
+        ├──→ Average throughput: we consider the whole file transfer.
+        ├──→ using the analogy of pipes, links between nodes are represented as
+        │     pipes and the data is represented as fluid.
+        └──→ each pipe can has a certain throughput which is the rate at which it
+              can carry a fluid.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="33"><summary><span class="num">34</span> SLIDE 23 NOTES - THROUGHPUT (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        └──→ We want to know at what rate will the receiver will be able to
+              download the file or receive the message of the sender.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="34"><summary><span class="num">35</span> SLIDE 24 NOTES - THROUGHPUT (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Bottleneck link (the one that decides the throughput):
+        └──→ Link from source to destination that constrains end-to-end throughput.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="35"><summary><span class="num">36</span> SLIDE 27 NOTES - THROUGHPUT: INTERNET SCENARIO 1<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The bubble between the server and the client is the network core.
+        ├──→ usually the transmission rate at the network core (is over provisioned
+        │     with high speed links) is much higher than the transmission rate at
+        │     the edge so the bottleneck is never at the core but at the access
+        │     network (the access network of the server or of the client).
+        └──→ if we assume that there is no other traffic that uses any of the links
+              on the path from the server to the client then, Throughput = min {Rs,
+              Rc} (bottleneck is in the network edge not in the core).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="36"><summary><span class="num">37</span> SLIDE 28 NOTES - THROUGHPUT: INTERNET SCENARIO 2<span class="st"></span></summary><pre class="tree">        │
+        ├──→ 10 simultaneous downloads going through the internet so we have 10
+        │     servers and 10  clients and there is a connection between each server
+        │     and client (10 simultaneous connections) and there is one link in the
+        │     network core that is shared between all the server client pairs with
+        │     transmission rate =R.
+        └──→ if R is much larger than Rs and Rc then,Throughput = min{Rs, Rc}.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="37"><summary><span class="num">38</span> SLIDE 30 NOTES - THROUGHPUT: INTERNET SCENARIO 2<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Note:
+        ├──→ R is no longer much larger than Rs, Rc.
+        └──→ As Common link is equally divided among all downloads so, for each
+              client server pair we have a link that is 2Mbps and a link that is
+              1Mbps and another link that is 0.5Mbps.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="38"><summary><span class="num">39</span> SLIDE 33 NOTES - NETWORKS DELAYS - PRACTICE QUESTION (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ file transmission means pushing the file onto the link (first we push
+        │     all bits onto the link and by the time the last bit has arrived at the
+        │     destination, all other bits would have already arrived so, we just
+        │     calculate the transmission delay and add the propagation delay only
+        │     once).
+        ├──→ propagation delay=dist/speed=0.05s which is the time taken by one bit
+        │     to arrive at the destination.
+        └──→ 10 mega bit per second is equivalent to 0.5 mega bits per 0.05 second.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+</main></div>
+<script>
+var KEY='netstudy.v1.l06',st=JSON.parse(localStorage.getItem(KEY)||'{}');
+var cs=[].slice.call(document.querySelectorAll('details.card'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st))}
+function paint(){var ok=0,no=0;cs.forEach(function(c){var v=st[c.dataset.i];c.classList.toggle('ok',v==='ok');c.classList.toggle('no',v==='no');c.querySelector('.st').textContent=v==='ok'?'got it':(v==='no'?'review':'');if(v==='ok')ok++;if(v==='no')no++});
+document.getElementById('prog').textContent='Got it: '+ok+' / '+cs.length+'   Review: '+no}
+cs.forEach(function(c){
+ c.querySelector('.rec').onclick=function(e){e.preventDefault();c.open=true;c.classList.toggle('testing');[].forEach.call(c.querySelectorAll('.k'),function(k){k.classList.remove('show')})};
+ c.querySelector('.got').onclick=function(){st[c.dataset.i]='ok';save();paint()};
+ c.querySelector('.rev').onclick=function(){st[c.dataset.i]='no';save();paint()};
+ [].forEach.call(c.querySelectorAll('.k'),function(k){k.onclick=function(){k.classList.toggle('show')}});
+});
+document.getElementById('all').onclick=function(){cs.forEach(function(c){c.open=true})};
+document.getElementById('none').onclick=function(){cs.forEach(function(c){c.open=false})};
+document.getElementById('tm').onclick=function(){var b=document.getElementById('tm');document.body.classList.toggle('test');b.classList.toggle('on');b.textContent=document.body.classList.contains('test')?'Show all terms':'Test all';[].forEach.call(document.querySelectorAll('.k'),function(k){k.classList.remove('show')});};
+document.getElementById('rs').onclick=function(){st={};save();paint()};
+[].forEach.call(document.querySelectorAll('.shw'),function(b){b.onclick=function(){var a=b.parentNode.querySelector('.ans');a.hidden=!a.hidden}});
+paint();
+</script><script src="nav.js" data-cur="5"></script></body></html>
