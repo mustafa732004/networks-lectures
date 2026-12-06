@@ -1,0 +1,653 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study mode</title><link rel="stylesheet" href="style.css">
+<style>
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;position:sticky;top:0;background:#0d1117;padding:8px 0;z-index:5}
+.tools button,.act button{background:#151b24;color:#d8dee7;border:1px solid #222b37;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
+.tools button.on{background:#16211c;color:#7ee0a2;border-color:#2f6b4a}
+.prog{font-size:13px;color:#8b98a9;margin:4px 0 10px}
+details.card{border:1px solid #222b37;border-radius:10px;margin:0 0 12px;background:#10151c}
+details.card.ok{border-left:3px solid #7ee0a2}details.card.no{border-left:3px solid #e6c07b}
+details.card summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;color:#d8dee7}
+details.card summary .num{font-family:ui-monospace,monospace;color:#5b6878;margin-right:8px}
+details.card summary .st{float:right;font-size:12px;color:#7ee0a2}
+details.card.no summary .st{color:#e6c07b}
+details.card pre.tree{margin:0 10px 10px}
+.act{display:flex;gap:8px;padding:0 10px 12px;flex-wrap:wrap}
+.chk{margin:0 10px 10px;padding:10px;background:#0f151d;border:1px dashed #2f6b4a;border-radius:8px;font-size:13px;color:#b9c4d0}.chk button{margin-top:6px;background:#151b24;color:#7ee0a2;border:1px solid #2f6b4a;border-radius:6px;padding:5px 10px}.ans{color:#7ee0a2;font-weight:700}
+.k{color:#7ee0a2;font-weight:600;border-bottom:1px dotted #2f6b4a;cursor:pointer}
+body.test .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;text-shadow:none;user-select:none}
+.card.testing .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;user-select:none}
+details.note summary{color:#8b98a9;font-weight:400}
+</style></head><body><div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span class="bar-num">STUDY MODE</span></header><main>
+<h1>The Internet</h1><p class="sub">Study mode (sample). Tap a title to open or close. Green words are the key terms. Test me hides them, tap a box to reveal it.</p>
+<div class="tools"><button id="all">Open all</button><button id="none">Close all</button><button id="tm">Test all</button><button id="rs">Reset marks</button></div>
+<div class="prog" id="prog"></div>
+<details class="card" data-i="0"><summary><span class="num">01</span> THE INTERNET - &quot;NUTS AND BOLTS&quot; VIEW<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">BILLIONS</span> OF <span class="k" tabindex="0">CONNECTED COMPUTING DEVICES</span>
+        │       ├──→ Hosts = end systems
+        │       └──→ Running network apps
+        │
+        ├──→ <span class="k" tabindex="0">COMMUNICATION LINKS</span>
+        │       ├──→ fiber, copper, radio, satellite
+        │       └──→ transmission rate = bandwidth
+        │
+        ├──→ <span class="k" tabindex="0">PACKET SWITCHES</span>
+        │       ├──→ forward packets (chunks of data)
+        │       └──→ routers and switches
+        │
+        └──→ NETWORK OF NETWORKS
+                ├──→ Interconnected ISPs
+                ├──→ Infrastructure that provides services to applications
+                └──→ Protocols control sending and receiving of messages</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="1"><summary><span class="num">02</span> WHAT&#x27;S A PROTOCOL?<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">HUMAN PROTOCOLS</span>
+        │       ├──→ &quot;What&#x27;s the time?&quot;
+        │       ├──→ &quot;I have a question&quot;
+        │       ├──→ Introductions
+        │       ├──→ ... specific messages sent
+        │       └──→ ... specific actions taken when messages received, or other events
+        │
+        └──→ <span class="k" tabindex="0">NETWORK PROTOCOLS</span>
+                ├──→ Machines rather than humans
+                ├──→ All communication activity in the Internet is governed by protocols
+                └──→ DEFINITION
+                        └──→ &quot;A protocol defines the FORMAT and the ORDER of messages exchanged
+                             between two or more communicating entities, as well as the ACTIONS
+                             taken on the transmission and/or receipt of a message or other event.&quot;</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="2"><summary><span class="num">03</span> HOW DO YOU CONNECT TO THE INTERNET?<span class="st"></span></summary><pre class="tree">        │
+        ├──→ You are at the <span class="k" tabindex="0">NETWORK EDGE</span>
+        ├──→ Your home network (= access network)
+        └──→ connects your laptop (= host) to the <span class="k" tabindex="0">FIRST ROUTER</span></pre><div class="chk"><b>Quick check:</b> connects your laptop (= host) to the _____ ROUTER<br><button class="shw">Show answer</button> <span class="ans" hidden>FIRST</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="3"><summary><span class="num">04</span> ACCESS NETWORK - DSL<span class="st"></span></summary><pre class="tree">        │
+        │ Digital Subscriber Line
+        ↓
+HOW IT <span class="k" tabindex="0">WORKS</span>
+        │
+        ├──→ Uses the existing telephone line to the central office <span class="k" tabindex="0">DSLAM</span>
+        ├──→ Voice and data are carried at the same time over phone lines
+        │       ├──→ Data over <span class="k" tabindex="0">DSL</span> phone line goes to Internet
+        │       └──→ Voice over <span class="k" tabindex="0">DSL</span> phone line goes to telephone net
+        └──→ Dedicated connection
+
+<span class="k" tabindex="0">ADSL</span>
+        │
+        └──→ Asymmetric <span class="k" tabindex="0">DSL</span>: download speed is faster than upload speed</pre><div class="chk"><b>Quick check:</b> Uses the existing telephone line to the central office _____<br><button class="shw">Show answer</button> <span class="ans" hidden>DSLAM</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="4"><summary><span class="num">05</span> ACCESS NETWORK - CABLE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Leverages the existing infrastructure from cable TV
+        ├──→ Homes share the access network to the headend
+        └──→ Slows down during peak hours</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="5"><summary><span class="num">06</span> WHO CONNECTS YOU<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">DSL</span> Internet, Cable Internet, Fiber Internet are ways to connect you to your
+        │    Internet Service Provider (<span class="k" tabindex="0">ISP</span>)
+        │
+        └──→ <span class="k" tabindex="0">SOME</span> ISPs
+                ├──→ Telephone company
+                ├──→ Cable company
+                ├──→ Corporate ISPs
+                └──→ Cellular data ISPs</pre><div class="chk"><b>Quick check:</b> _____ Internet, Cable Internet, Fiber Internet are ways to connect you to your<br><button class="shw">Show answer</button> <span class="ans" hidden>DSL</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="6"><summary><span class="num">07</span> ACCESS ISPs MUST BE INTERCONNECTED<span class="st"></span></summary><pre class="tree">        │
+        ├──→ ... so that any two hosts can send packets to each other
+        ├──→ Resulting network of networks is very complex
+        └──→ Evolution was driven by <span class="k" tabindex="0">ECONOMICS</span> and <span class="k" tabindex="0">NATIONAL POLICIES</span>
+
+<span class="k" tabindex="0">QUESTION</span>
+        │
+        └──→ Given billions of devices connected to millions of access ISPs,
+             how do we connect ISPs together?</pre><div class="chk"><b>Quick check:</b> Evolution was driven by _____ and NATIONAL POLICIES<br><button class="shw">Show answer</button> <span class="ans" hidden>ECONOMICS</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="7"><summary><span class="num">08</span> STRUCTURE - OPTION 1<span class="st"></span></summary><pre class="tree">        │
+        └──→ Connect each access <span class="k" tabindex="0">ISP</span> to every other access <span class="k" tabindex="0">ISP</span>?
+                │
+                └──→ Does not scale: the number of links explodes with the number of ISPs</pre><div class="chk"><b>Quick check:</b> Connect each access _____ to every other access ISP?<br><button class="shw">Show answer</button> <span class="ans" hidden>ISP</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="8"><summary><span class="num">09</span> STRUCTURE - OPTION 2<span class="st"></span></summary><pre class="tree">        │
+        └──→ Connect each access <span class="k" tabindex="0">ISP</span> to <span class="k" tabindex="0">ONE GLOBAL TRANSIT ISP</span>?
+                │
+                ├──→ Customer and provider ISPs have an <span class="k" tabindex="0">ECONOMIC AGREEMENT</span>
+                └──→ But if one global <span class="k" tabindex="0">ISP</span> is a viable business, there will be competitors</pre><div class="chk"><b>Quick check:</b> Connect each access _____ to ONE GLOBAL TRANSIT ISP?<br><button class="shw">Show answer</button> <span class="ans" hidden>ISP</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="9"><summary><span class="num">10</span> STRUCTURE - COMPETITORS APPEAR<span class="st"></span></summary><pre class="tree">        │
+        ├──→ ... which must be <span class="k" tabindex="0">INTERCONNECTED</span>
+        ├──→ ... and <span class="k" tabindex="0">REGIONAL NETWORKS</span> may arise to connect access nets to ISPs
+        └──→ ... and <span class="k" tabindex="0">CONTENT PROVIDER NETWORKS</span> (e.g. Google, Amazon) may run their own
+             network, to bring services and content close to end users</pre><div class="chk"><b>Quick check:</b> ... which must be _____<br><button class="shw">Show answer</button> <span class="ans" hidden>INTERCONNECTED</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="10"><summary><span class="num">11</span> RESULTING HIERARCHY<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">ACCESS</span> ISPs (residential, institutional, mobile)
+        │       └──→ pay a provider for transit
+        ├──→ <span class="k" tabindex="0">REGIONAL</span> ISPs
+        ├──→ <span class="k" tabindex="0">GLOBAL TRANSIT</span> ISPs (Tier-1)
+        │       └──→ interconnected with each other
+        ├──→ <span class="k" tabindex="0">CONTENT PROVIDER NETWORKS</span>
+        │       └──→ Google, Amazon, ... close to end users
+        └──→ IXPs and peering links tie them together</pre><div class="chk"><b>Quick check:</b> _____ ISPs (residential, institutional, mobile)<br><button class="shw">Show answer</button> <span class="ans" hidden>ACCESS</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="11"><summary><span class="num">12</span> THE INTERNET - CHALLENGES<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Very complex structure
+        ├──→ Open to everyone
+        └──→ <span class="k" tabindex="0">MAJOR CHALLENGE</span>: <span class="k" tabindex="0">SECURITY</span></pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="12"><summary><span class="num">13</span> SECURITY - MALWARE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Botnets
+        ├──→ Viruses vs. worms
+        └──→ <span class="k" tabindex="0">DENIAL-OF-SERVICE</span> (DoS) <span class="k" tabindex="0">ATTACKS</span>
+                ├──→ Bandwidth flooding
+                ├──→ Connection flooding
+                └──→ DDoS: Distributed DoS</pre><div class="chk"><b>Quick check:</b> _____ (DoS) ATTACKS<br><button class="shw">Show answer</button> <span class="ans" hidden>DENIAL-OF-SERVICE</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="13"><summary><span class="num">14</span> SECURITY - SNIFFING AND SPOOFING<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">PACKET SNIFFING</span>
+        │       ├──→ Wireless medium is open to everyone
+        │       ├──→ Sniff passwords, credit card numbers, ...
+        │       ├──→ Also in wired broadcast environments
+        │       ├──→ Passive -&gt; difficult to detect
+        │       └──→ Active -&gt; easy to detect
+        │
+        └──→ IP <span class="k" tabindex="0">SPOOFING</span>
+                └──→ Inject packets into the Internet with a <span class="k" tabindex="0">FALSE SOURCE ADDRESS</span></pre><div class="chk"><b>Quick check:</b> Inject packets into the Internet with a _____ SOURCE ADDRESS<br><button class="shw">Show answer</button> <span class="ans" hidden>FALSE</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="14"><summary><span class="num">15</span> HISTORY - 1961 TO 1972<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Packet switching was invented
+        ├──→ <span class="k" tabindex="0">ARPA</span>Net (U.S. Advanced Research Projects Agency)
+        │       ├──→ 1969: 4 nodes (in different universities)
+        │       └──→ 1972: 15 nodes, first email program written
+        └──→ 1972-1980: proprietary networks and internetworking
+                ├──→ <span class="k" tabindex="0">ALOHANET</span>: linking universities in the Hawaiian islands (wirelessly)
+                └──→ <span class="k" tabindex="0">TCP</span>, <span class="k" tabindex="0">UDP</span>, IP protocols created</pre><div class="chk"><b>Quick check:</b> _____Net (U.S. Advanced Research Projects Agency)<br><button class="shw">Show answer</button> <span class="ans" hidden>ARPA</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="15"><summary><span class="num">16</span> HISTORY - 1980 TO TODAY<span class="st"></span></summary><pre class="tree">        │
+        ├──→ 1980-1990: <span class="k" tabindex="0">PROLIFERATION</span> OF NETWORKS
+        │       └──→ Networks to link universities together: <span class="k" tabindex="0">BITNET</span>, <span class="k" tabindex="0">CSNET</span>, <span class="k" tabindex="0">NSFNET</span>
+        │
+        ├──→ 1990: <span class="k" tabindex="0">THE INTERNET EXPLOSION</span>
+        │       ├──→ <span class="k" tabindex="0">ARPANET</span> ceased to exist
+        │       └──→ Killer apps: e-mail, web browsing, instant messaging, file sharing
+        │
+        └──→ TODAY
+                ├──→ High speeds -&gt; video apps (YouTube, Hangouts, ...)
+                ├──→ Wireless connectivity: location-specific apps, hand-held computers
+                ├──→ Online social networks
+                ├──→ Content provider networks
+                └──→ Cloud service providers: Amazon <span class="k" tabindex="0">EC2</span>, Microsoft Azure</pre><div class="chk"><b>Quick check:</b> Networks to link universities together: _____, CSNET, NSFNET<br><button class="shw">Show answer</button> <span class="ans" hidden>BITNET</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="16"><summary><span class="num">17</span> THE NETWORK CORE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Network core = mesh of interconnected routers
+        └──→ <span class="k" tabindex="0">PACKET SWITCHING</span>
+                ├──→ Hosts break application-layer messages into <span class="k" tabindex="0">PACKETS</span>
+                ├──→ Forward packets from one router to the next, across links on the path
+                │    from source to destination
+                └──→ Each packet transmitted at <span class="k" tabindex="0">FULL LINK CAPACITY</span></pre><div class="chk"><b>Quick check:</b> Hosts break application-layer messages into _____<br><button class="shw">Show answer</button> <span class="ans" hidden>PACKETS</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="17"><summary><span class="num">18</span> PACKET SWITCHING - STORE AND FORWARD<span class="st"></span></summary><pre class="tree">        │
+        └──→ Store-and-forward: the <span class="k" tabindex="0">ENTIRE</span> packet must arrive at a router before
+             it can be transmitted on the next link</pre><div class="chk"><b>Quick check:</b> Store-and-forward: the _____ packet must arrive at a router before<br><button class="shw">Show answer</button> <span class="ans" hidden>ENTIRE</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="18"><summary><span class="num">19</span> ONE PACKET, ONE HOP<span class="st"></span></summary><pre class="tree">        │
+        │ One-hop numerical example
+        ↓
+<span class="k" tabindex="0">GIVEN</span>
+        │
+        ├──→ L = 7.5 Mbits
+        └──→ R = 1.5 Mbps
+
+<span class="k" tabindex="0">DELAY</span>
+        │
+        └──→ one-hop transmission delay = L / R = 5 sec</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="19"><summary><span class="num">20</span> ONE PACKET, TWO LINKS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ End-to-end transmission delay = 2 <span class="k" tabindex="0">L/R</span>
+        └──→ because the packet is stored and forwarded at the router
+
+<span class="k" tabindex="0">TIMELINE</span>
+        │
+        ├──→ 0          : source starts transmitting the packet
+        ├──→ <span class="k" tabindex="0">L/R</span>        : entire packet received at router, router can start transmitting
+        └──→ <span class="k" tabindex="0">L/R</span> + <span class="k" tabindex="0">L/R</span>  : entire packet received at destination</pre><div class="chk"><b>Quick check:</b> End-to-end transmission delay = 2 _____<br><button class="shw">Show answer</button> <span class="ans" hidden>L/R</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="20"><summary><span class="num">21</span> ONE PACKET, N LINKS (general)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ 1 packet of L bits
+        ├──→ N links, each with transmission rate R
+        ├──→ Ignore propagation and processing delays
+        └──→ <span class="k" tabindex="0">TRANSMISSION DELAY</span> = N * (<span class="k" tabindex="0">L/R</span>)</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="21"><summary><span class="num">22</span> THREE PACKETS, TWO LINKS<span class="st"></span></summary><pre class="tree">        │
+        │ Same assumptions, but the clock now runs until the <span class="k" tabindex="0">LAST</span> packet arrives
+        ↓
+<span class="k" tabindex="0">TIMELINE</span>
+        │
+        ├──→ 0    : src starts transmitting pkt 1
+        ├──→ <span class="k" tabindex="0">L/R</span>  : pkt 1 at router, src starts pkt 2
+        ├──→ 2<span class="k" tabindex="0">L/R</span> : pkt 1 at dst, pkt 2 at router, src starts pkt 3
+        ├──→ 3<span class="k" tabindex="0">L/R</span> : pkt 2 at dst, pkt 3 at router
+        └──→ 4<span class="k" tabindex="0">L/R</span> : pkt 3 received at dst
+
+<span class="k" tabindex="0">RESULT</span>
+        │
+        └──→ end-to-end delay for all three packets = 4 <span class="k" tabindex="0">L/R</span></pre><div class="chk"><b>Quick check:</b> Same assumptions, but the clock now runs until the _____ packet arrives<br><button class="shw">Show answer</button> <span class="ans" hidden>LAST</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="22"><summary><span class="num">23</span> GENERAL CASE - P PACKETS, N LINKS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ P packets are sent over a series of N links
+        ├──→ All links have transmission rate R
+        ├──→ Packet size = L bits
+        └──→ <span class="k" tabindex="0">END-TO-END DELAY</span> = [ P + (N - 1) ] * (<span class="k" tabindex="0">L/R</span>)
+                │
+                └──→ (P packets go out on the first link) + (the last packet crosses <span class="k" tabindex="0">N-1</span> more links)</pre><div class="chk"><b>Quick check:</b> (P packets go out on the first link) + (the last packet crosses _____ more links)<br><button class="shw">Show answer</button> <span class="ans" hidden>N-1</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="23"><summary><span class="num">24</span> READINGS<span class="st"></span></summary><pre class="tree">        │
+        └──→ &quot;Computer Networking: A Top Down Approach&quot;, Kurose and Ross, 7th ed.
+                └──→ Sections 1.3.1 (till page 51), 1.6, 1.7</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="24"><summary><span class="num">25</span> SLIDE 2 NOTES - QUICK RECAP - PREVIOUS LECTURE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Motivation: networks are important because they are part of our daily
+        │     life.
+        ├──→ Computer Network definition:  two or more networks connected by two or
+        │     more nodes or two or more networks connected by two or more nodes.
+        ├──→ terminology: as hosts end system.
+        ├──→ components: as links (guided vs. unguided) and devices (hosts,
+        │     switches and routers).
+        ├──→ direct vs.  Indirect (point to point and multiple access vs. switching
+        │     and internetwork)
+        ├──→ transmission rate: how many bits can be pushed into the link in one
+        │     second.
+        ├──→ transmission delay is calculated based on the length of the packet
+        │     that is to be transmitted based on the transmission rate of the link.
+        └──→ the internet is an example for a network as it is the largest network
+              in the world.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="25"><summary><span class="num">26</span> SLIDE 4 NOTES - THE INTERNET - “NUTS AND BOLTS”<span class="st"></span></summary><pre class="tree">        │
+        ├──→ nuts and bolts=basic component of the internet.
+        ├──→ Hosts like PC, Server, wireless laptop and smartphone.
+        ├──→ transmission rate (property of the physical mediums (fiber, copper,
+        │     radio))=capacity=bandwidth.
+        ├──→ The number of periods or cycles per second is called frequency. The SI
+        │     unit for frequency is the hertz (Hz). One hertz is the same as one
+        │     cycle per second.
+        ├──→ First, satellites use higher frequencies that are more powerful than
+        │     other radio waves and allow them to concentrate all available power
+        │     into a narrow beam.
+        ├──→ Link:
+        ├──→ https://www.qrg.northwestern.edu/projects/vss/docs/communications/1-
+        │     what-main-difference-radio-ds1.html#:~:text=First%2C%20satellites%20us
+        │     e%20higher%20frequencies,power%20into%20a%20narrow%20beam.&amp;text=They%2
+        │     0are%20much%20more%20sensitive,signal%20from%20other%20radio%20noise.
+        ├──→ Will satellites replace cell towers?
+        ├──→ Capacity Limitations. Secondly, satellites are not designed to handle
+        │     the great cell phone data capacity that consumers are demanding today.
+        │     ... Satellite beams CAN send beams to more locations, but they are
+        │     unable to provide infrastructure similar to traditional cell towers,
+        │     or accommodate such heavy data demands.
+        ├──→ Link:
+        └──→ https://www.celltowerleaseexperts.com/cell-tower-lease-
+              news/satellites-end-near-cell-towers/</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="26"><summary><span class="num">27</span> SLIDE 5 NOTES - THE INTERNET<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The Internet is a “Network of Networks” so it is an interconnection of
+        │     different ISP.
+        ├──→ The Internet is an infrastructure that provides services to
+        │     applications:
+        ├──→ Web, VoIP, email, games, e-commerce, social nets, …
+        ├──→ The Internet is an interconnection of ISPs.
+        └──→ “A protocol defines the format and the order of messages echanged
+              between two  or more communicating entities, as well as the actions
+              taken on the transmission  and/or receipt of a message or other
+              event.”</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="27"><summary><span class="num">28</span> SLIDE 8 NOTES - HOW DO YOU CONNECT TO THE INTERNET?<span class="st"></span></summary><pre class="tree">        │
+        ├──→ All of our devicies are sitting at the network edge.
+        ├──→ Access network is the network that physically connects an end
+        │     system/host to the first router.
+        ├──→ for example, someone that is connecting from home has a host (for
+        │     example a laptop) and it is connecting to the home router so this
+        │     access network is at the edge.
+        └──→ W e can have multiple other options for an access network.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="28"><summary><span class="num">29</span> SLIDE 9 NOTES - HOW DO YOU CONNECT TO THE INTERNET? (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ dedicated connection is for one home only.
+        ├──→ we have different types of DSL, the most common one is the ADSL which
+        │     stands for asymmetric DSL meaning that download and upload speed are
+        │     different, in this case, the download speed is faster than the upload
+        │     speed.
+        ├──→ A symmetric digital subscriber line (SDSL) is a digital subscriber
+        │     line (DSL) that transmits digital data over the copper wires of the
+        │     telephone network, where the bandwidth in the downstream direction,
+        │     from the network to the subscriber, is identical to the bandwidth in
+        │     the upstream direction, from the subscriber to the network.
+        ├──→ Link:
+        ├──→ https://en.wikipedia.org/wiki/Symmetric_digital_subscriber_line
+        ├──→ DSLAM separates (De-multiplexes) the internet signal (analog signal
+        │     from customer that needs to be directed by the DSLAM to the internet
+        │     (the ISP)) and the phone signal.
+        ├──→ dedicated connection: dedicated for one home only.
+        ├──→ each signal operates on different frequency.
+        └──→ without a spilliter, you won’t be able to be onnected to the internet
+              and receive a phone call at the same time (whenever the phone rings,
+              your internet connection will be down) so they mainly use it to be
+              able to use both simultaneously.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="29"><summary><span class="num">30</span> SLIDE 10 NOTES - HOW DO YOU CONNECT TO THE INTERNET? (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ cable modem is a different type of modem works for cables network.
+        ├──→ We have different homes that are connected to the same shared medium
+        │     so this cable (the cable coming from the TV. network (from the CMTS)),
+        │     it is shared between all homes that are connected to it.
+        ├──→ The line from the digital subscriber line access multiplexer (DSLAM)
+        │     is dedicated for single home whereas it is shared (broadcast medium)
+        │     from cable modem termination system (CMTS) between multiple home (so
+        │     in peak hours when all users are using the internet, the connection
+        │     will slow down so this is one downside for using cable network as
+        │     opposed to the telephone network).
+        ├──→ Notes:
+        └──→ At the cable head end, the cable modem termination system (CMTS)
+              serves a similar function as the DSL network’s DSLAM—turning the
+              analog signal sent from the cable modems in many downstream homes back
+              into digital format.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="30"><summary><span class="num">31</span> SLIDE 11 NOTES - HOW DO YOU CONNECT TO THE INTERNET? (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Corporate ISP like, TE DATA.
+        └──→ Cellular ISP like, Vodafone.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="31"><summary><span class="num">32</span> SLIDE 14 NOTES - THE INTERNET’S STRUCTURE (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Mesh network=a fully connected network.
+        ├──→ number of links=N(N-1)/2
+        ├──→ this option does not scale and is not viable.
+        └──→ belal4278@gmail.com</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="32"><summary><span class="num">33</span> SLIDE 15 NOTES - THE INTERNET’S STRUCTURE (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Reduction from N(N-1)/2 (between all N access ISPs) links to N links
+        │     to the global central ISP.
+        ├──→ global ISP will charge the access ISPs for the service it provides to
+        │     them depending on the traffic.
+        └──→ -this option is a bottle neck.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="33"><summary><span class="num">34</span> SLIDE 17 NOTES - THE INTERNET’S STRUCTURE (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Internet structure is hierarchy.
+        ├──→ 1-Another solution is to has IXP (a third-party company can create an
+        │     Internet Exchange Point (IXP) (offers a point where all ISP can be
+        │     interconnected through that point), which is a meeting point where
+        │     multiple ISPs can peer together. An IXP is typically in a stand-alone
+        │     building with its own switches).
+        ├──→ 2-We needed to connect all the global ISPs. One of the solutions is to
+        │     peer (using a peering (direct) link) between global ISPs. This peering
+        │     is settlement free (as they offer each other a service (use each other
+        │     to move its own traffic) so no one is paying the other).
+        └──→ The amount that a customer ISP pays a provider ISP reflects the amount
+              of traffic it exchanges with the provider. To reduce these costs, a
+              pair of nearby ISPs at the same level of the hierarchy can peer, that
+              is, they can directly connect their networks together so that all the
+              traffic between them passes over the direct connection rather than
+              through upstream intermediaries (higher tiers). When two ISPs peer, it
+              is typically settlement-free, that is, neither ISP pays the other.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="34"><summary><span class="num">35</span> SLIDE 18 NOTES - THE INTERNET’S STRUCTURE (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        └──→ In this structure, we may also have a regional network which is a
+              lower level ISP, they used to connect a lower number of devices and
+              they pay the global ISPs to connect to the internet which in return
+              (global ISPs pays the IXPs) pays the IXPs or they do peering (global
+              ISPs may do peering) to connect to other networks (other global ISPs).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="35"><summary><span class="num">36</span> SLIDE 19 NOTES - THE INTERNET’S STRUCTURE (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ A content provider (like google, amazon and facebook) manages access
+        │     (provide content to users) to a central repository of data (Web sites
+        │     and video servers).
+        ├──→ the internet’s structure is a hierarchical structure (that goes from
+        │     your network at home to access ISP to higher tier internet service
+        │     provider).
+        ├──→ By creating its own private network (with servers in datacenters
+        │     spread allover the world), a content provider not only reduces its
+        │     payments to upper-tier ISPs, but also has greater control of how its
+        │     services are ultimately delivered to end users and to save payment to
+        │     the tier1 service providers.
+        ├──→ As the further away the user that needs to connect to web site in the
+        │     content provider, the slower the content will be loaded to him.
+        ├──→ So, Content providers create its own private network with its servers
+        │     in data centers spreading the globe (so users instead of connecting to
+        │     the root server away from them, they connect directly to the closest
+        │     to their geographical location (so one the main goals is to reduce the
+        │     access time so the contents can load very quickly and reduce the load
+        │     on the root server (accelerate internet content delivery)).
+        ├──→ For example we have google.com.eg that we directly connect to it, the
+        │     main advantage of this is to reduce the access time as the content can
+        │     be loaded very quickly and reduce the load on the root server ) where
+        │     they can directly sends the contents to the user instead of going
+        │     through the internet.
+        └──→ Also, they directly connect to lower tiers ISPs instead of going
+              through tier-1 ISPs to save the un-payment to tier-1 ISPs.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="36"><summary><span class="num">37</span> SLIDE 20 NOTES - THE INTERNET’S STRUCTURE (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ the Google private network only carries traffic to/from Google
+        │     servers. The Google private network attempts to “bypass” the upper
+        │     tiers of the Internet by peering (settlement free/instead of paying
+        │     them) with lower-tier ISPs, either by directly connecting with them or
+        │     by connecting with them at IXPs.
+        └──→ the content provider network has nodes that are spread allover the
+              world so its a private network that only allows traffic of this
+              content provider to move around it</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="37"><summary><span class="num">38</span> SLIDE 21 NOTES - THE INTERNET - CHALLENGES<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Open to everyone
+        └──→ As the goal of internet is to connect any two devices so the major
+              challenge is the security.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="38"><summary><span class="num">39</span> SLIDE 22 NOTES - THE INTERNET - CHALLENGES (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Example of security threads is malware
+        ├──→ Maleware definition: is a security thread which is a software runs on
+        │     your device, viruses and worms (both are self-replicating as if they
+        │     infect one device, will spread to other devices) are two types of
+        │     maleware.
+        ├──→ Maleware job: causes harm to crash your device or transmit data to the
+        │     internet without your permission (by controlling your device as a bot
+        │     and use it for DOS attack).
+        ├──→ What is the definition of Viruses and what is it’s job?
+        ├──→ Answer:
+        ├──→ Viruses definition: are malware that require some form of user
+        │     interaction to infect the user’s device (e.g., opening an email
+        │     attachment or visiting a malicious web page,  A virus too can be in
+        │     the form of an exe file too).
+        ├──→ Viruses job: corrupt (damage) or modify or delete files on a targeted
+        │     computer and allows the attacker to control the device and use it for
+        │     DOS attack.
+        ├──→ What is the definition of Worms and what is it’s job?
+        ├──→ Answer:
+        ├──→ Worms definition: Worms are malware that can enter a device without
+        │     any explicit user interaction (spread through a compromised
+        │     application (the hacker controls the application through internet)
+        │     that you run in your device). For example, a user may be running a
+        │     vulnerable (or compromise) network application to which an attacker
+        │     (cybercriminal) can send malware.
+        ├──→ Worms job: corrupt (damage) or modify or delete files on a targeted
+        │     computer and allows the attacker to control the device and use it for
+        │     DOS attack.
+        ├──→ ADDS:
+        ├──→ Computer worms are similar to viruses in that they replicate
+        │     functional copies of themselves and can cause the same type of damage.
+        │     In contrast to viruses, which require the spreading of an infected
+        │     host file, worms are standalone software and do not require a host
+        │     program or human help to propagate.
+        ├──→ Link:
+        ├──→ https://tools.cisco.com/security/center/resources/virus_differences#:~
+        │     :text=Computer%20worms%20are%20similar%20to,or%20human%20help%20to%20p
+        │     ropagate.
+        ├──→ What is the meaning of bots and botnets?
+        ├──→ Answer:
+        ├──→ A bot (short for “robot) is a computer that has been compromised
+        │     through a malware infection (virus or worms) and can be controlled
+        │     remotely by a cybercriminal (hacker).
+        ├──→ A botnet (short for “robot network”) is a network of computers
+        │     infected by malware that are under the control of a single attacker.
+        ├──→ What is the meaning of Dos and DDoS ?
+        ├──→ Answer:
+        ├──→ A DoS attack is a denial of service attack (stop the server from being
+        │     able to offer services so it will deny service to users) where a
+        │     computer (bot which is compromised by an attacker) is used to flood a
+        │     server (it is the target or the victim) with packets (bandwidth
+        │     flooding, the hacker sends much data so that the server is no more
+        │     able to process these data) or with connections (connection flooding,
+        │     the hacker keeps opening connections to the server so that the server
+        │     will be done as it will not be able to handle all these connections).
+        ├──→ A DDoS attack is where multiple systems target a single system with
+        │     a DoS attack. The targeted network is then bombarded with packets from
+        │     multiple locations.
+        ├──→ How the DOS (the simple one not the distributed one, DOS attack from
+        │     one device) can be dedicated?
+        ├──→ Answer:
+        ├──→ one bot can be dedicated easily ad most of the servers put a threshold
+        │     at the number of connections (10 connections) that one IP can open.
+        ├──→ In case one IP (one bot) tries to open more than 10 connections, the
+        │     server will not accept any connections from that IP.
+        └──→ So, attackers do DDOS (as it is hard to be dedicated) from botnets not
+              DOS (as it can be easily dedicated) from one bot.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="39"><summary><span class="num">40</span> SLIDE 23 NOTES - THE INTERNET - CHALLENGES (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ What is the meaning of Packets sniffing and how it can be done?
+        ├──→ Answer: done by using promiscuous network interface reads/records all
+        │     packets (including passwords and credit card numbers) passing by
+        │     placing a passive receiver in the vicinity of the wireless transmitter
+        │     or wired broadcast transmitter (for example multi-access network in a
+        │     lab.).
+        ├──→ there are two types of Packets sniffing with different implementation
+        │     as follows:
+        ├──→ Passive:  means that the third-part person just copy the message.
+        ├──→ Active: can reply previous messages and modify (alter or delete)
+        │     messages in transit.
+        ├──→ Why passive packet sniffers are difficult to be detected?
+        ├──→ Answer: as passive packet sniffers do not inject packets (chuncks of
+        │     data) into the channel—they are difficult to detect.
+        ├──→ What is the meaning of Packets spoofing?
+        └──→ Answer: masquerade of one entity as some other (pretending to be
+              someone else) to Inject packets into the Internet with a false source
+              address (not the sender IP address).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="40"><summary><span class="num">41</span> SLIDE 24 NOTES - THE INTERNET - HISTORY<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Considering military concerns, why they needs packet switched based
+        │     network not a circuit switched one?
+        ├──→ Answer:
+        ├──→ the main goal of the Arpanet changed to surviving a nuclear attack
+        │     meaning that after facing a nuclear attack, we need the network to
+        │     still operational to still send and receive through it and the
+        │     solution was to use packet switching as in packet switching the root
+        │     is discovered (not one fixed root from source to destination) and if
+        │     this root is destroyed, the connection between source and destination
+        │     is still available as the packets will go through other roots.
+        ├──→ What is the Difference between Packet Switching and Circuit Switching
+        │     (Packet switching vs. circuit switching)?
+        ├──→ Answer:
+        ├──→ In circuit-switched networks, the resources (buffers and links) needed
+        │     along a path to provide for communication between the end systems are
+        │     reserved for the duration of the communication session between the end
+        │     systems.
+        ├──→ In packet-switched networks (in which messages are divided into chunks
+        │     called packets and passing these packets into different roots to reach
+        │     its destination), these resources are not reserved (shared between
+        │     multiple users); a session’s messages use the resources on demand and,
+        │     as a consequence, packets may have to wait (that is, queue as there is
+        │     no guarantee to transmitted immediately and it may be dropped if the
+        │     queue is full) for access to a communication link.
+        ├──→ -What is ARPANET?
+        ├──→ Answer: The Advanced Research Projects Agency Network (ARPANET) was
+        │     the first wide-area packet-switching network with distributed control
+        │     and one of the first networks to implement the TCP/IP protocol suite.
+        │     Its initial purpose was to link computers at Pentagon funded research
+        │     institutions over telephone lines (circuit switched). ARPANET’s
+        │     purpose was always more academic than military.
+        ├──→ Why did the military use the Internet?
+        ├──→ Answer:
+        ├──→ At the height of the Cold War, military commanders were seeking a
+        │     computer communications system without a central core, with no
+        │     headquarters or base of operations that could be attacked and
+        │     destroyed by enemies thus blacking out the entire network in one fell
+        │     swoop.
+        ├──→ Considering military concerns, why they needs packet switched based
+        │     network not a circuit switched one?
+        ├──→ Answer:
+        ├──→ the main goal of the Arpanet changed to surviving a nuclear attack
+        │     meaning that after facing a nuclear attack, we need the network to
+        │     still operational to still send and receive through it and the
+        │     solution was to use packet switching as in packet switching the root
+        │     is discovered (not one fixed root from source to destination) and if
+        │     this root is destroyed, the connection between source and destination
+        │     is still available as the packets will go through other roots.
+        ├──→ The Advanced Research Projects Agency (ARPA), an arm of the U.S.
+        │     Defense Department, funded the development of the Advanced Research
+        │     Projects Agency Network (ARPANET) in the late 1960s.
+        ├──→ The Pentagon is the headquarters building of the United States
+        │     Department of Defense.
+        ├──→ internetworking was created (to connect theses different networks)
+        ├──→ Why ALOHANET (first wireless network) Is meant to be wirelessly?
+        ├──→ As Hawaii is a group of volcanic islands in the central Pacific Ocean
+        │     so it was difficult to create submarine links to connect universities
+        │     in the Hawaian island.
+        ├──→ Why in 1990’s the ARPANET ceased to exist?
+        ├──→ Answer: its links were too slow to handle the traffic but that was not
+        │     a problem as more networks were created.
+        ├──→ Defense Advanced Research Projects Agency (DARPA).
+        ├──→ DARPA gave us the satellite-based global positioning system (GPS),
+        │     stealth aircraft and the precursor to the internet.
+        ├──→ The Internet owes its existence to the Cold War (between USA and
+        │     Soviet union) is well known.
+        ├──→ The Internet was first invented for academic  purpose and then turned
+        │     to military purposes (within the cold war), and then expanded to the
+        │     purpose of communication among scientists.
+        └──→ Hawaii is a group of volcanic islands in the central Pacific Ocean.
+              The islands lie 2,397 miles (3,857 km) from San Francisco, California,
+              to the east and 5,293 miles (8,516 km) from Manila, in the
+              Philippines, to the west.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="41"><summary><span class="num">42</span> SLIDE 25 NOTES - THE INTERNET - HISTORY (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ killer apps:
+        ├──→ Without these app.s, the internet would be killed. The core app.s that
+        │     makes the internet, without theses app.s the internet would loss a lot
+        │     of its importance.
+        ├──→ -What is Hangout app used for?
+        ├──→ What is the meaning of killer apps (marketing term)?
+        ├──→ Answer: Without these app.s, the internet would be killed. The core
+        │     app.s that makes the internet, without theses app.s the internet would
+        │     loss a lot of its importance (without these app.s, the internet would
+        │     be killed).
+        ├──→ Google Hangouts is a unified communications service that allows
+        │     members to initiate and participate in text, voice or video chats,
+        │     either one-on-one or in a group.
+        ├──→ wireless connectivity enable user to be connected on the go via
+        │     smartphones which enabled the location-specific apps to shown up which
+        │     is useful to locate your location on the go and provide services based
+        │     on your location (you can been shown a map for all near restaurants).
+        ├──→ This wireless connectivity made handheld computers meaningful.
+        ├──→ Why Cloud service providers is useful?
+        ├──→ Answer: allows users to use servers on the cloud instead of buying
+        │     your own servers.
+        ├──→ Adds:
+        ├──→ What are cloud definition and examples?
+        ├──→ Cloud services Definition:  uses the internet for storing and managing
+        │     data on remote servers, and then access data via the internet rather
+        │     than an on-site server.
+        ├──→ Examples:
+        └──→ Application hosting</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="42"><summary><span class="num">43</span> SLIDE 26 NOTES - THE NETWORK CORE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Network core (as opposed to the network edge) is a mesh of
+        │     interconnected routers that built the actual core of the network which
+        │     enables to pass data through the network and create the actual
+        │     connections between different networks.
+        ├──→ The message can be created by some application, may be your web
+        │     browser.
+        ├──→ We look at the internet as specific example of a computer network.
+        ├──→ A web browser is an application for accessing websites. When a user
+        │     requests a web page from a particular website, the browser retrieves
+        │     its files from a web server and then displays the page on the user&#x27;s
+        │     screen.
+        ├──→ Link:
+        └──→ https://en.wikipedia.org/wiki/Web_browser</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="43"><summary><span class="num">44</span> SLIDE 27 NOTES - PACKET SWITCHING: STORE-AND-FORWARD<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Packet switching: means how to move the packet through the network.
+        ├──→ Because the router employs store-and-forwarding, at this instant of
+        │     time, the router cannot transmit the bits it has received; instead it
+        │     must first buffer (i.e., “store”) the packet’s bits. Only after the
+        │     router has received all of the packet’s bits can it begin to transmit
+        │     (i.e., “forward”) the packet onto the outbound link
+        ├──→ Link:
+        └──→ Book, page 53</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="44"><summary><span class="num">45</span> SLIDE 28 NOTES - PACKET SWITCHING: STORE-AND-FORWARD (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ That is, the propagation delay is d/s, where d is the distance between
+        │     router A and router B and s is the propagation speed of the link. Once
+        │     the last bit of the packet propagates to node B, it and all the
+        │     preceding bits of the packet are stored in router B. The whole process
+        │     then continues with router B now performing the forwarding. In wide-
+        │     area networks, propagation delays are on the order of milliseconds.
+        ├──→ Link:
+        └──→ Book, page 67</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="45"><summary><span class="num">46</span> SLIDE 30 NOTES - PACKET SWITCHING: STORE-AND-FORWARD (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ What does hop mean in networking?
+        ├──→ A hop is a computer networking term that refers to the number of
+        │     routers that a packet (a portion of data) passes through from its
+        │     source to its destination.
+        ├──→ Link:
+        └──→ https://www.lifewire.com/what-are-hops-hop-counts-
+              2625905#:~:text=A%20hop%20is%20a%20computer,%2C%20access%20points%2C%2
+              0and%20repeaters.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="46"><summary><span class="num">47</span> SLIDE 31 NOTES - PACKET SWITCHING: STORE-AND-FORWARD (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        └──→ N links and N-1 routers.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="47"><summary><span class="num">48</span> SLIDE 34 NOTES - PACKET SWITCHING: STORE-AND-FORWARD (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        └──→ N links and N-1 hops</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+</main></div>
+<script>
+var KEY='netstudy.v1.l02',st=JSON.parse(localStorage.getItem(KEY)||'{}');
+var cs=[].slice.call(document.querySelectorAll('details.card'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st))}
+function paint(){var ok=0,no=0;cs.forEach(function(c){var v=st[c.dataset.i];c.classList.toggle('ok',v==='ok');c.classList.toggle('no',v==='no');c.querySelector('.st').textContent=v==='ok'?'got it':(v==='no'?'review':'');if(v==='ok')ok++;if(v==='no')no++});
+document.getElementById('prog').textContent='Got it: '+ok+' / '+cs.length+'   Review: '+no}
+cs.forEach(function(c){
+ c.querySelector('.rec').onclick=function(e){e.preventDefault();c.open=true;c.classList.toggle('testing');[].forEach.call(c.querySelectorAll('.k'),function(k){k.classList.remove('show')})};
+ c.querySelector('.got').onclick=function(){st[c.dataset.i]='ok';save();paint()};
+ c.querySelector('.rev').onclick=function(){st[c.dataset.i]='no';save();paint()};
+ [].forEach.call(c.querySelectorAll('.k'),function(k){k.onclick=function(){k.classList.toggle('show')}});
+});
+document.getElementById('all').onclick=function(){cs.forEach(function(c){c.open=true})};
+document.getElementById('none').onclick=function(){cs.forEach(function(c){c.open=false})};
+document.getElementById('tm').onclick=function(){var b=document.getElementById('tm');document.body.classList.toggle('test');b.classList.toggle('on');b.textContent=document.body.classList.contains('test')?'Show all terms':'Test all';[].forEach.call(document.querySelectorAll('.k'),function(k){k.classList.remove('show')});};
+document.getElementById('rs').onclick=function(){st={};save();paint()};
+[].forEach.call(document.querySelectorAll('.shw'),function(b){b.onclick=function(){var a=b.parentNode.querySelector('.ans');a.hidden=!a.hidden}});
+paint();
+</script><script src="nav.js" data-cur="1"></script></body></html>
