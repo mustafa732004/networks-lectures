@@ -1,0 +1,1066 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study mode</title><link rel="stylesheet" href="style.css">
+<style>
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;position:sticky;top:0;background:#0d1117;padding:8px 0;z-index:5}
+.tools button,.act button{background:#151b24;color:#d8dee7;border:1px solid #222b37;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
+.tools button.on{background:#16211c;color:#7ee0a2;border-color:#2f6b4a}
+.prog{font-size:13px;color:#8b98a9;margin:4px 0 10px}
+details.card{border:1px solid #222b37;border-radius:10px;margin:0 0 12px;background:#10151c}
+details.card.ok{border-left:3px solid #7ee0a2}details.card.no{border-left:3px solid #e6c07b}
+details.card summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;color:#d8dee7}
+details.card summary .num{font-family:ui-monospace,monospace;color:#5b6878;margin-right:8px}
+details.card summary .st{float:right;font-size:12px;color:#7ee0a2}
+details.card.no summary .st{color:#e6c07b}
+details.card pre.tree{margin:0 10px 10px}
+.act{display:flex;gap:8px;padding:0 10px 12px;flex-wrap:wrap}
+.chk{margin:0 10px 10px;padding:10px;background:#0f151d;border:1px dashed #2f6b4a;border-radius:8px;font-size:13px;color:#b9c4d0}.chk button{margin-top:6px;background:#151b24;color:#7ee0a2;border:1px solid #2f6b4a;border-radius:6px;padding:5px 10px}.ans{color:#7ee0a2;font-weight:700}
+.k{color:#7ee0a2;font-weight:600;border-bottom:1px dotted #2f6b4a;cursor:pointer}
+body.test .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;text-shadow:none;user-select:none}
+.card.testing .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;user-select:none}
+details.note summary{color:#8b98a9;font-weight:400}
+</style></head><body><div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span class="bar-num">STUDY MODE</span></header><main>
+<h1>TCP/IP Network Architecture</h1><p class="sub">Study mode (sample). Tap a title to open or close. Green words are the key terms. Test me hides them, tap a box to reveal it.</p>
+<div class="tools"><button id="all">Open all</button><button id="none">Close all</button><button id="tm">Test all</button><button id="rs">Reset marks</button></div>
+<div class="prog" id="prog"></div>
+<details class="card" data-i="0"><summary><span class="num">01</span> QUICK RECAP - LAYERED ARCHITECTURE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Modularity: flexibility in designing, modifying and evolving networks
+        ├──→ Reusability: functionality of one lower layer shared by many upper layers
+        ├──→ Encapsulation and decapsulation
+        └──→ The <span class="k" tabindex="0">OSI</span> reference model
+
+<span class="k" tabindex="0">QUICK RECAP</span> - <span class="k" tabindex="0">TWO KINDS</span> OF <span class="k" tabindex="0">COMMUNICATION</span>
+        │
+        ├──→ <span class="k" tabindex="0">END-TO-END</span>: communication between peer processes
+        ├──→ <span class="k" tabindex="0">SINGLE HOP</span>: interaction of peer processes across one link
+        ├──→ End-to-end delivery
+        └──→ Host-to-host delivery</pre><div class="chk"><b>Quick check:</b> _____: communication between peer processes<br><button class="shw">Show answer</button> <span class="ans" hidden>END-TO-END</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="1"><summary><span class="num">02</span> TCP/IP NETWORK ARCHITECTURE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Set of protocols that allow communication across multiple <span class="k" tabindex="0">DIVERSE</span> networks
+        ├──→ Evolved out of research
+        │       └──→ transferring packets across the <span class="k" tabindex="0">ARPANET</span>, a packet radio network,
+        │            and a packet satellite network
+        └──→ GOALS
+                ├──→ <span class="k" tabindex="0">ROBUSTNESS</span> with regard to failures
+                └──→ <span class="k" tabindex="0">FLEXIBILITY</span> in operating over diverse networks</pre><div class="chk"><b>Quick check:</b> Set of protocols that allow communication across multiple _____ networks<br><button class="shw">Show answer</button> <span class="ans" hidden>DIVERSE</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="2"><summary><span class="num">03</span> OSI LAYERS VS TCP/IP LAYERS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">TCP/IP</span> contains 5 <span class="k" tabindex="0">LAYERS</span> only
+        ├──→ Presentation and Session layers are NOT present in the <span class="k" tabindex="0">TCP/IP</span> model
+        └──→ The <span class="k" tabindex="0">TCP/IP</span> network architecture pre-empted the <span class="k" tabindex="0">OSI</span> model</pre><div class="chk"><b>Quick check:</b> _____ contains 5 LAYERS only<br><button class="shw">Show answer</button> <span class="ans" hidden>TCP/IP</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="3"><summary><span class="num">04</span> TCP/IP APPLICATION LAYER<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Equivalent to <span class="k" tabindex="0">OSI</span> Application, Presentation AND Session
+        ├──→ Includes network applications and their protocols
+        ├──→ Protocols for remote login, e-mail, file transfer
+        │       └──→ Telnet, <span class="k" tabindex="0">SMTP</span>, <span class="k" tabindex="0">FTP</span>, <span class="k" tabindex="0">HTTP</span>, <span class="k" tabindex="0">DNS</span>
+        └──→ At the application layer we deal with <span class="k" tabindex="0">MESSAGES</span></pre><div class="chk"><b>Quick check:</b> Equivalent to _____ Application, Presentation AND Session<br><button class="shw">Show answer</button> <span class="ans" hidden>OSI</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="4"><summary><span class="num">05</span> TCP/IP TRANSPORT LAYER<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Transports application layer messages between application <span class="k" tabindex="0">END POINTS</span>
+        ├──→ At the transport layer we deal with <span class="k" tabindex="0">SEGMENTS</span> (like in the <span class="k" tabindex="0">OSI</span> model)
+        └──→ <span class="k" tabindex="0">TWO TYPES</span> OF <span class="k" tabindex="0">SERVICE</span>
+                ├──→ Reliable connection-oriented transfer of a <span class="k" tabindex="0">BYTE STREAM</span> (<span class="k" tabindex="0">TCP</span>)
+                └──→ Best-effort connectionless transfer of individual <span class="k" tabindex="0">MESSAGES</span> (<span class="k" tabindex="0">UDP</span>)</pre><div class="chk"><b>Quick check:</b> Transports application layer messages between application _____ POINTS<br><button class="shw">Show answer</button> <span class="ans" hidden>END</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="5"><summary><span class="num">06</span> TCP<span class="st"></span></summary><pre class="tree">        │
+        │ Transmission Control Protocol
+        ↓
+        ├──→ Reliable, connection-oriented
+        ├──→ <span class="k" tabindex="0">FLOW CONTROL</span> (only for the sender and the receiver)
+        │       └──→ sender/receiver speed matching
+        ├──→ <span class="k" tabindex="0">CONGESTION CONTROL</span> (network wide)
+        │       └──→ source throttles transmission rate when the network is congested
+        └──→ Applications/protocols on top of <span class="k" tabindex="0">TCP</span>
+                └──→ <span class="k" tabindex="0">HTTP</span>, <span class="k" tabindex="0">FTP</span>, <span class="k" tabindex="0">SMTP</span></pre><div class="chk"><b>Quick check:</b> _____ CONTROL (only for the sender and the receiver)<br><button class="shw">Show answer</button> <span class="ans" hidden>FLOW</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="6"><summary><span class="num">07</span> UDP<span class="st"></span></summary><pre class="tree">        │
+        │ User Datagram Protocol
+        ↓
+        ├──→ No error recovery
+        ├──→ No flow control
+        ├──→ No congestion control
+        └──→ Applications on top of <span class="k" tabindex="0">UDP</span>
+                ├──→ Streaming media
+                ├──→ Online games
+                └──→ VoIP</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="7"><summary><span class="num">08</span> TCP/IP NETWORK LAYER<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Handles transfer of information <span class="k" tabindex="0">ACROSS MULTIPLE NETWORKS</span>
+        │       └──→ to send data from source host to destination host
+        ├──→ Contains IP (Internet Protocol) and other routing protocols
+        │       └──→ <span class="k" tabindex="0">ARP</span> and <span class="k" tabindex="0">IGMP</span>
+        ├──→ <span class="k" tabindex="0">ROUTING</span>
+        ├──→ <span class="k" tabindex="0">CONGESTION CONTROL</span> (network-wide)
+        └──→ IP <span class="k" tabindex="0">ADDRESSING</span></pre><div class="chk"><b>Quick check:</b> Handles transfer of information _____ MULTIPLE NETWORKS<br><button class="shw">Show answer</button> <span class="ans" hidden>ACROSS</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="8"><summary><span class="num">09</span> NETWORK LAYER - DATAGRAMS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ At the network layer we deal with <span class="k" tabindex="0">PACKETS</span>
+        │       └──→ IP packets = <span class="k" tabindex="0">DATAGRAMS</span>
+        ├──→ Provides <span class="k" tabindex="0">BEST-EFFORT CONNECTIONLESS</span> transfer
+        └──→ This makes the system <span class="k" tabindex="0">ROBUST</span>
+                ├──→ if a failure occurs, packets are routed around the points of failure
+                ├──→ -&gt; no need to set up connections
+                ├──→ IP packets are exchanged between routers without connection setup
+                └──→ packets are routed <span class="k" tabindex="0">INDEPENDENTLY</span></pre><div class="chk"><b>Quick check:</b> At the network layer we deal with _____<br><button class="shw">Show answer</button> <span class="ans" hidden>PACKETS</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="9"><summary><span class="num">10</span> TCP/IP DATA LINK LAYER<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">HOP-TO-HOP</span> communication
+        │       └──→ to the <span class="k" tabindex="0">NEXT NODE</span> along the route
+        ├──→ Can provide reliable delivery over <span class="k" tabindex="0">ONE HOP</span>
+        ├──→ Ethernet protocol, WiFi protocol
+        └──→ Along its route one frame may be handled by <span class="k" tabindex="0">DIFFERENT</span> link layer
+             protocols at different links</pre><div class="chk"><b>Quick check:</b> Along its route one frame may be handled by _____ link layer<br><button class="shw">Show answer</button> <span class="ans" hidden>DIFFERENT</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="10"><summary><span class="num">11</span> TCP/IP PHYSICAL LAYER<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Move individual <span class="k" tabindex="0">BITS</span> from one node to the next
+        └──→ Protocols used depend on the <span class="k" tabindex="0">TRANSMISSION MEDIUM</span></pre><div class="chk"><b>Quick check:</b> Move individual _____ from one node to the next<br><button class="shw">Show answer</button> <span class="ans" hidden>BITS</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="11"><summary><span class="num">12</span> IP AS THE WAIST<span class="st"></span></summary><pre class="tree">        │
+        ├──→ All higher-layer protocols access the network <span class="k" tabindex="0">THROUGH</span> IP
+        └──→ -&gt; independence from underlying network technologies</pre><div class="chk"><b>Quick check:</b> All higher-layer protocols access the network _____ IP<br><button class="shw">Show answer</button> <span class="ans" hidden>THROUGH</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="12"><summary><span class="num">13</span> ADDRESSING - PORT NUMBERS<span class="st"></span></summary><pre class="tree">        │
+        │ At the transport layer
+        ↓
+        ├──→ Differentiate between multiple processes running on the same host
+        ├──→ Servers have <span class="k" tabindex="0">WELL-KNOWN</span> port numbers: e.g. port 80 for <span class="k" tabindex="0">HTTP</span>
+        └──→ Clients have <span class="k" tabindex="0">EPHEMERAL</span> (temporary) port numbers
+                └──→ random port chosen for the client software</pre><div class="chk"><b>Quick check:</b> Servers have _____ port numbers: e.g. port 80 for HTTP<br><button class="shw">Show answer</button> <span class="ans" hidden>WELL-KNOWN</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="13"><summary><span class="num">14</span> ADDRESSING - IP ADDRESS<span class="st"></span></summary><pre class="tree">        │
+        │ At the network layer: <span class="k" tabindex="0">LOGICAL</span> IP addressing
+        ↓
+        ├──→ A logical address assigned to the device at the network layer
+        ├──→ Required for communication between devices
+        └──→ IP address <span class="k" tabindex="0">MAY CHANGE</span></pre><div class="chk"><b>Quick check:</b> At the network layer: _____ IP addressing<br><button class="shw">Show answer</button> <span class="ans" hidden>LOGICAL</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="14"><summary><span class="num">15</span> ADDRESSING - MAC ADDRESS<span class="st"></span></summary><pre class="tree">        │
+        │ At the data link layer: Medium Access Control (<span class="k" tabindex="0">MAC</span>) addresses
+        ↓
+        ├──→ Hardware address assigned by the <span class="k" tabindex="0">MANUFACTURER</span> of the <span class="k" tabindex="0">NIC</span>
+        └──→ <span class="k" tabindex="0">MAC</span> address is <span class="k" tabindex="0">STATIC</span></pre><div class="chk"><b>Quick check:</b> At the data link layer: Medium Access Control (_____) addresses<br><button class="shw">Show answer</button> <span class="ans" hidden>MAC</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="15"><summary><span class="num">16</span> PDUs AND ADDRESSES AT EACH TCP/IP LAYER<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Application : <span class="k" tabindex="0">MESSAGE</span>
+        ├──→ Transport   : <span class="k" tabindex="0">SEGMENT</span>            [<span class="k" tabindex="0">PORT NUMBER</span>]
+        ├──→ Network     : <span class="k" tabindex="0">PACKET</span> (IP datagram) [IP <span class="k" tabindex="0">ADDRESS</span>]
+        ├──→ Data Link   : <span class="k" tabindex="0">FRAME</span>              [<span class="k" tabindex="0">MAC ADDRESS</span>]
+        └──→ Physical    : <span class="k" tabindex="0">BITS</span></pre><div class="chk"><b>Quick check:</b> Transport   : _____            [PORT NUMBER]<br><button class="shw">Show answer</button> <span class="ans" hidden>SEGMENT</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="16"><summary><span class="num">17</span> EXAMPLE NETWORK<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Server, PC and Workstation
+        ├──→ Ethernet <span class="k" tabindex="0">LAN</span>
+        ├──→ A router (default router) connecting the <span class="k" tabindex="0">LAN</span> to the PC over a
+        │    point-to-point link
+        └──→ <span class="k" tabindex="0">PPP</span> used as data link control on that link</pre><div class="chk"><b>Quick check:</b> A router (default router) connecting the _____ to the PC over a<br><button class="shw">Show answer</button> <span class="ans" hidden>LAN</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="17"><summary><span class="num">18</span> SCENARIO 1 - WORKSTATION TO SERVER (SAME LAN)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Workstation sends an IP datagram to the server
+        ├──→ The IP datagram header contains the IP address of the server AND
+        │    the IP address of the workstation
+        ├──→ The IP entity in the workstation checks its <span class="k" tabindex="0">ROUTING TABLE</span>
+        │       └──→ found in table: connected to the <span class="k" tabindex="0">SAME</span> network
+        ├──→ The IP entity passes the datagram to the <span class="k" tabindex="0">ETHERNET DEVICE DRIVER</span>
+        ├──→ <span class="k" tabindex="0">ENCAPSULATION</span>: the Ethernet device driver prepares a <span class="k" tabindex="0">FRAME</span>
+        │       └──→ frame header contains source and destination physical addresses
+        │            (<span class="k" tabindex="0">MAC</span> addresses) and the network protocol type (IP)
+        ├──→ The frame is <span class="k" tabindex="0">BROADCAST</span> over the <span class="k" tabindex="0">LAN</span>
+        └──→ The server&#x27;s <span class="k" tabindex="0">NIC</span> recognizes the frame and passes the IP datagram to
+             its IP entity</pre><div class="chk"><b>Quick check:</b> The IP entity in the workstation checks its _____ TABLE<br><button class="shw">Show answer</button> <span class="ans" hidden>ROUTING</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="18"><summary><span class="num">19</span> SCENARIO 2 - SERVER TO PC (THROUGH THE DEFAULT ROUTER)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Server wants to send an IP datagram to the PC
+        ├──→ The IP entity at the server checks its <span class="k" tabindex="0">ROUTING TABLE</span>
+        │       ├──→ entry for the IP address of the PC NOT found
+        │       └──→ entry for the network ID portion of the PC&#x27;s IP NOT found
+        ├──→ -&gt; GO TO <span class="k" tabindex="0">THE DEFAULT ROUTER</span>
+        ├──→ The IP entity passes the datagram to the Ethernet device driver
+        ├──→ The Ethernet driver prepares a frame
+        │       ├──→ source physical address = s (server)
+        │       ├──→ destination physical address = r (router)
+        │       └──→ the destination IP address <span class="k" tabindex="0">INSIDE</span> the datagram is still the PC&#x27;s
+        ├──→ The Ethernet frame is broadcast over the <span class="k" tabindex="0">LAN</span>
+        │       └──→ src <span class="k" tabindex="0">MAC</span> = s, dest <span class="k" tabindex="0">MAC</span> = r
+        ├──→ The router&#x27;s <span class="k" tabindex="0">NIC</span> captures the frame and examines it
+        ├──→ The <span class="k" tabindex="0">NIC</span> passes the IP datagram to the IP entity
+        ├──→ The IP entity discovers the IP address is that of a <span class="k" tabindex="0">DIFFERENT</span> device
+        ├──→ The router checks its routing table
+        │       └──→ entry for the PC IS found (<span class="k" tabindex="0">PPP</span> link)
+        ├──→ The router encapsulates the IP datagram in a <span class="k" tabindex="0">PPP</span> frame
+        └──→ The <span class="k" tabindex="0">PPP</span> receiver at the PC receives the frame and passes the IP
+             datagram to its IP entity
+
+<span class="k" tabindex="0">KEY IDEA</span>
+        │
+        └──→ The <span class="k" tabindex="0">MAC</span> addresses change at every hop; the IP addresses do not</pre><div class="chk"><b>Quick check:</b> The IP entity at the server checks its _____ TABLE<br><button class="shw">Show answer</button> <span class="ans" hidden>ROUTING</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="19"><summary><span class="num">20</span> AT HIGHER LAYERS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ PC requests a web page from the server
+        ├──→ Connection setup
+        └──→ Server handles <span class="k" tabindex="0">MULTIPLE</span> connections simultaneously
+
+<span class="k" tabindex="0">QUESTION</span>
+        │
+        └──→ How does the server know which connection a message belongs to?
+
+<span class="k" tabindex="0">ANSWER</span>
+        │
+        └──→ An end-to-end process-to-process communication is uniquely identified by
+                ├──→ <span class="k" tabindex="0">SOURCE SOCKET ADDRESS</span>: (src port #, src IP, protocol)
+                └──→ <span class="k" tabindex="0">DESTINATION SOCKET ADDRESS</span>: (dest port #, dest IP, protocol)</pre><div class="chk"><b>Quick check:</b> Server handles _____ connections simultaneously<br><button class="shw">Show answer</button> <span class="ans" hidden>MULTIPLE</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="20"><summary><span class="num">21</span> NETWORK PERFORMANCE METRICS - WHY<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">NETWORKS IDEALLY</span>
+        │       ├──→ Move as much data as required
+        │       ├──→ Between any two end systems
+        │       ├──→ Immediately
+        │       └──→ Without loss
+        │
+        ├──→ NETWORKS IN <span class="k" tabindex="0">REALITY</span>
+        │       ├──→ Constrained throughput
+        │       ├──→ Delays
+        │       └──→ Packet loss
+        │
+        └──→ <span class="k" tabindex="0">GOAL</span>: quantify delay, loss and throughput
+                └──→ Packets queue in router buffers when the arrival rate temporarily
+                     exceeds the output link capacity</pre><div class="chk"><b>Quick check:</b> _____: quantify delay, loss and throughput<br><button class="shw">Show answer</button> <span class="ans" hidden>GOAL</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="21"><summary><span class="num">22</span> READINGS<span class="st"></span></summary><pre class="tree">        │
+        └──→ &quot;Communication Networks: Fundamental Concepts and Key Architectures&quot;,
+             Leon-Garcia and Widjaja, 2nd ed.
+                └──→ Section 2.3</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="22"><summary><span class="num">23</span> SLIDE 2 NOTES - QUICK RECAP<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Network is complex (a lot of devices connected to the same network
+        │     with different hardware and software) and is need to be organized.
+        ├──→ Monolithic design failed (is not efficient) to organize networks as it
+        │     is not scalable and its maintenance (changing, modifying, and
+        │     updating) is very difficult (as the change have to be propagate
+        │     through the whole code in case of software).
+        ├──→ a layered architecture is suitable to organize the network as the
+        │     layers are separate modules and this modularity at the design allows
+        │     for the flexibility and some modules of the layered architecture can
+        │     be reused (as some upper layers all use the same lower layer).
+        ├──→ Encapsulation happens at the sender side when each lower layer
+        │     receives the PDU of its upper layer and adds its own header and sends
+        │     it to its lower layer and so on until the packet is received by the
+        │     destination.
+        └──→ and decapsulation happens at the dest. Where each layer extracts the
+              header and uses the control information to process the packet and
+              sends the packet up to the layer above layer until the massage is
+              received at the dest. application layer.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="23"><summary><span class="num">24</span> SLIDE 3 NOTES - QUICK RECAP<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Note:
+        ├──→ Here hop is used as a link.
+        ├──→ Important note:
+        ├──→ 1) -Layer 7-4, are responsible for the peer process on the source
+        │     machine and on the destination machine (the two machines that need to
+        │     communicate) so, they are responsible for end to end communication
+        │     between the peer process on the source and the destination machine.
+        ├──→ Layer 1-3, are responsible for interaction of peer process across a
+        │     single hop only.
+        ├──→ 2) The service provided by the Transport layer vs. the service
+        │     provided by the Network layer:
+        ├──→ Transport layer provides, End to End delivery, delivery from a
+        │     specific process on the source machine to a specific process on the
+        │     destination machine.
+        ├──→ Network layer responsible for Host to Host delivery, delivery of the
+        │     packet from the source machine to the destination machine but the
+        │     specific process on the machine is decided by the Transport layer.
+        ├──→ 3) The Network layer operates across a single hop but the summation of
+        │     all network layers throughout the path that the packet takes results
+        │     in host to host delivery (the summation of all the communication
+        │     between the different Network layers on the different routers across
+        │     the route of the packet will result in Host to Host delivery).
+        ├──→ Layer 7-4 are responsible for End-to-End Communication between peer
+        │     processes (processes on the source machine and the destination
+        │     machine).
+        ├──→ Layer 3-1 are responsible for Interaction of peer processes (processes
+        │     on two machines that are connected in the network through a single
+        │     hop) across a single hop.
+        ├──→ the service provided by the Transport layer vs. the service provided
+        │     by the Network layer:
+        ├──→ -Transport layer: End-to-end delivery (delivery from a specific
+        │     process on the source machine to a specific process on the destination
+        │     machine).
+        ├──→ -Network layer: Host-to-host delivery (delivery of the packet form the
+        │     source machine to the destination machine) but the specific process on
+        │     the machine is decided by the Transport layer.
+        ├──→ Important Note:
+        ├──→ The network layer operates across a single hop but the summation of
+        │     all network layers throughout the path that the packet takes results
+        │     in host to host delivery.
+        ├──→ Link:
+        ├──→ https://www.cloudflare.com/learning/network-layer/what-is-the-network-
+        │     layer/
+        ├──→ Note:
+        ├──→ Is a switch a hop?
+        ├──→ Hop count only considers devices which perform routing. As a result,
+        │     routers and firewalls which perform routing are all considered in hop
+        │     counts. Repeaters, firewalls which are not routers, hubs and switches
+        │     are not considered in hop counts, as they do not route.
+        ├──→ Link:
+        ├──→ https://www.techopedia.com/definition/26127/hop-count
+        ├──→ Which layer has only one link to use in a network?
+        ├──→ Link layer protocols  The link layer in the TCP/IP model is a
+        │     descriptive realm of networking protocols that operate only on the
+        │     local network segment (link) that a host is connected to. Such
+        │     protocol packets are not routed to other networks.
+        ├──→ Link:
+        └──→ https://en.wikipedia.org/wiki/Link_layer</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="24"><summary><span class="num">25</span> SLIDE 4 NOTES - THE TCP/IP NETWORK ARCHITECTURE PRE-EMPTED THE OSI<span class="st"></span></summary><pre class="tree">        │
+        ├──→ OSI model was rather a theoretical model, it was used for education
+        │     purposes and it was very well documented but it is pre-empted by the
+        │     TCP/IP network architecture which was already running and used by
+        │     multiple devices and it was the seed for todays internet.
+        ├──→ It is called the TCP/IP network architecture after the two main
+        │     protocols of the protocol stack (protocol suite) of this architecture,
+        │     the transmission control protocol of the Transport layer and the
+        │     internet protocol of the Network layer.
+        ├──→ Bad timing
+        ├──→ By the time it took to develop OSI protocol standards, TCP/IP network
+        │     architecture emerged as an alternative for open system interconnection
+        │     (OSI) model
+        └──→ Free distribution of TCP/IP as part of Berkeley UNIX system ensured
+              widespread use and development of numerous applications at various
+              academic institutions</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="25"><summary><span class="num">26</span> SLIDE 5 NOTES - TCP/IP NETWORK ARCHITECTURE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The TCP/IP Network Architecture evolved out of research as they wanted
+        │     to connect different networks with different architectures, it was the
+        │     ARPANET and another packet radio network and a packet satellite
+        │     network, they want to transfer packet through these networks.
+        └──→ the TCP/ IP  Network Architecture goal (a project to the military
+              orientations) was robustness with regard to failures and flexibility
+              to operate over diverse networks (networks with different hardware and
+              software).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="26"><summary><span class="num">27</span> SLIDE 6 NOTES - OSI LAYERS VS. TCP/IP LAYERS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Important note:
+        ├──→ The fact that the Internet lacks two layers found in the OSI reference
+        │     model poses a couple of interesting questions: Are the services
+        │     provided by these layers unimportant? What if an application needs one
+        │     of these services? The Internet’s answer to both of these questions is
+        │     the same—it’s up to the application developer.
+        ├──→ It’s up to the application developer to decide if a service is
+        │     important, and if the service is important, it’s up to the application
+        │     developer to build that functionality into the application.
+        ├──→ Link:
+        ├──→ Book, page 81
+        ├──→ In some references, you might find that TCP/IP architecture has only
+        │     four layers as they merge the Data-link and the Physical layers into
+        │     one layer calling it the network interface layer.
+        ├──→ Note:
+        └──→ The Network layer might called the Internet layer as the IP is the
+              most popular protocol of that layer.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="27"><summary><span class="num">28</span> SLIDE 7 NOTES - TCP/IP APPLICATION LAYER<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Important note:
+        ├──→ The TCP/ IP Application layer is equivalent to the OSI Application,
+        │     Presentation,  and Session layers.
+        ├──→ Application layer is the one for the interaction with the user.
+        ├──→ the functionality of the Presentation,  and Session layers are left up
+        │     to the developer (if it is needed, the developer will add it to the
+        │     application).
+        ├──→ Telnet is a protocol that allows you to connect to remote computers
+        │     (called hosts) (access some devices remotely/log in to some devices
+        │     remotely) over a TCP/IP network (such as the internet).
+        │     Using telnet client software on your computer, you can make a
+        │     connection to a telnet server (that is, the remote host).
+        ├──→ SMTP stands for Simple Mail Transfer Protocol, and it’s an application
+        │     used by mail servers to send, receive, and/or relay outgoing mail
+        │     between email senders and receivers.
+        ├──→ Ftp stands for File Transfer Protocol which is used for transferring
+        │     files from one location to another location, normally using Internet.
+        ├──→ DNS translates domain names to IP addresses so browsers can load
+        │     Internet resources.
+        └──→ In the OSI model, the PDU is the data unit at the application layer
+              but in the TCP/IP architecture, we use the word message.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="28"><summary><span class="num">29</span> SLIDE 8 NOTES - TCP/IP TRANSPORT LAYER<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The application layer generates some messages from the application and
+        │     the transport layer is responsible for delivering this messages
+        │     between application end points (between the exact processes on the
+        │     communicating machines (the source and the destination)).
+        ├──→ The Transport layer is responsible for segmentation (dividing the
+        │     message into smaller segment).
+        ├──→ In the transport layer of the TCP/IP architecture, the data unit is
+        │     called segment as in the OSI model.
+        ├──→ Transport layer provides two types of services, reliable connection-
+        │     oriented transfer of a byte stream provided by the TCP (transmission
+        │     control protocol) and best-effort connectionless transfer of
+        │     individual messages which is provided by the UDP (user datagram
+        │     protocol).
+        ├──→ TCP=transmission control protocol.
+        ├──→ UDP=user datagram protocol.
+        ├──→ The UDP service is a best-effort delivery service as the UDP segments
+        │     may be lost and delivered out-of-order to app (it does not guarantee
+        │     orderly delivery of segments).
+        ├──→ packets can get lost within a computer network. For example, a packet
+        │     can overflow a buffer in a router,  or can be discarded by a host or
+        │     router after having some of its bits corrupted. For many
+        │     applications—such as electronic mail, file transfer, remote host
+        │     access, Web document transfers, and financial applications—data loss
+        │     can have devastating consequences (in the latter case, for either the
+        │     bank or the customer!). Thus, to support these applications, something
+        │     has to be done to guarantee that the data sent by one end of the
+        │     application is delivered correctly and completely to the other end of
+        │     the application.
+        ├──→ If a protocol provides such a guaranteed data delivery service, it is
+        │     said to provide reliable data transfer.
+        ├──→ Link:
+        └──→ Book, page 121</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="29"><summary><span class="num">30</span> SLIDE 9 NOTES -<span class="st"></span></summary><pre class="tree">        │
+        ├──→ When a transport-layer protocol doesn’t provide reliable data
+        │     transfer, some of the data sent by the sending process may never
+        │     arrive at the receiving process. This may be acceptable for loss-
+        │     tolerant applications, most notably multimedia applications such as
+        │     conversational audio/video that can tolerate some amount of data loss.
+        ├──→ The Real-time Transport Protocol (RTP) is a network protocol for
+        │     delivering audio and video over IP networks.
+        ├──→ The Session Initiation Protocol (SIP) is a signaling protocol used for
+        │     initiating, maintaining, and terminating communication sessions that
+        │     include voice, video and messaging applications.
+        ├──→ In telecommunications, a proprietary protocol is a communications
+        │     protocol owned by a single organization or individual.
+        ├──→ What does RFC mean?
+        ├──→ Request For Comments
+        ├──→ Definitions: A Request For Comments is a formal standards-track
+        │     document developed in working groups within the Internet Engineering
+        │     Task Force (IETF).
+        ├──→ Routing Requirements
+        ├──→ When defining a new protocol, it is always tempting to start right
+        │     away with the protocol specification, processing rules, packet
+        │     encoding, etc. But without a clear understanding of the requirements,
+        │     this unavoidably leads to further difficulties when trying to adapt
+        │     the protocol as new requirements are added. To avoid such situations
+        │     IETF Working Groups usually produce requirement documents that follow
+        │     the “informational” track (please refer to Chapter 14 for more details
+        │     on standardization tracks).
+        ├──→ Link:
+        └──→ https://www.sciencedirect.com/topics/computer-science/routing-requirem
+              ent#:~:text=A%20&#x27;Routing%20Requirement&#x27;%20refers%20to,of%20data%20in%2
+              0a%20network.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="30"><summary><span class="num">31</span> SLIDE 10 NOTES - TCP/IP TRANSPORT LAYER - TCP<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Transport Layer: TCP, the dominant transport layer protocol in TCP/IP,
+        │     plays a crucial role in error detection. It calculates checksums for
+        │     each segment (data packet) and verifies them at the receiving end. If
+        │     a mismatch occurs, TCP initiates retransmission requests.
+        ├──→ Link:
+        ├──→ https://www.linkedin.com/pulse/safeguarding-data-error-detection-
+        │     correction-osi-tcpip-avinash-gore-xjjkc/
+        ├──→ Important note:
+        ├──→ some protocols of the applications layer run on top on the TCP as
+        │     their applications require so.
+        ├──→ What does the TCP provide?
+        ├──→ it provides a reliable connection-oriented service as some application
+        │     needs this reliability and connection setup and need to confirm that
+        │     the data received by the receiver so these application run on top of
+        │     the TCP.
+        ├──→ Also, the TCP layer provides a flow control and congestion control.
+        ├──→ The above graph is the protocol stack (group of protocols at each
+        │     layer) of the TCP/IP architecture and 4 layers as here the Data-link
+        │     and the Physical layer are merged into the Network Interface Layer.
+        ├──→ Routing Information Protocol (RIP) is a dynamic routing protocol that
+        │     uses hop count as a routing metric to find the best path between the
+        │     source and the destination network.
+        ├──→ SNMP is widely used in network management for network monitoring.
+        ├──→ Network management is the process of administering and
+        │     managing computer networks.
+        ├──→ Network monitoring is the use of a system that constantly monitors
+        │     a computer network for slow or failing components and that notifies
+        │     the network administrator (via email, SMS or other alarms) in case of
+        │     outages or other trouble. Network monitoring is part of network
+        │     management.
+        ├──→ Question
+        ├──→ What is flow control service provided by the TCP in the TCP/IP model?
+        ├──→ flow control is used to ensure sender/receiver speed matching. It is
+        │     used to ensure that the sender does not overflow the receiver buffer
+        │     to ensure that no packets will be lost at the receiver side.
+        ├──→ It is a set of measures taken to regulate the amount of data that a
+        │     sender sends so that a fast sender does not overwhelm (overflow the
+        │     receiver buffer) a slow receiver (fast sender doesn’t overwhelm the
+        │     receiver with data).
+        ├──→ TCP flow control works by using a sliding window protocol, which means
+        │     that the sender and the receiver maintain a window of bytes that
+        │     indicates how much data can be sent or received at any given time. The
+        │     window size is determined by the receiver&#x27;s buffer capacity and the
+        │     network conditions.
+        ├──→ Both the Go-Back-N Protocol and Selective Repeat Protocol are the
+        │     types of sliding window protocols. The main difference between these
+        │     two protocols is that after finding the suspect or damage in sent
+        │     frames go-back-n protocol re-transmits all the frames whereas the
+        │     selective repeat protocol re-transmits only the frame which is
+        │     damaged.
+        ├──→ TCP flow control can be implemented using different methods and
+        │     parameters, depending on the TCP version and the network environment.
+        │     For example, fixed window sets a fixed window size that does not
+        │     change throughout the connection, while variable window adjusts the
+        │     size dynamically based on buffer capacity and congestion. Flow control
+        │     with delayed ACKs reduces the number of ACKs to save bandwidth, but
+        │     can also increase latency and timeout risk.
+        ├──→ The main parameters that affect TCP flow control are maximum segment
+        │     size (MSS), initial window size (IWS), and window scaling factor
+        │     (WSF). MSS is negotiated by sender and receiver during connection
+        │     establishment based on the minimum MTU of the network path.
+        ├──→ Link:
+        ├──→ https://www.linkedin.com/advice/0/what-most-important-aspects-tcp-
+        │     flow-control-
+        │     0rs4c#:~:text=TCP%20flow%20control%20works%20by,capacity%20and%20the%2
+        │     0network%20conditions.
+        ├──→ https://www.geeksforgeeks.org/difference-between-go-back-n-and-
+        │     selective-repeat-protocol/
+        ├──→ Question:
+        ├──→ What is congestion and how to control it?
+        ├──→ Answer:
+        ├──→ Congestion control is used as we do not want the network to be
+        │     congested so the source has to throttle its transmission rate when the
+        │     network is congested to avoid increasing the traffic unnecessarily in
+        │     the network.
+        ├──→ 1) -network congestion occurs when a network node or link is carrying
+        │     more data than it can handle.
+        ├──→ 2)- TCP congestion control prevents any one TCP connection from
+        │     flooding the links and routers between communicating hosts with an
+        │     excessive amount of traffic.
+        ├──→ TCP strives to give each connection traversing a congested link an
+        │     equal share of the link bandwidth.
+        ├──→ TCP congestion control force the source (sender) to throttle its
+        │     transmission rate when the network is congested.
+        ├──→ Link:
+        ├──→ https://en.wikipedia.org/wiki/Network_congestion
+        ├──→ Book, page 220.
+        ├──→ HTTP: used to transfer web pages.
+        ├──→ Flow control vs. congestion control:
+        ├──→ Flow control is only for the sender and the receiver but congestion
+        │     control is a network wide.
+        ├──→ Network Node Definition
+        ├──→ A network node can be defined as the connection point among network
+        │     devices such as routers or switches that can receive and send data
+        │     from one endpoint to the other.
+        ├──→ How to check network congestion? Since in most cases the network
+        │     congestion originated from packet loss or delay, you can carry out the
+        │     network congestion test with Ping, or bandwidth monitoring. With Ping
+        │     test, you will learn about packet loss, and Round-Trip-Time (RTT).
+        ├──→ Round-trip time (RTT) is the time it takes for the server to receive a
+        │     data packet, process it, and send the client an acknowledgement that
+        │     the request has been received. It is measured from the time the signal
+        │     is sent till the response is received.
+        ├──→ Link:
+        ├──→ https://www.manageengine.com/products/netflow/network-congestion.html#
+        │     :~:text=How%20to%20check%20network%20congestion%3F&amp;text=Since%20in%20m
+        │     ost%20cases%20the,Trip%2DTime%20(RTT).
+        ├──→ The HTTP body is a fundamental aspect of HTTP requests and responses,
+        │     enabling the transfer of data in web applications.
+        ├──→ The Hypertext Transfer Protocol (HTTP) is the foundation of the World
+        │     Wide Web, and is used to load webpages using hypertext links. HTTP is
+        │     an application layer protocol designed to transfer information between
+        │     networked devices and runs on top of other layers of the network
+        │     protocol stack.
+        └──→ A network node is any device participating in a network. A host is a
+              node that participates in user applications, either as a server,
+              client, or both.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="31"><summary><span class="num">32</span> SLIDE 11 NOTES - TCP/IP TRANSPORT LAYER - UDP<span class="st"></span></summary><pre class="tree">        │
+        ├──→ What are the examples of media streams?
+        ├──→ Popular examples of streaming services include Netflix and YouTube
+        ├──→ TCP vs. UDP:
+        ├──→ UDP doesn’t provide any error recovery, no flow control and no
+        │     congestion control so it is not reliable as the TCP, UDP rather is non
+        │     reliable service.
+        ├──→ Real time application needs the UDP as real time is favored over 100%
+        │     correctness of the arrived data.
+        ├──→ What is VoIP and how it works?
+        ├──→ VoIP is the technology that converts your voice into a digital signal,
+        │     allowing you to make a call directly from a computer, a VoIP phone, or
+        │     other data-driven devices. Simply put, it&#x27;s phone service delivered
+        │     over the internet.
+        ├──→ Link:
+        ├──→ https://www.business.att.com/learn/tech-advice/what-is-voip-and-how-
+        │     does-it-work-.html
+        ├──→ Why would we need unreliable service without connection setup and
+        │     without any error recovery, or flow control and no congestion control
+        │     ?
+        ├──→ some application need this because they are real time application for
+        │     example streaming media, streaming video, video conferencing and in
+        │     theses cases, the main concern is to continue streaming even if one
+        │     packet is missing or if there is some bit error in one packet because
+        │     it is real time so if one part of the message is missing, you can do
+        │     without it.
+        ├──→ Real time application needs the UDP as real time is favored over 100%
+        │     correctness of the arrived data.
+        ├──→ When a transport-layer protocol doesn’t provide reliable data
+        │     transfer, some of the data sent by the sending process may never
+        │     arrive at the receiving process. This may be acceptable for loss-
+        │     tolerant applications, most notably multimedia applications such as
+        │     conversational audio/video that can tolerate some amount of data loss.
+        │     In these multimedia applications, lost data might result in a small
+        │     glitch in the audio/ video—not a crucial impairment.
+        ├──→ Link:
+        ├──→ Book, page 121
+        ├──→ VoIP phone refers to a device or program that utilizes Voice over
+        │     Internet Protocol (VoIP) technology. VoIP technology allows the user
+        │     to make voice calls over broadband internet, rather than through a
+        │     traditional, analog connection. VoIP phone can look just like a
+        │     traditional office desk phone.
+        ├──→ Link:
+        └──→ https://www.zoom.com/en/products/voip-phone/resources/what-is-a-voip-p
+              hone/#:~:text=VoIP%20phone%20refers%20to%20a,a%20traditional%20office%
+              20desk%20phone.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="32"><summary><span class="num">33</span> SLIDE 12 NOTES -<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Throughput measures the volume of data that passes through a network
+        │     in a given period. Throughput impacts how much data you can transmit
+        │     in a period of time. Latency measures the time delay when sending
+        │     data. A higher latency causes a network delay.
+        ├──→ Latency and throughput work together to deliver high network
+        │     connectivity and performance. As both impact the transmission of data
+        │     packets, they also affect one another  (inverse relationship). If a
+        │     network connection has high latency, it can have lower throughput, as
+        │     data takes longer to transmit and arrive.
+        ├──→ bandwidth sensitive application --&gt; need higher throughput.
+        ├──→ Link:
+        ├──→ https://aws.amazon.com/compare/the-difference-between-throughput-and-l
+        │     atency/#:~:text=Latency%20and%20throughput%20work%20together,longer%20
+        │     to%20transmit%20and%20arrive.
+        ├──→ Throughput measures the volume of data that passes through a network
+        │     in a given period. Throughput impacts how much data you can transmit
+        │     in a period of time. Latency measures the time delay when sending
+        │     data.
+        ├──→ Higher latency generally leads to lower throughput.
+        ├──→ What is the meaning of connection?
+        ├──→ means opening a session (between a server and client), connection is
+        │     identified by ip and port number (socket) of the sender (server) and
+        │     receiver (client) which is important to ensure that the server is
+        │     available for your request. Note that in case of nonreliable
+        │     application, you send a data but no guarantee that you will get the
+        │     service.
+        ├──→ For example:
+        ├──→ There is a get request in HTTP, where inside the get message you put
+        │     the URL you need to access, before you send this get message, you have
+        │     to send a connection request, when the server replies by “OK” (the
+        │     connection setup is opened) then you can send your request for your
+        │     URL.
+        ├──→ Throughput:
+        ├──→ Because other sessions will be sharing the bandwidth along the network
+        │     path, and because these other sessions will be coming and going, the
+        │     available throughput can fluctuate with time. These observations lead
+        │     to another natural service that a transport-layer protocol could
+        │     provide, namely, guaranteed available throughput at some specified
+        │     rate. With such a service, the application could request a guaranteed
+        │     throughput of r bits/sec, and the transport protocol would then ensure
+        │     that the available throughput is always at least r bits/sec. Such a
+        │     guaranteed throughput service would appeal to many applications. For
+        │     example, if an Internet telephony application encodes voice at 32
+        │     kbps, it needs to send data into the network and have data delivered
+        │     to the receiving application at this rate. If the transport protocol
+        │     cannot provide this throughput, the application would need to encode
+        │     at a lower rate (and receive enough throughput to sustain this lower
+        │     coding rate) or may have to give up, since receiving, say, half of the
+        │     needed throughput is of little or no use to this Internet telephony
+        │     application.
+        ├──→ Timing
+        ├──→ A transport-layer protocol can also provide timing guarantees. As with
+        │     throughput guarantees, timing guarantees can come in many shapes and
+        │     forms. An example guarantee might be that every bit that the sender
+        │     pumps into the socket arrives at the receiver’s socket no more than
+        │     100 msec later. Such a service would be appealing to interactive real-
+        │     time applications, such as Internet telephony, virtual environments,
+        │     teleconferencing, and multiplayer games, all of which require tight
+        │     timing constraints on data delivery in order to be effective. (See
+        │     Chapter 9, [Gauthier 1999; Ramjee 1994].) Long delays in Internet
+        │     telephony, for example, tend to result in unnatural pauses in the
+        │     conversation; in a multiplayer game or virtual interactive
+        │     environment, a long delay between taking an action and seeing the
+        │     response from the environment (for example, from another player at the
+        │     end of an end-to-end connection) makes the application feel less
+        │     realistic.
+        ├──→ Reliable data transfer service:
+        ├──→ The communicating processes can rely on TCP to deliver all data sent
+        │     without error and in the proper order. When one side of the
+        │     application passes a stream of bytes into a socket, it can count on
+        │     TCP to deliver the same stream of bytes to the receiving socket, with
+        │     no missing or duplicate bytes.
+        ├──→ Teleconferencing (a.k.a. Multimedia Conference Services [4]) consists
+        │     of a live real-time session between multiple participants with the
+        │     ability to hear and see each other as well as share data and
+        │     applications.
+        ├──→ Data Integrity Definition
+        ├──→ Data integrity is a concept and process that ensures the accuracy,
+        │     completeness, consistency, and validity of an organization&#x27;s data.
+        ├──→ Data reliability means that data is complete and accurate, and it is a
+        │     crucial foundation for building data trust across the organization.
+        │     Ensuring data reliability is one of the main objectives of data
+        │     integrity initiatives, which are also used to maintain data security,
+        │     data quality, and regulatory compliance.
+        ├──→ Link:
+        └──→ https://www.talend.com/resources/what-is-data-reliability/#:~:text=Dat
+              a%20reliability%20means%20that%20data,data%20quality%2C%20and%20regula
+              tory%20compliance.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="33"><summary><span class="num">34</span> SLIDE 13 NOTES -<span class="st"></span></summary><pre class="tree">        │
+        └──→ elastic throughput applications means applications can work through
+              low throughput networks.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="34"><summary><span class="num">35</span> SLIDE 14 NOTES - TCP/IP NETWORK LAYER<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The Internet Protocol (IP) is a protocol, or set of rules, for routing
+        │     and addressing packets of data so that they can travel across networks
+        │     and arrive at the correct destination.
+        ├──→ Routing of the Ip addresses takes place at the layer 3 i.e network
+        │     layer of the OSI model. The protocol which is used to route the ip
+        │     addresses is called the Internet Protocol(IP).
+        ├──→ What is the role of IP? In essence, IP addresses are the identifier
+        │     that allows information to be sent between devices on a network.
+        ├──→ TCP/IP  Network Layer is similar to the  Network Layer in the OSI
+        │     model.
+        ├──→ IPv4 is an IP version widely used to identify devices on a network
+        │     using an addressing system. It was the first version of IP deployed
+        │     for production in the ARPANET in 1983. It uses a 32-bit address scheme
+        │     to store 2^32 addresses which is more than 4 billion addresses.
+        ├──→ What is routing?
+        ├──→ routing is the function of determining the best path from source to
+        │     destination.
+        ├──→ Note:
+        ├──→ Congestion control is network-wide measure.
+        ├──→ What is network layer addressing?
+        ├──→ The addressing used in this layer is the Ip addressing, which
+        │     identifies the ip address that uniquely identifies the machine in the
+        │     network.
+        └──→ IP addressing is a logical addressing as it changed whenever you
+              change your connection or go to another network.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="35"><summary><span class="num">36</span> SLIDE 15 NOTES - TCP/IP NETWORK LAYER (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Here called packet as in the OSI model.
+        ├──→ network layer job is to move packet from host to host and it does so
+        │     in a best-effort connectionless transfer which makes the system
+        │     robust.
+        ├──→ for the connectionless transfer, we do not need any connection setup
+        │     between devices to move the packet from one device to another.
+        ├──→ as if some links failed where originally packets are set to move over
+        │     these links so, the packets can be rerouted around the point of
+        │     failure and can be moved along different path without any need for
+        │     connection setup along the new path which gives up flexibility to
+        │     handle the failures.
+        ├──→ IP packets can move without connection setup and they do not have to
+        │     follow the same path.
+        ├──→ Why connectionless transfer is useful in the network layer? Or How
+        │     connectionless transfer in the network layer allows for system
+        │     robustness?
+        ├──→ we do not need any connection setup between devices to move the packet
+        │     from one device to another.
+        ├──→ in case the packet is set to move over a link which is now failed, the
+        │     packet will be rerouted around the point of failure and will be moved
+        │     along different path without any need for connection setup along the
+        │     new path which offers flexibility to handle the failure and give the
+        │     system robustness.
+        ├──→ What is the meaning of connection?
+        ├──→ means opening a session (between a server and client), connection is
+        │     identified by ip and port number (socket) of the sender (server) and
+        │     receiver (client) which is important for to ensure that the server is
+        │     available for your request. Note that in case of nonreliable
+        │     application, you send a data but no guarantee that you will get the
+        │     service.
+        ├──→ other applications do not require that connection setup but in return
+        │     they are not as reliable because you can send the data and no
+        │     guarantee that you will get the service.
+        ├──→ For example:
+        ├──→ There is a get request in HTTP, where inside the get message you put
+        │     the URL you need to access, before you send this get message, you have
+        │     to send a connection request, when the server replies by “OK” (the
+        │     connection setup is opened) then you can send your request for your
+        │     URL.
+        ├──→ if there is no connection setup, the client sent the request directly
+        │     without the negotiation session between the server and the client.
+        ├──→ Why connection setup is important and why UDP cannot support flow
+        │     control??
+        ├──→ Answer:
+        ├──→ connection setup is important for agree on different parameters like
+        │     receiver buffer size and receiver flow control window size. That is
+        │     why in UDP you do not have flow control as there is no connection
+        │     setup.
+        ├──→ Important note:
+        └──→ packets do not have to necessarily follow the same path so this allow
+              us to handle failure much better.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="36"><summary><span class="num">37</span> SLIDE 16 NOTES - TCP/IP DATA LINK LAYER<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Similar to OSI data-link layer.
+        ├──→ Data-link layer is a hop to hop communication between two neighboring
+        │     devices in the network core or in the network in general.
+        ├──→ How could the data-link layer offers a reliable delivery?
+        ├──→ Answer:
+        ├──→ Depending on the protocol used, the layer can offer a reliable
+        │     delivery (the receiver will notify the sender that the data is
+        │     received) between two neighboring devices (over one hop).
+        ├──→ Note:
+        ├──→ reliability causes the process to go more slowly as it causes more
+        │     overhead.
+        ├──→ Based on the type of the network, there are different protocols used,
+        │     WiFi protocol (for wireless network), Ethernet protocol (for LAN
+        │     network) and point to point protocol (point to point network).
+        ├──→ Frames are the data-link layer data unit.
+        ├──→ As source and destination might be connected by different devices,
+        │     each will be implemented it own data-link layer and each has a
+        │     different physical medium so, depending on the path taken by the
+        │     packet, it will be handled by different protocols along the path, WiFi
+        │     protocol (for wireless network), Ethernet protocol (for LAN network)
+        │     or point to point protocol (point to point network).
+        ├──→ Communication from a host to a host is known as source-to-destination
+        │     delivery. Furthermore, communication between two networking devices is
+        │     known as hop-to-hop delivery.
+        └──→ A hop is the act of a packet passing through a router or switch (or
+              any networking device)</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="37"><summary><span class="num">38</span> SLIDE 17 NOTES - TCP/IP PHYSICAL LAYER<span class="st"></span></summary><pre class="tree">        │
+        └──→ Protocols based on the properties of the physical connection
+              (electrical and optical properties, speed of the link).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="38"><summary><span class="num">39</span> SLIDE 18 NOTES - TCP/IP NETWORK ARCHITECTURE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Important note:
+        ├──→ each layer in the stack has some protocols that function in this
+        │     layer.
+        ├──→ for example, for the Application layer (that directly communicate with
+        │     the user), we have HTTP, SMTP protocols.
+        ├──→ The Transport layer has the TCP and the UDP.
+        ├──→ The Internet layer or the Network layer has the Internet protocol
+        │     (IP).
+        ├──→ finally, we have the Network interface layer which is a combination of
+        │     the data-link and the physical layer and each will have its own
+        │     protocols based on the physical medium used.
+        ├──→ Is Ethernet protocol a layer 1 or 2?
+        ├──→ Ethernet operates in the lower two layers of the OSI model: the Data
+        │     Link layer and the Physical layer.
+        ├──→ Link:
+        ├──→ http://www.highteck.net/EN/Ethernet/Ethernet.html
+        ├──→ Why the IP is called the heart of the internet?
+        ├──→ All higher layer protocols can access the network through the IP
+        │     (internet protocol) which allows them to communicate with the
+        │     different network interfaces that is why it is considered the heart of
+        │     the internet (as it connects the software layer (the Application and
+        │     the Transport layer) with the hardware layer (the data-link and the
+        │     physical layer)).
+        ├──→ Ip protocol is reusable across different upper layers (reusability of
+        │     the modules which is implemented by the concept of modularity) and at
+        │     the same time it offers independence from different network
+        │     technologies for the upper layer.
+        ├──→ What is IP protocol in simple words?
+        ├──→ The Internet Protocol (IP) is the network layer communications
+        │     protocol in the Internet protocol suite for relaying datagrams across
+        │     network boundaries.
+        ├──→ Internet Protocol (IP) – a set of rules that dictate how data should
+        │     be delivered over the public network (Internet).
+        ├──→ Link:
+        ├──→ https://www.sdxcentral.com/resources/glossary/internet-protocol-ip/
+        ├──→ What are the types of network technology?
+        ├──→ Local area network (LAN) ...
+        ├──→ Personal area network (PAN) ...
+        ├──→ Wireless local area network (WLAN) ...
+        ├──→ Campus area network (CAN) ...
+        ├──→ Metropolitan area network (MAN) ...
+        └──→ Wide area network (WAN) ...</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="39"><summary><span class="num">40</span> SLIDE 19 NOTES - NETWORK ADDRESSING - PORT NUMBER<span class="st"></span></summary><pre class="tree">        │
+        ├──→ How the Transport layer differentiates between multiple process that
+        │     are running on the same destination host?
+        ├──→ Answer:
+        ├──→ Transport layer communicate from inner process to inner process using
+        │     port addressing, port number is used to differentiate/identifies
+        │     between multiple process that are running on the same destination
+        │     host.
+        ├──→ Important note:
+        ├──→ Clients have ephemeral (temporary) port numbers for example so, port
+        │     number on the client running fire fox for example may use a different
+        │     port number each time.
+        ├──→ Note:
+        ├──→ IP address notation is called the Decimal dotted notation.
+        └──→ Port 80 is used for web servers for HTTP protocols.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="40"><summary><span class="num">41</span> SLIDE 20 NOTES - NETWORK ADDRESSING - IP ADDRESS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ What’s IP address?
+        ├──→ Answer:
+        ├──→ Is logical address that’s assigned to the device to uniquely identify
+        │     the machine on the network.
+        ├──→ One possible format of the IP addresses which is the decimal dotted
+        │     notation (four parts separated by dots and each part is an octet).
+        ├──→ Classful addressing is an IP address allocation method that allocates
+        │     IP addresses according to five major classes. Classless addressing is
+        │     an IP address allocation method that is designed to replace classful
+        │     addressing to minimize the rapid exhaustion of IP addresses.
+        ├──→ Link:
+        └──→ https://pediaa.com/what-is-the-difference-between-classful-and-
+              classless-addressing/#:~:text=Classful%20addressing%20is%20an%20IP,rap
+              id%20exhaustion%20of%20IP%20addresses.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="41"><summary><span class="num">42</span> SLIDE 21 NOTES - NETWORK ADDRESSING - IP ADDRESS<span class="st"></span></summary><pre class="tree">        │
+        └──→ Usually the IP address plus the port number define the socket that the
+              server and the client can communicate on.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="42"><summary><span class="num">43</span> SLIDE 22 NOTES - NETWORK ADDRESSING - MAC ADDRESS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ MAC addresses are at the data-link layer.
+        ├──→ MAC is short for Medium Access Control.
+        ├──→ as opposed to the IP address, MAC is static.
+        ├──→ MAC address assigned by the manufacturer of the NIC.
+        ├──→ each NIC has a MAC address that uniquely identifies its unique address
+        │     in the whole world.
+        ├──→ MAC address is 48 bits divided into 12 hexadecimal numbers.
+        ├──→ the first part of the MAC address called, the AUI which identifies the
+        │     manufacturer of the NIC.
+        ├──→ the second part of the MAC address is used to identify the hardware
+        │     itself, the NIC itself.
+        └──→ there are several formats to identify the MAC address, the first one
+              is the most popular one, Ms used for the manufacturer part and Ss are
+              used for the NIC part.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="43"><summary><span class="num">44</span> SLIDE 23 NOTES - PDUS AT DIFFERENT LAYERS OF THE TCP/IP<span class="st"></span></summary><pre class="tree">        │
+        ├──→ At the Transport layer, we use the port number to identify the
+        │     process.
+        ├──→ At the Network layer, we use the IP address to identify the machine.
+        └──→ At the Physical layer, we use the MAC address to identify the
+              hardware.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="44"><summary><span class="num">45</span> SLIDE 24 NOTES - TCP/IP NETWORK EXAMPLE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ note:
+        ├──→ the address(1,2), used to identify that they are in network 1 and 2
+        │     used to identify the device.
+        ├──→ S =the mac address of the server.
+        ├──→ r =the mac address of the router.
+        ├──→ w =the mac address of the workstation.
+        ├──→ Here we have a LAN network with a server and a workstation and a
+        │     router and a PC that connected through PPP link to the router.
+        ├──→ So, for the router, there are two separate networks, a LAN and PPP
+        │     network that are connected through the router.
+        ├──→ The LAN will use the Ethernet as a data-link protocol but the PPP
+        │     network uses the PPP protocol at the data-link layer.
+        ├──→ What is a workstation PC?
+        ├──→ Workstation, a high-performance computer system that is basically
+        │     designed for a single user and has advanced graphics capabilities,
+        │     large storage capacity, and a powerful microprocessor (central
+        │     processing unit).
+        ├──→ Link:
+        ├──→ https://www.britannica.com/technology/workstation
+        └──→ PPP is a data link layer protocol for two devices connected directly
+              without any device between them.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="45"><summary><span class="num">46</span> SLIDE 25 NOTES - SCENARIO 1<span class="st"></span></summary><pre class="tree">        │
+        ├──→ In this scenario, we assume that the workstation wants to send some IP
+        │     datagrams to the server.
+        ├──→ each layer adds header to encapsulate the data so the header of the IP
+        │     datagram contains the IP address of  server (the destination) and IP
+        │     address of workstation (source).
+        ├──→ IP entity in the workstation, is the process that implement the IP in
+        │     the workstation and as the destination (the server) is in the same
+        │     network, we assume that there is an entry for the server in the
+        │     routing table of the workstation.
+        └──→ then, IP entity in the workstation passes datagram to Ethernet device
+              driver which is the data-link entity in the stack of the workstation.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="46"><summary><span class="num">47</span> SLIDE 26 NOTES - SCENARIO1 (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ What happens in the Ethernet device driver?
+        ├──→ Answer:
+        ├──→ Encapsulation as the Ethernet device driver receives the IP datagrams
+        │     and it prepares the frames as it adds an Ethernet header (contains the
+        │     MAC and the IP addresses of the source and the destination) and an
+        │     Ethernet trailer (Frame check sequence or the Cyclic redundancy check
+        │     which is used for checking errors).
+        ├──→ The Frame Check Sequence (FCS) field contains a checksum value which
+        │     uses by receiving side to prove that the data is not corrupted in the
+        │     middle. The algorithm that is used to generate the FCS is a Cyclic
+        │     Redundancy Check (CRC). The CRC algorithm is used by a number of
+        │     technologies, and not restricted to networking.
+        ├──→ Note:
+        ├──→ More commonly known as a driver, a device driver or hardware driver
+        │     is a group of files that enable one or more hardware devices to
+        │     communicate with the computer&#x27;s operating system. Without drivers, the
+        │     computer could not send and receive data correctly to hardware
+        │     devices, such as a printer.
+        ├──→ Link:
+        ├──→ https://www.computerhope.com/jargon/d/driver.htm#:~:text=More%20common
+        │     ly%20known%20as%20a,devices%2C%20such%20as%20a%20printer.
+        ├──→ What is the difference between an Ethernet adapter and an Ethernet
+        │     controller driver?
+        ├──→ The distinction between the two[adapter and controller] is mainly one
+        │     of packaging. Controllers are chip sets in the device itself or on the
+        │     system&#x27;s main printed circuit board (often called the motherboard). An
+        │     adapter is a card that plugs into a slot on the motherboard.
+        ├──→ Link:
+        └──→ https://cs.stackexchange.com/questions/120494/what-is-the-difference-
+              between-an-adapter-and-a-controller#:~:text=The%20distinction%20betwee
+              n%20the%20two,a%20slot%20on%20the%20motherboard.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="47"><summary><span class="num">48</span> SLIDE 27 NOTES - SCENARIO 1 (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The Ethernet device driver has prepared the frame (added the header
+        │     and the trailer) and then it starts sending the frame.
+        ├──→ Any local area network (LAN) is a broadcast network (multi access
+        │     network, means the link is a shared link so anything is transmitted on
+        │     this link will be dedicated by all the connected devices) so the frame
+        │     is broadcasted from the workstation onto the link.
+        └──→ Server’s NIC recognizes the frame as it contains it’s hardware address
+              and it does some processing (extracting the header of the data-link
+              layer) and Passes IP datagram up one layer to the IP entity in the
+              server.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="48"><summary><span class="num">49</span> SLIDE 28 NOTES - SCENARIO 2<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The server has an IP datagram and wants to send it to the PC (that is
+        │     connected through a PPP link to the router) so the PPP protocol is
+        │     used in this case as a data-link protocol.
+        ├──→ the IP entity at the server first checks its routing table and
+        │     searches for the entry for the IP address of the PC but it doesn’t
+        │     find it in its routing table.
+        ├──→ so, if it doesn’t find an entry for the complete IP address of the PC,
+        │     it looks for an entry only for a network part of the IP address and
+        │     still it doesn’t find an entry for this part so it flow back to the
+        │     default router (default gateway) which has the IP address (1,3) then,
+        │     the IP datagram is passed to the Ethernet device driver (the data-link
+        │     entity in the server).
+        ├──→ In computer networking, Point-to-Point Protocol (PPP) is a data link
+        │     layer (layer 2) communication protocol between two routers directly
+        │     without any host or any other networking in between. It can provide
+        │     loop detection, authentication, transmission encryption, and data
+        │     compression.
+        ├──→ link:
+        └──→ https://en.wikipedia.org/wiki/Point-to-Point_Protocol#:~:text=In%20com
+              puter%20networking%2C%20Point%2Dto,transmission%20encryption%2C%20and%
+              20data%20compression.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="49"><summary><span class="num">50</span> SLIDE 29 NOTES - SCENARIO 2 (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ What happens in the Ethernet device driver?
+        ├──→ Answer:
+        ├──→ Encapsulation as the Ethernet device driver receives the IP datagrams
+        │     and it prepares the frames as it adds an Ethernet header (contains the
+        │     MAC and the IP addresses of the source and the destination) and an
+        │     Ethernet trailer (Frame check sequence or the Cyclic redundancy check
+        │     which is used for checking errors).
+        ├──→ The Frame Check Sequence (FCS) field contains a checksum value which
+        │     uses by receiving side to prove that the data is not corrupted in the
+        │     middle. The algorithm that is used to generate the FCS is a Cyclic
+        │     Redundancy Check (CRC). The CRC algorithm is used by a number of
+        │     technologies, and not restricted to networking.
+        ├──→ because the server did not find an entry for the PC in its routing
+        │     table, it will forward the packet to the default gateway (broadcast it
+        │     over the LAN).
+        ├──→ Dest IP of the IP header is the IP address of the PC which is the
+        │     original destination and it is encapsulated inside a frame of the
+        │     data-link layer which adds a header and a trailer.
+        ├──→ the frame header contains the source and the destination MAC address
+        │     but as the server didn’t find an entry for the PC in it’s routing
+        │     table then, the source and the destination will be s and r (s for the
+        │     server and r for the router) so it forwards the packet to its default
+        │     gateway which is r.
+        └──→ and after preparing the frame, it will be broadcasted over the LAN and
+              will be dedicated by all devices connected to the LAN.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="50"><summary><span class="num">51</span> SLIDE 30 NOTES - SCENARIO 2 (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ the router captures the frame that was broadcast onto the link and
+        │     examines it and find that the dest. MAC address is its MAC address so,
+        │     the router’s NIC will extract the IP datagram from the frame of the
+        │     data-link layer and will pass the IP datagram to the IP entity up one
+        │     layer to the Network layer where the IP protocol will handle it
+        │     (happens in the router).
+        ├──→ however as the dest. IP is not the router’s IP but the original dest.
+        │     IP which is of the PC so, since it is not the router’s IP then, the
+        │     router know that it has to forward this packet somewhere.
+        ├──→ the router checks it’s routing table, it finds an entry for the PC as
+        │     it has a PPP connection between it and the PC so it encapsulate the IP
+        │     datagram in a PPP frame but that frame will have the correct MAC
+        │     address of the PC.
+        ├──→ Note:
+        ├──→ What is ARP used for?
+        ├──→ ARP is the Address Resolution Protocol, used to translate between
+        │     Layer 2 MAC addresses and Layer 3 IP addresses. ARP resolves IPs to
+        │     MAC addresses by asking, “Who has IP address 192.168. 2.140, tell me.
+        ├──→ Link:
+        └──→ https://www.sciencedirect.com/topics/computer-science/address-
+              resolution</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="51"><summary><span class="num">52</span> SLIDE 31 NOTES - AT HIGHER LAYERS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ the IP datagram may be resulted from the HTTP request (client needs to
+        │     access some web pages through an HTTP request) which is inside a PDU
+        │     which is a message which is the data unit in the application layer.
+        └──→ if the connection happens on top of TCP so, a tcp header will be added
+              to the PDU and it will passed to the lower layer which is the network
+              layer (on top of the IP) so the IP header will be added and then
+              passed to the data-link layer where the Ethernet header (contains the
+              source and the dest. MAC addresses) and the frame check sequence for
+              error checking.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="52"><summary><span class="num">53</span> SLIDE 32 NOTES - AT HIGHER LAYERS<span class="st"></span></summary><pre class="tree">        │
+        └──→ The job of the server is to serve multiple clients all over the worlds
+              so it has multiple connections that are opened simultaneously.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="53"><summary><span class="num">54</span> SLIDE 33 NOTES - AT HIGHER LAYERS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ We need a way to identifies both ends of the connection, the IP and
+        │     port number of the server only identifies the server.
+        └──→ so, to identifies the process-to-process communication uniquely, we
+              need the socket address of the source and the socket address of the
+              destination and usually they add the used protocols.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+</main></div>
+<script>
+var KEY='netstudy.v1.l05',st=JSON.parse(localStorage.getItem(KEY)||'{}');
+var cs=[].slice.call(document.querySelectorAll('details.card'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st))}
+function paint(){var ok=0,no=0;cs.forEach(function(c){var v=st[c.dataset.i];c.classList.toggle('ok',v==='ok');c.classList.toggle('no',v==='no');c.querySelector('.st').textContent=v==='ok'?'got it':(v==='no'?'review':'');if(v==='ok')ok++;if(v==='no')no++});
+document.getElementById('prog').textContent='Got it: '+ok+' / '+cs.length+'   Review: '+no}
+cs.forEach(function(c){
+ c.querySelector('.rec').onclick=function(e){e.preventDefault();c.open=true;c.classList.toggle('testing');[].forEach.call(c.querySelectorAll('.k'),function(k){k.classList.remove('show')})};
+ c.querySelector('.got').onclick=function(){st[c.dataset.i]='ok';save();paint()};
+ c.querySelector('.rev').onclick=function(){st[c.dataset.i]='no';save();paint()};
+ [].forEach.call(c.querySelectorAll('.k'),function(k){k.onclick=function(){k.classList.toggle('show')}});
+});
+document.getElementById('all').onclick=function(){cs.forEach(function(c){c.open=true})};
+document.getElementById('none').onclick=function(){cs.forEach(function(c){c.open=false})};
+document.getElementById('tm').onclick=function(){var b=document.getElementById('tm');document.body.classList.toggle('test');b.classList.toggle('on');b.textContent=document.body.classList.contains('test')?'Show all terms':'Test all';[].forEach.call(document.querySelectorAll('.k'),function(k){k.classList.remove('show')});};
+document.getElementById('rs').onclick=function(){st={};save();paint()};
+[].forEach.call(document.querySelectorAll('.shw'),function(b){b.onclick=function(){var a=b.parentNode.querySelector('.ans');a.hidden=!a.hidden}});
+paint();
+</script><script src="nav.js" data-cur="4"></script></body></html>
