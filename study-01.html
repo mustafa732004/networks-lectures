@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Study mode - Lecture 1</title><link rel="stylesheet" href="style.css">
+<title>Study mode</title><link rel="stylesheet" href="style.css">
 <style>
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;position:sticky;top:0;background:#0d1117;padding:8px 0;z-index:5}
 .tools button,.act button{background:#151b24;color:#d8dee7;border:1px solid #222b37;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
@@ -13,6 +13,7 @@ details.card summary .st{float:right;font-size:12px;color:#7ee0a2}
 details.card.no summary .st{color:#e6c07b}
 details.card pre.tree{margin:0 10px 10px}
 .act{display:flex;gap:8px;padding:0 10px 12px;flex-wrap:wrap}
+.chk{margin:0 10px 10px;padding:10px;background:#0f151d;border:1px dashed #2f6b4a;border-radius:8px;font-size:13px;color:#b9c4d0}.chk button{margin-top:6px;background:#151b24;color:#7ee0a2;border:1px solid #2f6b4a;border-radius:6px;padding:5px 10px}.ans{color:#7ee0a2;font-weight:700}
 .k{color:#7ee0a2;font-weight:600;border-bottom:1px dotted #2f6b4a;cursor:pointer}
 body.test .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;text-shadow:none;user-select:none}
 .card.testing .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;user-select:none}
@@ -25,13 +26,13 @@ details.note summary{color:#8b98a9;font-weight:400}
 <details class="card" data-i="0"><summary><span class="num">01</span> NETWORKS INTRODUCTION<span class="st"></span></summary><pre class="tree">        │
         │ Lecture 1 covers
         ↓
-<span class="k" tabindex="0">GOALS</span>
+GOALS
         │
         ├──→ Get familiar with networks
-        ├──→ Understand <span class="k" tabindex="0">MOTIVATION</span> (why networks are important)
-        ├──→ Understand <span class="k" tabindex="0">DEFINITION</span> (what is a computer network)
-        ├──→ Learn <span class="k" tabindex="0">BASIC TERMINOLOGY</span> and <span class="k" tabindex="0">COMPONENTS</span>
-        └──→ Focus on the <span class="k" tabindex="0">INTERNET</span> as an example network</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+        ├──→ Understand MOTIVATION (why networks are important)
+        ├──→ Understand DEFINITION (what is a computer network)
+        ├──→ Learn <span class="k" tabindex="0">BASIC TERMINOLOGY</span> and COMPONENTS
+        └──→ Focus on the <span class="k" tabindex="0">INTERNET</span> as an example network</pre><div class="chk"><b>Quick check:</b> Learn _____ TERMINOLOGY and COMPONENTS<br><button class="shw">Show answer</button> <span class="ans" hidden>BASIC</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
 <details class="card" data-i="1"><summary><span class="num">02</span> MOTIVATION<span class="st"></span></summary><pre class="tree">        │
         │ Why are computer networks important?
         ↓
@@ -131,7 +132,7 @@ details.note summary{color:#8b98a9;font-weight:400}
         │       ├──→ One or more central computers (= server) manage shared resources
         │       └──→ Most common in the Internet
         │
-        └──→ <span class="k" tabindex="0">PEER-TO-PEER</span> (<span class="k" tabindex="0">P2P</span>) <span class="k" tabindex="0">NETWORKS</span>
+        └──→ <span class="k" tabindex="0">PEER-TO-PEER</span> (<span class="k" tabindex="0">P2P</span>) NETWORKS
                 ├──→ Shared resources are available to all devices
                 ├──→ Each computer acts as both client and server
                 └──→ Most common in home networks</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
@@ -146,20 +147,20 @@ details.note summary{color:#8b98a9;font-weight:400}
         ├──→ <span class="k" tabindex="0">WIDE AREA NETWORK</span> (<span class="k" tabindex="0">WAN</span>)
         │       └──→ Groups of LANs interconnected over long distances
         │
-        └──→ <span class="k" tabindex="0">OTHER TYPES</span>
+        └──→ OTHER TYPES
                 ├──→ Metropolitan Area Network (<span class="k" tabindex="0">MAN</span>)
                 ├──→ Campus Area Network (<span class="k" tabindex="0">CAN</span>)
                 └──→ Personal Area Network (<span class="k" tabindex="0">PAN</span>)
 
 <span class="k" tabindex="0">SIZE ORDER</span>
         │
-        └──→ <span class="k" tabindex="0">WAN</span> &gt; <span class="k" tabindex="0">MAN</span> &gt; <span class="k" tabindex="0">CAN</span> &gt; <span class="k" tabindex="0">LAN</span> &gt; <span class="k" tabindex="0">PAN</span></pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+        └──→ <span class="k" tabindex="0">WAN</span> &gt; <span class="k" tabindex="0">MAN</span> &gt; <span class="k" tabindex="0">CAN</span> &gt; <span class="k" tabindex="0">LAN</span> &gt; <span class="k" tabindex="0">PAN</span></pre><div class="chk"><b>Quick check:</b> Metropolitan Area Network (_____)<br><button class="shw">Show answer</button> <span class="ans" hidden>MAN</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
 <details class="card" data-i="11"><summary><span class="num">12</span> A CLOSER LOOK AT NETWORK STRUCTURE<span class="st"></span></summary><pre class="tree">        │
         ↓
 <span class="k" tabindex="0">NETWORK EDGE</span>
         │
         ├──→ <span class="k" tabindex="0">HOSTS</span>: clients and servers
-        └──→ Servers often in data centers</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+        └──→ Servers often in data centers</pre><div class="chk"><b>Quick check:</b> _____: clients and servers<br><button class="shw">Show answer</button> <span class="ans" hidden>HOSTS</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
 <details class="card" data-i="12"><summary><span class="num">13</span> NETWORK EDGE (cont&#x27;d)<span class="st"></span></summary><pre class="tree">        │
         │ Hosts send packets of data
         ↓
@@ -177,11 +178,11 @@ details.note summary{color:#8b98a9;font-weight:400}
 
 <span class="k" tabindex="0">PACKET TRANSMISSION TIME</span>
         │
-        └──→ time needed to transmit L-bit packet into link = L(bits) / R(bits/sec)</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+        └──→ time needed to transmit L-bit packet into link = L(bits) / R(bits/sec)</pre><div class="chk"><b>Quick check:</b> Breaks into smaller chunks, known as _____, of length L bits<br><button class="shw">Show answer</button> <span class="ans" hidden>PACKETS</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
 <details class="card" data-i="13"><summary><span class="num">14</span> ACCESS NETWORKS<span class="st"></span></summary><pre class="tree">        │
         │ The network that physically connects an end system to the first router
         ↓
-<span class="k" tabindex="0">EXAMPLES</span>
+EXAMPLES
         │
         ├──→ Residential access network
         ├──→ Institutional access network
@@ -199,10 +200,10 @@ details.note summary{color:#8b98a9;font-weight:400}
 <details class="card" data-i="15"><summary><span class="num">16</span> THE INTERNET<span class="st"></span></summary><pre class="tree">        │
         │ What is the Internet?
         ↓
-<span class="k" tabindex="0">NETWORK</span> OF <span class="k" tabindex="0">NETWORKS</span>
+NETWORK OF NETWORKS
         │
         ├──→ End systems connect into the Internet via an access Internet Service Provider (<span class="k" tabindex="0">ISP</span>)
-        └──→ Access ISPs themselves must be connected</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+        └──→ Access ISPs themselves must be connected</pre><div class="chk"><b>Quick check:</b> End systems connect into the Internet via an access Internet Service Provider (_____)<br><button class="shw">Show answer</button> <span class="ans" hidden>ISP</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
 <details class="card" data-i="16"><summary><span class="num">17</span> THE INTERNET - SERVICE VIEW<span class="st"></span></summary><pre class="tree">        │
         └──→ The Internet is an infrastructure that provides services to applications:
                 ├──→ Web
@@ -215,7 +216,7 @@ details.note summary{color:#8b98a9;font-weight:400}
         ├──→ Computers communicate using 0&#x27;s and 1&#x27;s
         ├──→ The same goes for networks
         └──→ How are 0&#x27;s and 1&#x27;s transmitted in a network?
-                └──→ That&#x27;s what <span class="k" tabindex="0">PROTOCOLS</span> are there for</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+                └──→ That&#x27;s what <span class="k" tabindex="0">PROTOCOLS</span> are there for</pre><div class="chk"><b>Quick check:</b> That&#x27;s what _____ are there for<br><button class="shw">Show answer</button> <span class="ans" hidden>PROTOCOLS</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
 <details class="card" data-i="18"><summary><span class="num">19</span> WHAT IS A PROTOCOL?<span class="st"></span></summary><pre class="tree">        │
         ├──→ <span class="k" tabindex="0">HUMAN PROTOCOL</span>
         │       ├──→ &quot;What&#x27;s the time?&quot;
@@ -227,10 +228,10 @@ details.note summary{color:#8b98a9;font-weight:400}
         └──→ <span class="k" tabindex="0">COMPUTER NETWORK PROTOCOL</span>
                 └──→ Machines instead of humans, same idea: format, order, actions
 
-<span class="k" tabindex="0">DEFINITION</span>
+DEFINITION
         │
-        └──→ &quot;A protocol defines the <span class="k" tabindex="0">FORMAT</span> and the <span class="k" tabindex="0">ORDER</span> of messages exchanged
-             between two or more communicating entities, as well as the <span class="k" tabindex="0">ACTIONS</span>
+        └──→ &quot;A protocol defines the FORMAT and the ORDER of messages exchanged
+             between two or more communicating entities, as well as the ACTIONS
              taken on the transmission and/or receipt of a message or other event.&quot;</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
 <details class="card" data-i="19"><summary><span class="num">20</span> READINGS<span class="st"></span></summary><pre class="tree">        │
         └──→ &quot;Computer Networking: A Top Down Approach&quot;, Kurose and Ross, 7th ed.
@@ -388,7 +389,7 @@ details.note summary{color:#8b98a9;font-weight:400}
         └──→ The protocol control the flow of messages inside the network.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
 </main></div>
 <script>
-var KEY='netstudy.v1.l1',st=JSON.parse(localStorage.getItem(KEY)||'{}');
+var KEY='netstudy.v1.l01',st=JSON.parse(localStorage.getItem(KEY)||'{}');
 var cs=[].slice.call(document.querySelectorAll('details.card'));
 function save(){localStorage.setItem(KEY,JSON.stringify(st))}
 function paint(){var ok=0,no=0;cs.forEach(function(c){var v=st[c.dataset.i];c.classList.toggle('ok',v==='ok');c.classList.toggle('no',v==='no');c.querySelector('.st').textContent=v==='ok'?'got it':(v==='no'?'review':'');if(v==='ok')ok++;if(v==='no')no++});
@@ -403,5 +404,6 @@ document.getElementById('all').onclick=function(){cs.forEach(function(c){c.open=
 document.getElementById('none').onclick=function(){cs.forEach(function(c){c.open=false})};
 document.getElementById('tm').onclick=function(){var b=document.getElementById('tm');document.body.classList.toggle('test');b.classList.toggle('on');b.textContent=document.body.classList.contains('test')?'Show all terms':'Test all';[].forEach.call(document.querySelectorAll('.k'),function(k){k.classList.remove('show')});};
 document.getElementById('rs').onclick=function(){st={};save();paint()};
+[].forEach.call(document.querySelectorAll('.shw'),function(b){b.onclick=function(){var a=b.parentNode.querySelector('.ans');a.hidden=!a.hidden}});
 paint();
 </script><script src="nav.js" data-cur="0"></script></body></html>
