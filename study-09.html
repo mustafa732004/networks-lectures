@@ -1,0 +1,498 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study mode</title><link rel="stylesheet" href="style.css">
+<style>
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;position:sticky;top:0;background:#0d1117;padding:8px 0;z-index:5}
+.tools button,.act button{background:#151b24;color:#d8dee7;border:1px solid #222b37;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
+.tools button.on{background:#16211c;color:#7ee0a2;border-color:#2f6b4a}
+.prog{font-size:13px;color:#8b98a9;margin:4px 0 10px}
+details.card{border:1px solid #222b37;border-radius:10px;margin:0 0 12px;background:#10151c}
+details.card.ok{border-left:3px solid #7ee0a2}details.card.no{border-left:3px solid #e6c07b}
+details.card summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;color:#d8dee7}
+details.card summary .num{font-family:ui-monospace,monospace;color:#5b6878;margin-right:8px}
+details.card summary .st{float:right;font-size:12px;color:#7ee0a2}
+details.card.no summary .st{color:#e6c07b}
+details.card pre.tree{margin:0 10px 10px}
+.act{display:flex;gap:8px;padding:0 10px 12px;flex-wrap:wrap}
+.chk{margin:0 10px 10px;padding:10px;background:#0f151d;border:1px dashed #2f6b4a;border-radius:8px;font-size:13px;color:#b9c4d0}.chk button{margin-top:6px;background:#151b24;color:#7ee0a2;border:1px solid #2f6b4a;border-radius:6px;padding:5px 10px}.ans{color:#7ee0a2;font-weight:700}
+.k{color:#7ee0a2;font-weight:600;border-bottom:1px dotted #2f6b4a;cursor:pointer}
+body.test .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;text-shadow:none;user-select:none}
+.card.testing .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;user-select:none}
+details.note summary{color:#8b98a9;font-weight:400}
+</style></head><body><div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span class="bar-num">STUDY MODE</span></header><main>
+<h1>Signal Encoding (2)</h1><p class="sub">Study mode (sample). Tap a title to open or close. Green words are the key terms. Test me hides them, tap a box to reveal it.</p>
+<div class="tools"><button id="all">Open all</button><button id="none">Close all</button><button id="tm">Test all</button><button id="rs">Reset marks</button></div>
+<div class="prog" id="prog"></div>
+<details class="card" data-i="0"><summary><span class="num">01</span> QUICK RECAP<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Signal encoding techniques
+        ├──→ Digital-to-Digital: encoding schemes can be used to improve decoding accuracy
+        ├──→ Digital-to-Analog
+        ├──→ Analog-to-Digital
+        └──→ Analog-to-Analog</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="1"><summary><span class="num">02</span> HOW TO COMPARE ENCODING SCHEMES<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">SIGNAL SPECTRUM</span> (frequency)
+        │       └──→ a good design shapes the spectrum to minimize distortion by the channel
+        ├──→ <span class="k" tabindex="0">CLOCKING</span>
+        │       └──→ synchronize transmitter and receiver, either with an external clock
+        │            or with a sync mechanism based on the signal itself
+        ├──→ <span class="k" tabindex="0">ERROR DETECTION</span>
+        │       └──→ responsibility of the data link layer, above the signaling level
+        ├──→ <span class="k" tabindex="0">SIGNAL INTERFERENCE AND NOISE IMMUNITY</span>
+        │       └──→ certain schemes perform better in the presence of noise
+        └──→ <span class="k" tabindex="0">COST AND COMPLEXITY</span>
+                ├──→ the higher the signaling rate, the greater the cost
+                └──→ some schemes need a signaling rate <span class="k" tabindex="0">GREATER</span> than the data rate</pre><div class="chk"><b>Quick check:</b> _____ SPECTRUM (frequency)<br><button class="shw">Show answer</button> <span class="ans" hidden>SIGNAL</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="2"><summary><span class="num">03</span> NRZ-L<span class="st"></span></summary><pre class="tree">        │
+        │ Nonreturn to Zero - Level
+        ↓
+        ├──→ Easiest way to transmit digital signals: two different voltages for 0 and 1
+        ├──→ 0 = high level (+),  1 = low level (-)
+        ├──→ Voltage level is <span class="k" tabindex="0">CONSTANT</span> during a bit interval
+        ├──→ NO <span class="k" tabindex="0">TRANSITION</span> (no return to a zero voltage level)
+        └──→ More often a negative voltage represents one value and a positive the other</pre><div class="chk"><b>Quick check:</b> Voltage level is _____ during a bit interval<br><button class="shw">Show answer</button> <span class="ans" hidden>CONSTANT</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="3"><summary><span class="num">04</span> NRZ-I<span class="st"></span></summary><pre class="tree">        │
+        │ Nonreturn to Zero - Inverted (invert on ones)
+        ↓
+        ├──→ Maintains a constant voltage pulse for the duration of a bit time
+        ├──→ Data are encoded as the <span class="k" tabindex="0">PRESENCE</span> OR <span class="k" tabindex="0">ABSENCE</span> of a signal transition at the
+        │    beginning of the bit time
+        ├──→ <span class="k" tabindex="0">TRANSITION</span> (low to high, high to low) = binary 1
+        ├──→ NO <span class="k" tabindex="0">TRANSITION</span> = binary 0
+        └──→ <span class="k" tabindex="0">NRZ-I</span> is an example of <span class="k" tabindex="0">DIFFERENTIAL ENCODING</span>
+                ├──→ data are represented by <span class="k" tabindex="0">CHANGES</span> rather than levels
+                └──→ detecting a transition in noise is more reliable than comparing
+                     a value to a threshold</pre><div class="chk"><b>Quick check:</b> Data are encoded as the _____ OR ABSENCE of a signal transition at the<br><button class="shw">Show answer</button> <span class="ans" hidden>PRESENCE</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="4"><summary><span class="num">05</span> BIPOLAR-AMI<span class="st"></span></summary><pre class="tree">        │
+        │ Alternate Mark Inversion
+        ↓
+        ├──→ Use <span class="k" tabindex="0">MORE THAN TWO</span> signal levels
+        ├──→ Binary 0 = NO line signal (idle line)
+        ├──→ Binary 1 = positive or negative pulse
+        ├──→ Binary 1 pulses <span class="k" tabindex="0">ALTERNATE</span> in polarity (that is the <span class="k" tabindex="0">AMI</span> part)
+        │
+        ├──→ <span class="k" tabindex="0">DISADVANTAGE</span>
+        │       └──→ long string of 0s causes <span class="k" tabindex="0">LOSS</span> OF <span class="k" tabindex="0">SYNCHRONIZATION</span>
+        │
+        └──→ <span class="k" tabindex="0">ADVANTAGES</span>
+                ├──→ no loss of synchronization if a long string of 1s occurs
+                └──→ easy <span class="k" tabindex="0">ERROR DETECTION</span>: a violation of pulse alternation indicates an error
+
+<span class="k" tabindex="0">SIGNAL SHAPE</span>
+        │
+        ├──→ bits   :  1    1    0    1    1    0    1    1
+        ├──→ Tx amp :  a   -a    0    a   -a    0    a   -a
+        └──→ Rx amp :  a   -a    0    a    a    0    a   -a
+                └──→ the 5th bit breaks the alternation -&gt; error visible at the receiver</pre><div class="chk"><b>Quick check:</b> Use _____ THAN TWO signal levels<br><button class="shw">Show answer</button> <span class="ans" hidden>MORE</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="5"><summary><span class="num">06</span> PSEUDOTERNARY<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Binary 1 = <span class="k" tabindex="0">ABSENCE</span> of line signal
+        ├──→ Binary 0 = <span class="k" tabindex="0">ALTERNATING</span> positive and negative pulses
+        └──→ No advantage or disadvantage over Bipolar-<span class="k" tabindex="0">AMI</span>, and each is the basis
+             of some applications</pre><div class="chk"><b>Quick check:</b> Binary 1 = _____ of line signal<br><button class="shw">Show answer</button> <span class="ans" hidden>ABSENCE</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="6"><summary><span class="num">07</span> BIPOLAR / MULTILEVEL BINARY ISSUES<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">SYNCHRONIZATION</span> becomes challenging with long runs of 0s or 1s
+        │    (because there are no transitions)
+        ├──→ Fix 1: <span class="k" tabindex="0">INSERT ADDITIONAL BITS</span> that force transitions
+        │       └──→ used when the data rate is low
+        └──→ Fix 2: <span class="k" tabindex="0">SCRAMBLE</span> the data
+                └──→ used when the data rate is high</pre><div class="chk"><b>Quick check:</b> _____ becomes challenging with long runs of 0s or 1s<br><button class="shw">Show answer</button> <span class="ans" hidden>SYNCHRONIZATION</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="7"><summary><span class="num">08</span> IS MULTILEVEL BINARY EFFICIENT?<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Not as efficient as <span class="k" tabindex="0">NRZ</span>
+        │       └──→ each signal element bears only ONE bit
+        ├──→ With a 3 level system, each element could represent log2(3) = 1.58 bits
+        ├──→ <span class="k" tabindex="0">LIMITATION</span>: the receiver must distinguish <span class="k" tabindex="0">THREE</span> levels: +A, -A, 0
+        │       └──→ as opposed to only two levels in <span class="k" tabindex="0">NRZ</span>
+        ├──→ So multilevel binary requires approximately 3 dB <span class="k" tabindex="0">MORE SIGNAL POWER</span> for the
+        │    same probability of bit error as <span class="k" tabindex="0">NRZ</span>
+        └──→ The higher the difference between levels, the less the error probability</pre><div class="chk"><b>Quick check:</b> _____: the receiver must distinguish THREE levels: +A, -A, 0<br><button class="shw">Show answer</button> <span class="ans" hidden>LIMITATION</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="8"><summary><span class="num">09</span> MANCHESTER ENCODING<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">MID-BIT TRANSITION</span>
+        ├──→ That transition is the <span class="k" tabindex="0">CLOCKING</span> mechanism (self-clocking)
+        └──→ <span class="k" tabindex="0">DATA</span>
+                ├──→ Low-to-high transition = 1
+                └──→ High-to-low transition = 0</pre><div class="chk"><b>Quick check:</b> That transition is the _____ mechanism (self-clocking)<br><button class="shw">Show answer</button> <span class="ans" hidden>CLOCKING</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="9"><summary><span class="num">10</span> DIFFERENTIAL MANCHESTER<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The <span class="k" tabindex="0">MID-BIT</span> transition provides <span class="k" tabindex="0">CLOCKING ONLY</span>
+        ├──→ 0 = transition at the <span class="k" tabindex="0">BEGINNING</span> of the bit interval
+        │       └──→ i.e. TWO transitions (beginning + middle)
+        ├──→ 1 = NO transition at the beginning of the bit interval
+        │       └──→ i.e. ONE transition, in the middle only
+        └──→ Employs <span class="k" tabindex="0">DIFFERENTIAL ENCODING</span> -&gt; more reliable in the presence of noise</pre><div class="chk"><b>Quick check:</b> The _____ transition provides CLOCKING ONLY<br><button class="shw">Show answer</button> <span class="ans" hidden>MID-BIT</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="10"><summary><span class="num">11</span> BIPHASE - PROS AND CONS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">PROS</span>
+        │       ├──→ <span class="k" tabindex="0">SYNCHRONIZATION</span> (self-clocking codes)
+        │       ├──→ NO DC <span class="k" tabindex="0">COMPONENT</span>
+        │       └──→ <span class="k" tabindex="0">ERROR DETECTION</span>
+        │               ├──→ absence of an expected transition indicates an error
+        │               └──→ noise must invert the signal before AND after the expected
+        │                    transition to cause an undetected error
+        │
+        └──→ <span class="k" tabindex="0">CONS</span>
+                ├──→ at least one transition per bit time, and may have two
+                ├──→ maximum modulation rate is <span class="k" tabindex="0">TWICE</span> that of <span class="k" tabindex="0">NRZ</span>
+                └──→ requires <span class="k" tabindex="0">MORE BANDWIDTH</span></pre><div class="chk"><b>Quick check:</b> _____ (self-clocking codes)<br><button class="shw">Show answer</button> <span class="ans" hidden>SYNCHRONIZATION</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="11"><summary><span class="num">12</span> MODULATION RATE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">DATA RATE</span> (bps)
+        ├──→ Tb : bit duration, where 1/Tb is the bit rate
+        └──→ <span class="k" tabindex="0">MODULATION RATE</span> (baud) = rate at which signal elements are generated</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="12"><summary><span class="num">13</span> MANCHESTER MODULATION RATE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Minimum size of a signal = a pulse of <span class="k" tabindex="0">HALF</span> the duration of a bit interval
+        └──→ Maximum modulation rate = 2 / Tb</pre><div class="chk"><b>Quick check:</b> Minimum size of a signal = a pulse of _____ the duration of a bit interval<br><button class="shw">Show answer</button> <span class="ans" hidden>HALF</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="13"><summary><span class="num">14</span> NORMALIZED SIGNAL TRANSITION RATE<span class="st"></span></summary><pre class="tree">        │
+        └──→ Consider the <span class="k" tabindex="0">AVERAGE NUMBER</span> OF <span class="k" tabindex="0">SIGNAL TRANSITIONS</span> per bit time
+             to characterize the modulation rate</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="14"><summary><span class="num">15</span> READINGS<span class="st"></span></summary><pre class="tree">        │
+        └──→ &quot;Data and Computer Communications&quot;, William Stallings, 8th ed.
+                └──→ Section 5.1</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="15"><summary><span class="num">16</span> SLIDE 3 NOTES - DIGITAL-TO-DIGITAL ENCODING SCHEMES<span class="st"></span></summary><pre class="tree">        │
+        ├──→ In unipolar, both Zeros and ones are represented by positive voltage
+        │     or by negative voltage.
+        └──→ RZ (Return to Zero) – This is a type of Unipolar scheme where bit 0 is
+              represented by the zero voltage and bit 1 by the positive voltage.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="16"><summary><span class="num">17</span> SLIDE 5 NOTES - DIGITAL-TO-DIGITAL ENCODING SCHEMES<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The signal spectrum describes a signal&#x27;s magnitude and phase
+        │     characteristics as a function of frequency.
+        ├──→ The magnitude describes the strength of each frequency in the signal.
+        ├──→ The phase describes the sine/cosine phase of each frequency.
+        ├──→ Link:
+        ├──→ https://www.sciencedirect.com/topics/engineering/signal-amplitude#:~:t
+        │     ext=The%20most%20simple%20one%20considers,current%20or%20Volts%20for%2
+        │     0voltage.
+        ├──→ https://www.britannica.com/science/amplitude-physics
+        ├──→ https://support.huawei.com/enterprise/en/doc/EDOC1000113315/c3242b10/p
+        │     ower-and-signal-strength
+        ├──→ Order of magnitude:
+        ├──→ Link:
+        ├──→ https://en.wikipedia.org/wiki/Order_of_magnitude#:~:text=Order%20of%20
+        │     magnitude%20is%20a,of%2010%20of%20each%20other.
+        ├──→ Now, it’s a law of physics that for a constant amplitude of a wave,
+        │     the energy content increases with frequency.
+        ├──→ Link:
+        ├──→ https://www.reddit.com/r/audiophile/comments/1d18jn6/power_vs_frequenc
+        │     y_question/?rdt=46871
+        ├──→ How to implement the synchronization between transmitter and receiver?
+        ├──→ Answer (having two techniques to implement the synchronization ):
+        ├──→ having an external clock that will be sent as a separate signal so we
+        │     need to send the encoded signal (that encodes the actual data) and the
+        │     clock signal which is an extra overhead (so if we have some encoding
+        │     scheme that includes clocking as a separate signal that is not good).
+        └──→ there are other techniques that include the synchronization implicitly
+              inside the sent signal elements which is good because we are doing two
+              things in one (reduce the overhead).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="17"><summary><span class="num">18</span> SLIDE 6 NOTES - DIGITAL-TO-DIGITAL ENCODING SCHEMES<span class="st"></span></summary><pre class="tree">        │
+        └──→ The short answer is that &quot;Interference&quot; is in-band (same / close
+              frequencies and possibly signaling), &quot;Noise&quot; is out-of-band.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="18"><summary><span class="num">19</span> SLIDE 8 NOTES - NONRETURN TO ZERO - LEVEL (NRZ-L)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ NRZ-L: the voltage level for each bit is constant so, zero is
+        │     represented as high voltage and one is represented as low voltage.
+        ├──→ no return to a zero voltage level: as it is either positive or
+        │     negative voltage.
+        ├──→ How is negative voltage generated?
+        ├──→ To convert positive voltage to negative voltage, we can use regulator
+        │     circuitry that also stores energy. Capacitors and inductors are basic
+        │     electronic components that can store energy, and both can be used to
+        │     generate negative voltages.
+        ├──→ Link:
+        └──→ https://www.allaboutcircuits.com/technical-articles/can-voltage-be-
+              negative-understanding-negative-voltage/#:~:text=To%20convert%20positi
+              ve%20voltage%20to,used%20to%20generate%20negative%20voltages.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="19"><summary><span class="num">20</span> SLIDE 10 NOTES - NONRETURN TO ZERO - INVERTED (NRZ-I)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ here we assume that the signal starts at negative voltage.
+        ├──→ NRZ-I: for the zero, we don’t have a transition at the beginning but
+        │     for the one we have a transition (one sometimes gets positive voltage
+        │     and sometimes gets negative voltage as it is differential which means
+        │     it encodes the change of the signal rather than a fixed value for each
+        │     binary value).
+        └──→ so one and zero may have different values depending on their position
+              in the bit string.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="20"><summary><span class="num">21</span> SLIDE 12 NOTES - BIPOLAR-AMI<span class="st"></span></summary><pre class="tree">        │
+        ├──→ In Bipolar-AMI, zero is represented by idle voltage (no voltage) and
+        │     one is represented by either positive or negative (alternating
+        │     positive and negative voltage) so it will keep alternating depending
+        │     on what the value of the previous one was.
+        ├──→ What is the disadvantage of the Bipolar-AMI  encoding technique?
+        └──→ Answer: if we have a long string of 0s this will be represented by
+              just no line signal for a long time which causes loss of
+              synchronization because there is no change in the signal you can
+              synchronize at the sender and the receiver and you cannot distinguish
+              between that a dead line (a dead signal) and long string of 0s.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="21"><summary><span class="num">22</span> SLIDE 13 NOTES - BIPOLAR-AMI (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ No loss of synchronization if a long string of 1s occurs as one will
+        │     alternate (the signal continue alternating so there will be no loss of
+        │     synchronization).
+        ├──→ Even if two consecutive ones have flipped, it will detect the error.
+        ├──→ the amplitude is the voltage.
+        └──→ Note that it can detected error but it cannot do error correction.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="22"><summary><span class="num">23</span> SLIDE 15 NOTES - PSEUDOTERNARY<span class="st"></span></summary><pre class="tree">        │
+        └──→ Pseudoternary: swapping between zeros and ones in the Bipolar-AMI
+              scheme, one is represented by idle voltage (no voltage) and zero is
+              represented by either positive or negative (alternating positive and
+              negative voltage) so it will keep alternating depending on what the
+              value of the previous zero was.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="23"><summary><span class="num">24</span> SLIDE 16 NOTES - BIPOLAR/MULTILEVEL BINARY ISSUES<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Bipolar techniques (Bipolar-AMI and Pseudoternary) are also called
+        │     Multilevel techniques/Multilevel Binary.
+        ├──→ Why Synchronization becomes challenging with long runs of 0’s or 1’s
+        │     in the Bipolar techniques?
+        ├──→ Answer:
+        ├──→ long string of zeros will be idle for the Bipolar AMI technique.
+        ├──→ long string of ones will be idle for the Pseudoternary technique.
+        ├──→ and both will cause loss of synchronization as there is no transitions
+        │     in the signal.
+        ├──→ How to solve the loss of Synchronization becomes in the Bipolar
+        │     techniques?
+        ├──→ Answer:
+        ├──→ enforce a signal transition as follows:
+        ├──→ first solution: Can insert additional bits (enforces a single one
+        │     after 8 zeros or enforces a single zero after 8 ones) that force
+        │     transitions (used when data rate is low) but if the data rate is high,
+        │     this solution will create an overhead.
+        └──→ second solution: Scramble data, by swapping the data bits to create a
+              new string that will create transitions inside the signal so the
+              synchronization will not be lost (used when data rate is high).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="24"><summary><span class="num">25</span> SLIDE 17 NOTES - BIPOLAR/MULTILEVEL BINARY ISSUES (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ the number of levels can be increased to represent more data
+        │     combination, if we have two levels only, we can represent two values
+        │     (two bits, we have two options either a zero or one, each level can
+        │     either represent a zero or represent a one, signal level carries one
+        │     bit only but if we have more levels, we can represent each two bits
+        │     using one level).
+        ├──→ so, theoretically, if we increasing the number of levels for the
+        │     Bipolar technique, this means that we should be able to represent more
+        │     bits using one level but what happened is that we only, each signal
+        │     element encodes only one bit.
+        ├──→ if we looked at a three level system, theoretically log23 = 1.58 bits
+        │     not an integer but theoretically this means we are wasting some
+        │     bandwidth.
+        ├──→ looking at it in a different way, for the Bipolar AMI, because we have
+        │     three levels, this means that the receiver has to distinguish now
+        │     between three levels instead of two levels as in NRZ.
+        ├──→ In order to have the same bit error probability for the system with
+        │     more levels, we have to increase the power of the signal to increase
+        │     the distance between levels because the higher the difference between
+        │     levels of the scheme then, the noise won’t be able to affect the
+        │     signal as much such that it creates an error so the error probability
+        │     drops.
+        ├──→ Does increasing frequency increase voltage?
+        ├──→ The Electromagnetic Induction article shows that the higher the
+        │     frequency, the greater AC voltage and signal induced in the conductor.
+        ├──→ Link:
+        ├──→ https://support.radiodetection.com/hc/en-
+        │     gb/articles/115005573206-Effects-of-AC-Frequency#:~:text=The%20Electro
+        │     magnetic%20Induction%20article%20shows,signal%20induced%20in%20the%20c
+        │     onductor.
+        ├──→ As we know, as frequencies becomes higher, bandwidth becomes higher.
+        │     And, according to channel capacity theorem, channel capacity increases
+        │     with higher bandwidth. Also, energy is directly proportional to
+        │     frequency(E=hf). So, if frequency increases, signals possesses higher
+        │     energy and can travel far.
+        ├──→ Link:
+        ├──→ https://dsp.stackexchange.com/questions/28846/why-is-moving-towards-
+        │     higher-frequencies-so-important-in-frequency-spectrum#:~:text=As%20we%
+        │     20know%2C%20as%20frequencies,energy%20and%20can%20travel%20far.
+        ├──→ important Link:
+        └──→ https://electronics.stackexchange.com/questions/171320/does-
+              increasing-the-amplitude-of-a-signal-also-increase-the-data-rate</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="25"><summary><span class="num">26</span> SLIDE 19 NOTES - MANCHESTER ENCODING<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Unlike the previous schemes we discussed, we have a mid bit transition
+        │     meaning that if we look at one bit there is a transition at the middle
+        │     and this is mainly used as a clocking mechanism.
+        ├──→ How the data is encoded in this technique?
+        ├──→ Manchester: zero is represented as a specific transition from high
+        │     voltage to low voltage and one is represented by the opposite
+        │     transition (specific transition) from the low voltage in the middle of
+        │     the bit interval.
+        └──→ the mid bit transition is meant for clocking only.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="26"><summary><span class="num">27</span> SLIDE 21 NOTES - DIFFERENTIAL MANCHESTER ENCODING<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Assume the most recent signal was high.
+        ├──→ Differential Manchester: it works on the change of the signal rather
+        │     than a fixed value for each binary value, first suppose we have a
+        │     positive voltage in the most preceding signal, any zero will revert
+        │     the current voltage at the start of the bit interval and then it will
+        │     go again to the opposite in the middle but for one, we only have one
+        │     transition but because it is deferential, one differentiate depending
+        │     on the previous value.
+        ├──→ * any zero will revert the current voltage and go the opposite in the
+        │     middle (suppose the start is positive).
+        ├──→ * any one will start as the current voltage and go the opposite in the
+        │     middle.
+        ├──→ in the differential Manchester we are able to differentiate between
+        │     zeros and ones based on the signal changes once (for the one) or twice
+        │     (for the zero).
+        ├──→ Why differential encoding techniques is more reliable?
+        ├──→ Answer:
+        ├──→ because it is differential, similar to any differential techniques, it
+        │     is better when we have noise, it is more reliable in the presence of
+        │     noise because detecting change is better than detecting an absolute
+        │     value.
+        ├──→ As detecting the change is better than detecting the absolute value.
+        ├──→ At the normal manchester technique, we have a specific value that
+        │     encodes the zero which is high to low (so look at high to low, this
+        │     will be zero regardless of where we are in the signal, all zeros have
+        │     a high to low transition and there is only one transition in the
+        │     middle) and all ones have a low to high transition (constant
+        │     transition way for each bit).
+        ├──→ Differential manchester is similar to NRZ-I, as it doesnot encode a
+        │     specific value for each bit instead, it is encoded as a change and
+        │     thats why it is named differential.
+        └──→ in Differential manchester, the mid-bit transition still available and
+              it is only for clocking.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="27"><summary><span class="num">28</span> SLIDE 22 NOTES - SLIDES ARE BASED ON THOSE PROVIDED BY THE AUTHORS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Why Manchester and Differential Manchester are called self-clocking
+        │     codes?
+        ├──→ Answer:
+        ├──→ Because, the synchronization is built in into the signal itself by
+        │     using the mid bit transition so there is no need for a separate signal
+        │     for clocking (which is a good thing).
+        ├──→ Manchester and differential machester donot include any DC components.
+        ├──→ both impose error detection as if we know that some transitions must
+        │     happen if, these transition are missing then, this give us some
+        │     indication that some error has happen in the signal while it was
+        │     transimitted and for the noise to invert the signal in such a way for
+        │     us not to be able to detect the error, the noise must invert the
+        │     signal before and after the expected transition to cause an error
+        │     thats not detected and this have a very lower probability of occurance
+        │     (if we need to change multiple sequential bits, this has a lower
+        │     probability than only changing one bit so Manchester and differential
+        │     Manchester are more robust to errors (give us hint if error occured or
+        │     not).
+        ├──→ Remember, more signal rate requires more bandwidth but if we look at
+        │     the Manchester techniques, we see that at some times, it might even
+        │     require two transitions per bit so this means that we have a higher
+        │     signaling rate (as we include the data and the clock the signal has to
+        │     change alot much more than the manchester (we have an extra change for
+        │     the differential manchester) even the manchester itself includes
+        │     higher signaling rate than the other techniques) but it comes at the
+        │     cost of needing higher signals rate.
+        ├──→ we can achieve using these Biphase techniques a modulation rate as
+        │     twice as much as NRZ so this require more bandwidth.
+        ├──→ Modulation rate=signaling rate and it is calculated in baud.
+        ├──→ Important note:
+        ├──→ More transitions imply more bandwidth consumed.
+        ├──→ Link:
+        ├──→ https://electronics.stackexchange.com/questions/672513/why-do-more-
+        │     transitions-imply-more-bandwidth-consumed
+        ├──→ Does bandwidth depend on frequency?
+        ├──→ So the maximum bandwidth that signal could have is 200KHz. If the
+        │     signal were at 100MHz, the maximum bandwidth it could have is 200MHz.
+        │     Bandwidth is the difference between two frequency points. There are
+        │     100 MHz of bandwidth between 400 and 500 MHz.
+        ├──→ Simplistically, 1MHz is 1Mbps.
+        ├──→ Link:
+        ├──→ https://www.quora.com/What-is-the-relation-between-bandwidth-and-frequ
+        │     ency#:~:text=So%20the%20maximum%20bandwidth%20that,it%20could%20have%2
+        │     0is%20200MHz.&amp;text=Bandwidth%20is%20the%20difference%20between,between
+        │     %20400%20and%20500%20MHz.
+        └──→ https://www.quora.com/How-do-I-convert-bandwidth-MHz-to-Mbps</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="28"><summary><span class="num">29</span> SLIDE 23 NOTES - MODULATION RATE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Assume that we have a string of ones transimitted at data rate called
+        │     Tb=1 MBPS so each bit will have time=1/Tb so each bit will have a time
+        │     for 1microsecond (one bit is sent in 1microsecond).
+        ├──→ if we look at the modulation rate for NRZI and for the machester
+        │     technique, for NRZI will keep changing, will keep inverting the signal
+        │     for each one from low to high and from high to low so it will change
+        │     at the same rate the data is transimitted but the normal manchester
+        │     will have a tranistion in the middle of the bit and one is encoded as
+        │     a transition from low to high so during this 1microsecond in which a
+        │     bit is sent, the normal manchester will have to change twice so the
+        │     modulation rate is as twice as the NRZI (the rate at which the signal
+        │     elements are generated) that why the manchester require more
+        │     bandwidth.
+        ├──→ As the data rate= Tb, each bit will have a time that equals 1/ Tb .
+        ├──→ If Tb=1 mega/second then the bit time=1/Tb second=1/mega second=10-6
+        │     second =1 microsecond
+        ├──→ from the example it is obvious that the signal rate (modulation rate)
+        │     of the Manchester technique is as twice as the NRZ and that’s why the
+        │     Manchester requires more bandwidth.
+        └──→ the Biphase technique needs modulation rate that as twice as the NRZ
+              (the signal changes as the rate as the data is transmitted) which
+              requires more bandwidth.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="29"><summary><span class="num">30</span> SLIDE 24 NOTES - MODULATION RATE (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Modulation rate=signaling rate
+        └──→ In manchester, we have a maximum modulation rate thats equal to 2/Tb
+              which is twice as much as NRZI.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="30"><summary><span class="num">31</span> SLIDE 25 NOTES - MODULATION RATE (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ we can analyze the modlation rate for these techniques even more, we
+        │     will look at three cases, the minimum possible for each technique, the
+        │     maximum possible for each technique and the specific case of
+        │     alternating ones and zeros and for each case, we will look at the
+        │     different encoding schemes and see the average number of signal
+        │     transition per bit time for these case.
+        ├──→ Above is an example for the minimum possible and the maximum possible
+        │     and a specific case for alternating ones and zeros to know the average
+        │     number of signal transitions per bit time.
+        ├──→ 1) -NRZ-L: both for all zeros or all ones, we will not have any
+        │     transitions at the signal because all zeros will have positive voltage
+        │     and all ones will have negative voltage so this will incur zero
+        │     transitions (this is the minimum signal transitions that we can
+        │     achieve using the NRZ-L).
+        ├──→ The maximum is when we alternating one and zero so the signal level
+        │     will keep changing from positive to negative and from negative to
+        │     positive so will have an average of one signal transition per bit
+        │     time.
+        ├──→ NRZ-L: if we have alternating ones and zeros so the signal level will
+        │     keep changing from positive to negative to positive to negative so,
+        │     the average number of signal transitions per bit time=the maximum=1.
+        ├──→ 2)  NRZ-I, the minimum number of signal transitions per bit time=0
+        │     which is in the case where we have all zeros as for zero there is no
+        │     inversion so there will not be any transitions at the signal and this
+        │     will incur an average of zero signal transition per bit time.
+        ├──→ NRZ-I, the maximum number of signal transitions per bit time=1 which
+        │     is in the case where we have all ones as we invert each one so we will
+        │     have one inversion per bit time.
+        ├──→ NRZ-I, if the sting is “10101010”, we will have an have an average of
+        │     half signal transition per bit time because each one will cause a
+        │     transition but for the zero it will remain so the signal will change
+        │     at half the rate.
+        ├──→ 3) -Bipolar–AMI, encodes zero as an idle signal so, there will not be
+        │     any changes in the signal which gives us an average of zero signal
+        │     transitions.
+        ├──→ Bipolar–AMI, if we have all ones, the signal will keep alternating so
+        │     we will have a signal transition for each bit, this will be a maximum
+        │     of 1.
+        ├──→ Bipolar–AMI, if the string is “10101010”, the first one will be
+        │     positive and then the zero will be idle and the next one will be
+        │     negative so there will be one change for each bit so this is the same
+        │     as the maximum case.
+        ├──→ 4) -Pseudoternary, the same the Bipolar–AMI but the cases are inverted
+        │     as in the Pseudoternary, the ones are represented as an idle signal
+        │     and zeros are represented using alternating positive and negative
+        │     signals so the same statistics apply for this one is well.
+        ├──→ 5) -Manchester, if we have the string is “10101010”,the minimum
+        │     transition will be one transition per bit as one is Low-to-high
+        │     transition and zero is high-to-low transition so there will be
+        │     transition in the middle of the bit so the average for each one is one
+        │     transition so the average for all of them will be one transition.
+        ├──→ Manchester, the maximum happens when we have a string of all ones or
+        │     all zeros as for example if we have all zeros string, zero has to
+        │     transit from high to low so if we have two consecutive zeros, the next
+        │     zero will have to go back to high in order to be able to go back to
+        │     low this cause an average of two signal transition per bit time.
+        ├──→ 6) -Differential Manchester, the minimum happens when we have all ones
+        │     as it does not create an extra transition for ones, it creates an
+        │     extra transition at the beginning of the zero so for a string of all
+        │     ones, the minimum happens and =1 and for a string of all zeros (each
+        │     zero has to transit at the beginning and at the middle so we will have
+        │     for each bit two transitions which gives us an average of 2 signal
+        │     transitions per bit time), the maximum happens and =2.
+        └──→ Differential Manchester, if we have the sting is “10101010”, zero
+              incurs two transitions and one incurs one transition so (1+2)/2=1.5.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+</main></div>
+<script>
+var KEY='netstudy.v1.l09',st=JSON.parse(localStorage.getItem(KEY)||'{}');
+var cs=[].slice.call(document.querySelectorAll('details.card'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st))}
+function paint(){var ok=0,no=0;cs.forEach(function(c){var v=st[c.dataset.i];c.classList.toggle('ok',v==='ok');c.classList.toggle('no',v==='no');c.querySelector('.st').textContent=v==='ok'?'got it':(v==='no'?'review':'');if(v==='ok')ok++;if(v==='no')no++});
+document.getElementById('prog').textContent='Got it: '+ok+' / '+cs.length+'   Review: '+no}
+cs.forEach(function(c){
+ c.querySelector('.rec').onclick=function(e){e.preventDefault();c.open=true;c.classList.toggle('testing');[].forEach.call(c.querySelectorAll('.k'),function(k){k.classList.remove('show')})};
+ c.querySelector('.got').onclick=function(){st[c.dataset.i]='ok';save();paint()};
+ c.querySelector('.rev').onclick=function(){st[c.dataset.i]='no';save();paint()};
+ [].forEach.call(c.querySelectorAll('.k'),function(k){k.onclick=function(){k.classList.toggle('show')}});
+});
+document.getElementById('all').onclick=function(){cs.forEach(function(c){c.open=true})};
+document.getElementById('none').onclick=function(){cs.forEach(function(c){c.open=false})};
+document.getElementById('tm').onclick=function(){var b=document.getElementById('tm');document.body.classList.toggle('test');b.classList.toggle('on');b.textContent=document.body.classList.contains('test')?'Show all terms':'Test all';[].forEach.call(document.querySelectorAll('.k'),function(k){k.classList.remove('show')});};
+document.getElementById('rs').onclick=function(){st={};save();paint()};
+[].forEach.call(document.querySelectorAll('.shw'),function(b){b.onclick=function(){var a=b.parentNode.querySelector('.ans');a.hidden=!a.hidden}});
+paint();
+</script><script src="nav.js" data-cur="7"></script></body></html>
