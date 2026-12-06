@@ -162,6 +162,173 @@ WHAT IT TELLS YOU
         │
         └──→ &quot;Computer Networking: A Top Down Approach&quot;, Kurose and Ross, 7th ed.
                 └──→ Section 1.4</pre>
+<p class="hint">SPEAKER NOTES from the deck, slide by slide (the text the lecturer wrote under each slide).</p>
+<pre class="tree">SLIDE 3 NOTES - FOUR SOURCES OF PACKET DELAY
+        │
+        └──→ Nodal delay (total delay)=nodal processing delay + transmission delay
+              + queuing delay + propagation delay</pre>
+<pre class="tree">SLIDE 4 NOTES - NODAL PROCESSING DPROC
+        │
+        ├──→ Does router perform error checking?
+        ├──→ Routers may perform some error detection, but they will not perform
+        │     error corrections.
+        ├──→ Link:
+        ├──→ https://networkengineering.stackexchange.com/questions/47057/does-a-
+        │     router-perform-an-error-detection-and-correction#:~:text=Routers%20may
+        │     %20perform%20some%20error,frames%20with%20a%20bad%20FCS.
+        ├──→ Determine output link
+        └──→ By indexing the forwarding table</pre>
+<pre class="tree">SLIDE 5 NOTES - QUEUING DELAY DQUEUE
+        │
+        ├──→ Queuing delay happens at the buffer of the router.
+        ├──→ Definition of the Queuing delay:
+        ├──→ The time the packet has to wait in the router/switch queue before it
+        │     can be transmitted onto the link.
+        ├──→ Depends on congestion level of router (depends on the transmission
+        │     delay of each of the preceding packets): the number of packets that
+        │     have arrived before the incoming packet.
+        └──→ congestion level of router depends on the number of packets that are
+              preceding in the buffer.</pre>
+<pre class="tree">SLIDE 6 NOTES - TRANSMISSION DELAY DTRANS
+        │
+        └──→ Transmission Delay : time required to push all the bits of the packet
+              onto the link.</pre>
+<pre class="tree">SLIDE 7 NOTES - PROPAGATION DELAY DPROP
+        │
+        ├──→ The packet propagates over the link to reach the destination.
+        ├──→ Propagation Delay : The time required by one bit to propagate over the
+        │     link.
+        └──→ where d is the distance between router A and router B and s is the
+              propagation speed (close to the speed of light) of the link.</pre>
+<pre class="tree">SLIDE 10 NOTES - QUEUING DELAY (REVISITED)
+        │
+        ├──→ Packet arrival pattern: The process at which the packet arrives.
+        ├──→ Delay happens when you have too much incoming packets and lower number
+        │     of outgoing packets (you are not transmitting enough packets) so the
+        │     buffer size increases.
+        ├──→ to quantify the queuing delay, statistical measures are used.
+        ├──→ -Average queuing delay is used to refer to the average amount of
+        │     queuing delay that a packet may experience to (for example the average
+        │     delay is 1second and it varies by a certain amount).
+        ├──→ -What Is Variance?
+        ├──→ The term variance refers to a statistical measurement of the spread
+        │     between numbers in a data set. More specifically, variance measures
+        │     how far each number in the set is from the mean and thus from every
+        │     other number in the set.
+        ├──→ Link:
+        └──→ https://www.investopedia.com/terms/v/variance.asp</pre>
+<pre class="tree">SLIDE 11 NOTES - QUEUEING DELAY (REVISITED)
+        │
+        ├──→ Average packet arrival rate (How many packets arrive per second):
+        │     average number of packets arrived per second.
+        └──→ For example, a system may have ten customers arrive on average each
+              hour.</pre>
+<pre class="tree">SLIDE 13 NOTES - QUEUEING DELAY (REVISITED)
+        │
+        ├──→ to enhance queuing delay we need La to be much smaller than R.
+        ├──→ Input rate is the avg. bit arrival rate and the output rate is the
+        │     transmission rate (R).
+        └──→ the queue builds up when the input to the node is larger than the
+              output from the node so, we need a way to compare both using the ratio
+              between the input rate and the output rate which us the traffic
+              intensity.</pre>
+<pre class="tree">SLIDE 14 NOTES - QUEUEING DELAY (REVISITED)
+        │
+        ├──→ to have no queue, we need La to be smaller than R.
+        ├──→ 1-The traffic intensity=0, if the numerator (La) equals zero which
+        │     implies that a=0 (having no arrivals (no packets arriving)) so no
+        │     queue will form so the average queuing delay will be small which is
+        │     similar on the road where there is no cars.
+        ├──→ 2-If traffic intensity-&gt;1 (in this case, La sometimes is larger than R
+        │     (similar to the congested highway) and sometimes it is smaller than R
+        │     so the average is approximately 1), the average queuing delay will
+        │     build and increase (if La&gt;R, the queue will start to form and if La&lt;R,
+        │     the queue will start to shrink).
+        ├──→ as soon as the traffic intensity be close 1, the average queuing delay
+        │     increases exponentially.
+        └──→ 3-If traffic intensity&gt;1, there are more work arriving than that can
+              be serviced and the queue will build and it will never shrink so the
+              average delay is infinite (but this case will not happen as the
+              average delay is infinite is corresponding to having an infinite
+              buffer but what happen is when the buffer filled up, any other
+              arriving packets will be dropped).</pre>
+<pre class="tree">SLIDE 15 NOTES - PACKET ARRIVAL PATTERNS
+        │
+        └──→ The packet arrival pattern affects the queuing delay.</pre>
+<pre class="tree">SLIDE 16 NOTES - PACKET ARRIVAL PATTERNS
+        │
+        └──→ Note: transmission delay=L/R</pre>
+<pre class="tree">SLIDE 19 NOTES - PACKET ARRIVAL PATTERNS (CONT’D)
+        │
+        └──→ Gauss formula for the sum of the first n integers, namely
+              that 1+2+3+\ldots +n=\frac{1}{2}n(n+1)</pre>
+<pre class="tree">SLIDE 20 NOTES - PACKET ARRIVAL PATTERNS (CONT’D)
+        │
+        ├──→ packet arrivals are modeled using the Poisson process (a random
+        │     process with interarrival times between the packets which are
+        │     distributed exponentially).
+        └──→ queuing theory is the field that used to study arrival pattern to
+              queues in general.</pre>
+<pre class="tree">SLIDE 22 NOTES - THROUGHPUT
+        │
+        ├──→ Throughput refers to the overall effective transmission rate.
+        ├──→ Link:
+        ├──→ https://eng.libretexts.org/Bookshelves/Computer_Science/Networks/Book%
+        │     3A_An_Introduction_to_Computer_Networks_(Dordal)/01%3A_An_Overview_of_
+        │     Networks/1.02%3A_Data_Rate_Throughput_and_Bandwidth
+        ├──→ Instantaneous throughput: the rate at which destination host is
+        │     receiving a file at certain amount of time (certain instant in time).
+        ├──→ Instantaneous throughput: the rate that is displayed when you
+        │     downloading a file so it is keeps changing depending on the rate that
+        │     you are receiving the file at this current moment (instant of time).
+        ├──→ Average throughput: we consider the whole file transfer.
+        ├──→ using the analogy of pipes, links between nodes are represented as
+        │     pipes and the data is represented as fluid.
+        └──→ each pipe can has a certain throughput which is the rate at which it
+              can carry a fluid.</pre>
+<pre class="tree">SLIDE 23 NOTES - THROUGHPUT (CONT’D)
+        │
+        └──→ We want to know at what rate will the receiver will be able to
+              download the file or receive the message of the sender.</pre>
+<pre class="tree">SLIDE 24 NOTES - THROUGHPUT (CONT’D)
+        │
+        ├──→ Bottleneck link (the one that decides the throughput):
+        └──→ Link from source to destination that constrains end-to-end throughput.</pre>
+<pre class="tree">SLIDE 27 NOTES - THROUGHPUT: INTERNET SCENARIO 1
+        │
+        ├──→ The bubble between the server and the client is the network core.
+        ├──→ usually the transmission rate at the network core (is over provisioned
+        │     with high speed links) is much higher than the transmission rate at
+        │     the edge so the bottleneck is never at the core but at the access
+        │     network (the access network of the server or of the client).
+        └──→ if we assume that there is no other traffic that uses any of the links
+              on the path from the server to the client then, Throughput = min {Rs,
+              Rc} (bottleneck is in the network edge not in the core).</pre>
+<pre class="tree">SLIDE 28 NOTES - THROUGHPUT: INTERNET SCENARIO 2
+        │
+        ├──→ 10 simultaneous downloads going through the internet so we have 10
+        │     servers and 10  clients and there is a connection between each server
+        │     and client (10 simultaneous connections) and there is one link in the
+        │     network core that is shared between all the server client pairs with
+        │     transmission rate =R.
+        └──→ if R is much larger than Rs and Rc then,Throughput = min{Rs, Rc}.</pre>
+<pre class="tree">SLIDE 30 NOTES - THROUGHPUT: INTERNET SCENARIO 2
+        │
+        ├──→ Note:
+        ├──→ R is no longer much larger than Rs, Rc.
+        └──→ As Common link is equally divided among all downloads so, for each
+              client server pair we have a link that is 2Mbps and a link that is
+              1Mbps and another link that is 0.5Mbps.</pre>
+<pre class="tree">SLIDE 33 NOTES - NETWORKS DELAYS - PRACTICE QUESTION (CONT’D)
+        │
+        ├──→ file transmission means pushing the file onto the link (first we push
+        │     all bits onto the link and by the time the last bit has arrived at the
+        │     destination, all other bits would have already arrived so, we just
+        │     calculate the transmission delay and add the propagation delay only
+        │     once).
+        ├──→ propagation delay=dist/speed=0.05s which is the time taken by one bit
+        │     to arrive at the destination.
+        └──→ 10 mega bit per second is equivalent to 0.5 mega bits per 0.05 second.</pre>
 <nav class="pager">
 <a class="prev" href="lecture-05.html">&larr; TCP/IP Network Architecture</a>
 <a class="next" href="lecture-08.html">Signal Encoding &rarr;</a>
