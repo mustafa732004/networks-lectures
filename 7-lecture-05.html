@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 5 - TCP/IP Network Architecture</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span class="bar-num">LECTURE 5</span></header>
+<main>
+<h1>TCP/IP Network Architecture</h1>
+<p class="sub">The five TCP/IP layers, TCP vs UDP, IP as the waist, the three kinds of addresses, and a full walk through two routing scenarios.</p>
+<p class="meta">Lecture 5 &middot; 22 blocks &middot; 38 slides in the deck</p>
+<p class="hint">Long lines scroll sideways inside their box.</p>
+<pre class="tree">QUICK RECAP - LAYERED ARCHITECTURE
+        │
+        ├──→ Modularity: flexibility in designing, modifying and evolving networks
+        ├──→ Reusability: functionality of one lower layer shared by many upper layers
+        ├──→ Encapsulation and decapsulation
+        └──→ The OSI reference model
+
+QUICK RECAP - TWO KINDS OF COMMUNICATION
+        │
+        ├──→ END-TO-END: communication between peer processes
+        ├──→ SINGLE HOP: interaction of peer processes across one link
+        ├──→ End-to-end delivery
+        └──→ Host-to-host delivery</pre>
+<pre class="tree">TCP/IP NETWORK ARCHITECTURE
+        │
+        ├──→ Set of protocols that allow communication across multiple DIVERSE networks
+        ├──→ Evolved out of research
+        │       └──→ transferring packets across the ARPANET, a packet radio network,
+        │            and a packet satellite network
+        └──→ GOALS
+                ├──→ ROBUSTNESS with regard to failures
+                └──→ FLEXIBILITY in operating over diverse networks</pre>
+<pre class="tree">OSI LAYERS VS TCP/IP LAYERS
+        │
+        ├──→ TCP/IP contains 5 LAYERS only
+        ├──→ Presentation and Session layers are NOT present in the TCP/IP model
+        └──→ The TCP/IP network architecture pre-empted the OSI model</pre>
+<pre class="tree">TCP/IP APPLICATION LAYER
+        │
+        ├──→ Equivalent to OSI Application, Presentation AND Session
+        ├──→ Includes network applications and their protocols
+        ├──→ Protocols for remote login, e-mail, file transfer
+        │       └──→ Telnet, SMTP, FTP, HTTP, DNS
+        └──→ At the application layer we deal with MESSAGES</pre>
+<pre class="tree">TCP/IP TRANSPORT LAYER
+        │
+        ├──→ Transports application layer messages between application END POINTS
+        ├──→ At the transport layer we deal with SEGMENTS (like in the OSI model)
+        └──→ TWO TYPES OF SERVICE
+                ├──→ Reliable connection-oriented transfer of a BYTE STREAM (TCP)
+                └──→ Best-effort connectionless transfer of individual MESSAGES (UDP)</pre>
+<pre class="tree">TCP
+        │
+        │ Transmission Control Protocol
+        ↓
+        ├──→ Reliable, connection-oriented
+        ├──→ FLOW CONTROL (only for the sender and the receiver)
+        │       └──→ sender/receiver speed matching
+        ├──→ CONGESTION CONTROL (network wide)
+        │       └──→ source throttles transmission rate when the network is congested
+        └──→ Applications/protocols on top of TCP
+                └──→ HTTP, FTP, SMTP</pre>
+<pre class="tree">UDP
+        │
+        │ User Datagram Protocol
+        ↓
+        ├──→ No error recovery
+        ├──→ No flow control
+        ├──→ No congestion control
+        └──→ Applications on top of UDP
+                ├──→ Streaming media
+                ├──→ Online games
+                └──→ VoIP</pre>
+<pre class="tree">TCP/IP NETWORK LAYER
+        │
+        ├──→ Handles transfer of information ACROSS MULTIPLE NETWORKS
+        │       └──→ to send data from source host to destination host
+        ├──→ Contains IP (Internet Protocol) and other routing protocols
+        │       └──→ ARP and IGMP
+        ├──→ ROUTING
+        ├──→ CONGESTION CONTROL (network-wide)
+        └──→ IP ADDRESSING</pre>
+<pre class="tree">NETWORK LAYER - DATAGRAMS
+        │
+        ├──→ At the network layer we deal with PACKETS
+        │       └──→ IP packets = DATAGRAMS
+        ├──→ Provides BEST-EFFORT CONNECTIONLESS transfer
+        └──→ This makes the system ROBUST
+                ├──→ if a failure occurs, packets are routed around the points of failure
+                ├──→ -&gt; no need to set up connections
+                ├──→ IP packets are exchanged between routers without connection setup
+                └──→ packets are routed INDEPENDENTLY</pre>
+<pre class="tree">TCP/IP DATA LINK LAYER
+        │
+        ├──→ HOP-TO-HOP communication
+        │       └──→ to the NEXT NODE along the route
+        ├──→ Can provide reliable delivery over ONE HOP
+        ├──→ Ethernet protocol, WiFi protocol
+        └──→ Along its route one frame may be handled by DIFFERENT link layer
+             protocols at different links</pre>
+<pre class="tree">TCP/IP PHYSICAL LAYER
+        │
+        ├──→ Move individual BITS from one node to the next
+        └──→ Protocols used depend on the TRANSMISSION MEDIUM</pre>
+<pre class="tree">IP AS THE WAIST
+        │
+        ├──→ All higher-layer protocols access the network THROUGH IP
+        └──→ -&gt; independence from underlying network technologies</pre>
+<pre class="tree">ADDRESSING - PORT NUMBERS
+        │
+        │ At the transport layer
+        ↓
+        ├──→ Differentiate between multiple processes running on the same host
+        ├──→ Servers have WELL-KNOWN port numbers: e.g. port 80 for HTTP
+        └──→ Clients have EPHEMERAL (temporary) port numbers
+                └──→ random port chosen for the client software</pre>
+<pre class="tree">ADDRESSING - IP ADDRESS
+        │
+        │ At the network layer: LOGICAL IP addressing
+        ↓
+        ├──→ A logical address assigned to the device at the network layer
+        ├──→ Required for communication between devices
+        └──→ IP address MAY CHANGE</pre>
+<pre class="tree">ADDRESSING - MAC ADDRESS
+        │
+        │ At the data link layer: Medium Access Control (MAC) addresses
+        ↓
+        ├──→ Hardware address assigned by the MANUFACTURER of the NIC
+        └──→ MAC address is STATIC</pre>
+<pre class="tree">PDUs AND ADDRESSES AT EACH TCP/IP LAYER
+        │
+        ├──→ Application : MESSAGE
+        ├──→ Transport   : SEGMENT            [PORT NUMBER]
+        ├──→ Network     : PACKET (IP datagram) [IP ADDRESS]
+        ├──→ Data Link   : FRAME              [MAC ADDRESS]
+        └──→ Physical    : BITS</pre>
+<pre class="tree">EXAMPLE NETWORK
+        │
+        ├──→ Server, PC and Workstation
+        ├──→ Ethernet LAN
+        ├──→ A router (default router) connecting the LAN to the PC over a
+        │    point-to-point link
+        └──→ PPP used as data link control on that link</pre>
+<pre class="tree">SCENARIO 1 - WORKSTATION TO SERVER (SAME LAN)
+        │
+        ├──→ Workstation sends an IP datagram to the server
+        ├──→ The IP datagram header contains the IP address of the server AND
+        │    the IP address of the workstation
+        ├──→ The IP entity in the workstation checks its ROUTING TABLE
+        │       └──→ found in table: connected to the SAME network
+        ├──→ The IP entity passes the datagram to the ETHERNET DEVICE DRIVER
+        ├──→ ENCAPSULATION: the Ethernet device driver prepares a FRAME
+        │       └──→ frame header contains source and destination physical addresses
+        │            (MAC addresses) and the network protocol type (IP)
+        ├──→ The frame is BROADCAST over the LAN
+        └──→ The server&#x27;s NIC recognizes the frame and passes the IP datagram to
+             its IP entity</pre>
+<pre class="tree">SCENARIO 2 - SERVER TO PC (THROUGH THE DEFAULT ROUTER)
+        │
+        ├──→ Server wants to send an IP datagram to the PC
+        ├──→ The IP entity at the server checks its ROUTING TABLE
+        │       ├──→ entry for the IP address of the PC NOT found
+        │       └──→ entry for the network ID portion of the PC&#x27;s IP NOT found
+        ├──→ -&gt; GO TO THE DEFAULT ROUTER
+        ├──→ The IP entity passes the datagram to the Ethernet device driver
+        ├──→ The Ethernet driver prepares a frame
+        │       ├──→ source physical address = s (server)
+        │       ├──→ destination physical address = r (router)
+        │       └──→ the destination IP address INSIDE the datagram is still the PC&#x27;s
+        ├──→ The Ethernet frame is broadcast over the LAN
+        │       └──→ src MAC = s, dest MAC = r
+        ├──→ The router&#x27;s NIC captures the frame and examines it
+        ├──→ The NIC passes the IP datagram to the IP entity
+        ├──→ The IP entity discovers the IP address is that of a DIFFERENT device
+        ├──→ The router checks its routing table
+        │       └──→ entry for the PC IS found (PPP link)
+        ├──→ The router encapsulates the IP datagram in a PPP frame
+        └──→ The PPP receiver at the PC receives the frame and passes the IP
+             datagram to its IP entity
+
+KEY IDEA
+        │
+        └──→ The MAC addresses change at every hop; the IP addresses do not</pre>
+<pre class="tree">AT HIGHER LAYERS
+        │
+        ├──→ PC requests a web page from the server
+        ├──→ Connection setup
+        └──→ Server handles MULTIPLE connections simultaneously
+
+QUESTION
+        │
+        └──→ How does the server know which connection a message belongs to?
+
+ANSWER
+        │
+        └──→ An end-to-end process-to-process communication is uniquely identified by
+                ├──→ SOURCE SOCKET ADDRESS: (src port #, src IP, protocol)
+                └──→ DESTINATION SOCKET ADDRESS: (dest port #, dest IP, protocol)</pre>
+<pre class="tree">NETWORK PERFORMANCE METRICS - WHY
+        │
+        ├──→ NETWORKS IDEALLY
+        │       ├──→ Move as much data as required
+        │       ├──→ Between any two end systems
+        │       ├──→ Immediately
+        │       └──→ Without loss
+        │
+        ├──→ NETWORKS IN REALITY
+        │       ├──→ Constrained throughput
+        │       ├──→ Delays
+        │       └──→ Packet loss
+        │
+        └──→ GOAL: quantify delay, loss and throughput
+                └──→ Packets queue in router buffers when the arrival rate temporarily
+                     exceeds the output link capacity</pre>
+<pre class="tree">READINGS
+        │
+        └──→ &quot;Communication Networks: Fundamental Concepts and Key Architectures&quot;,
+             Leon-Garcia and Widjaja, 2nd ed.
+                └──→ Section 2.3</pre>
+<nav class="pager">
+<a class="prev" href="lecture-04.html">&larr; Layered Network Architecture</a>
+<a class="next" href="lecture-06.html">Network Performance Metrics &rarr;</a>
+</nav>
+</main>
+</div></body></html>

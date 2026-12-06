@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 3 - Switching</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span class="bar-num">LECTURE 3</span></header>
+<main>
+<h1>Switching</h1>
+<p class="sub">Store-and-forward delay for many packets, queueing and loss, routing vs forwarding, circuit switching with FDM and TDM, and why packet switching wins.</p>
+<p class="meta">Lecture 3 &middot; 15 blocks &middot; 27 slides in the deck</p>
+<p class="hint">Long lines scroll sideways inside their box.</p>
+<pre class="tree">STORE-AND-FORWARD - MANY PACKETS
+        │
+        │ P packets, N links, rate R, packet size L, no propagation delay
+        ↓
+STEP 1
+        │
+        └──→ Transmit all P packets on the first link
+                ├──→ Has to be done sequentially
+                └──→ Takes P * (L/R) seconds
+
+STEP 2
+        │
+        └──→ The last packet goes through all remaining N-1 links
+                └──→ Takes (N-1) * (L/R)
+
+BY THEN
+        │
+        └──→ All previous packets would have been received
+
+TOTAL
+        │
+        └──→ [ P + (N - 1) ] * (L/R)</pre>
+<pre class="tree">QUEUEING DELAY AND LOSS
+        │
+        ├──→ Each packet switch (router or simple switch) has input links and output links
+        ├──→ For each output link: an OUTPUT BUFFER (aka output queue)
+        ├──→ Packets are buffered if the link is busy
+        │
+        ├──→ QUEUEING DELAY
+        │       ├──→ Variable
+        │       └──→ Depends on the level of congestion of the network
+        │
+        └──→ PACKET LOSS
+                ├──→ Because buffer space is finite
+                └──→ Either the arriving packet or one of the queued packets is dropped
+
+WHEN IT HAPPENS
+        │
+        ├──→ Arrival rate (in bits) to the link &gt; transmission rate of the link
+        ├──→ -&gt; packets queue, wait to be transmitted on the link
+        └──→ -&gt; packets can be dropped (lost) if memory (buffer) fills up</pre>
+<pre class="tree">WHICH WAY TO GO?
+        │
+        │ Router takes a packet from an input link and forwards it to an output link
+        ↓
+WHICH OUTPUT LINK?
+        │
+        ├──→ Each end system has an IP ADDRESS
+        ├──→ Destination IP address is included in the packet HEADER
+        └──→ Router examines the destination address and indexes the FORWARDING TABLE
+             to find the outbound link</pre>
+<pre class="tree">TWO KEY FUNCTIONS OF THE NETWORK CORE
+        │
+        ├──→ ROUTING
+        │       ├──→ Determines the route from source to destination taken by packets
+        │       └──→ E.g. shortest path routing algorithm
+        │
+        └──→ FORWARDING
+                ├──→ Move packets from the router&#x27;s input to the appropriate output link
+                ├──→ Index the forwarding table
+                └──→ (the table is set automatically by the routing algorithms)</pre>
+<pre class="tree">CIRCUIT SWITCHING
+        │
+        │ The second fundamental approach to move data through a network
+        ↓
+TWO APPROACHES
+        │
+        ├──→ PACKET SWITCHING (e.g. in the Internet)
+        └──→ CIRCUIT SWITCHING
+
+HOW CIRCUIT SWITCHING WORKS
+        │
+        ├──→ Resources are RESERVED during the communication session
+        ├──→ Connection is established BEFORE information can be sent
+        ├──→ Switches and links on the path are reserved for that connection
+        ├──→ Guaranteed CONSTANT transmission rate
+        ├──→ Connection = CIRCUIT
+        └──→ Example: traditional telephone networks</pre>
+<pre class="tree">CIRCUIT SWITCHING - DEDICATED RESOURCES
+        │
+        ├──→ Each link has 4 circuits
+        ├──→ A call gets the 2nd circuit in the top link and the 1st circuit in the right link
+        ├──→ Dedicated resources: NO SHARING
+        ├──→ Circuit-like (guaranteed) performance
+        └──→ Circuit segment is IDLE if not used by the call (no sharing)</pre>
+<pre class="tree">CIRCUIT SWITCHING - EXERCISE
+        │
+        │ Four switches A, B, C, D, with 4 circuits per link
+        ↓
+Q1  Max simultaneous connections in the network?
+        │
+        └──→ 16   (4 connections A-&gt;B, 4 A-&gt;D, 4 D-&gt;C, 4 B-&gt;C)
+
+Q2  All connections between A and C, maximum?
+        │
+        └──→ 8    (through B and through D)
+
+Q3  Four connections A-C and four B-D, all at once?
+        │
+        ├──→ YES
+        ├──→ 2 connections: A -&gt; B -&gt; C
+        ├──→ 2 connections: A -&gt; D -&gt; C
+        ├──→ 2 connections: D -&gt; A -&gt; B
+        └──→ 2 connections: D -&gt; C -&gt; B</pre>
+<pre class="tree">FDM
+        │
+        │ Frequency Division Multiplexing
+        ↓
+        ├──→ One FREQUENCY BAND is dedicated for each connection
+        ├──→ Telephone networks
+        ├──→ FM radio stations
+        └──→ Requires sophisticated hardware to shift the signal into the
+             appropriate frequency band</pre>
+<pre class="tree">TDM
+        │
+        │ Time Division Multiplexing (normal or synchronous TDM)
+        ↓
+        ├──→ Time divided into FRAMES
+        ├──→ Frame divided into TIME SLOTS
+        └──→ One time slot in every frame is dedicated for a connection
+
+PROBLEM
+        │
+        ├──→ In TDM time slots are WASTED
+        ├──→ If a source does not have data to send, an EMPTY SLOT is sent
+        └──→ Solution: statistical or asynchronous TDM</pre>
+<pre class="tree">STATISTICAL TDM
+        │
+        ├──→ Used in packet-switched networks
+        ├──→ Attached devices are not all transmitting all of the time
+        ├──→ Dynamically allocate time slots ON DEMAND
+        └──→ Can support MORE devices than TDM
+
+HOWEVER
+        │
+        ├──→ Positional significance of slots is LOST
+        ├──→ Not known ahead which source&#x27;s data will be in which particular time slot
+        └──→ ADDRESS INFORMATION is required to ensure proper delivery</pre>
+<pre class="tree">CIRCUIT VS PACKET - HOW MANY USERS?
+        │
+        │ 1 Mb/s link, each user needs 100 kb/s when active, active 10% of the time
+        ↓
+CIRCUIT SWITCHING
+        │
+        └──→ Divide the total rate by 100 kb/s
+                └──→ 10^6 / (100 * 10^3) = 10 USERS
+
+PACKET SWITCHING
+        │
+        └──→ How many users can share the same 1 Mb/s link?
+                └──→ More, because a user is only active 10% of the time</pre>
+<pre class="tree">BINOMIAL DISTRIBUTION - RECAP
+        │
+        ├──→ n trials of an experiment
+        ├──→ Each trial is a BERNOULLI TRIAL: success or fail
+        ├──→ P(success) = p,  P(fail) = q = 1 - p
+        └──→ X = number of successes in n independent trials
+
+FORMULA
+        │
+        └──→ Pr(X = k) = C(n, k) * p^k * q^(n-k)
+                ├──→ C(n, k) = number of combinations for k successes and (n-k) failures
+                ├──→ p^k      = probability of k successes
+                └──→ q^(n-k)  = probability of n-k failures</pre>
+<pre class="tree">PACKET SWITCHING - THE PROBABILITY
+        │
+        │ Same link: 1 Mb/s, 100 kb/s per active user, 10% active
+        ↓
+SETUP
+        │
+        ├──→ Total number of users n = 35
+        ├──→ Active = success, p = 0.1
+        └──→ X monitors the number of active users
+
+QUESTION
+        │
+        └──→ Pr(X &gt; 10) = Pr(X &gt;= 11) with k = 11, 12, ..., 35
+                └──→ VERY LOW probability</pre>
+<pre class="tree">WHAT THAT MEANS
+        │
+        ├──→ 10 or fewer active users -&gt; aggregate arrival rate &lt;= 10 * 100 kbps = 1 Mbps
+        │       └──→ packets flow without delay, like circuit switching
+        │       └──→ this case happens with probability 0.9996
+        │
+        ├──→ more than 10 active users -&gt; packets begin to queue
+        │       └──→ happens with a very low probability
+        │
+        └──→ CONCLUSION
+                ├──→ ignoring the low-probability cases, packet switching gives the same
+                │    performance as circuit switching
+                └──→ but does so while allowing MORE THAN THREE TIMES the number of users</pre>
+<pre class="tree">READINGS
+        │
+        └──→ &quot;Computer Networking: A Top Down Approach&quot;, Kurose and Ross, 7th ed.
+                └──→ Sections 1.3.1, 1.3.2</pre>
+<nav class="pager">
+<a class="prev" href="lecture-02.html">&larr; The Internet</a>
+<a class="next" href="lecture-04.html">Layered Network Architecture &rarr;</a>
+</nav>
+</main>
+</div></body></html>

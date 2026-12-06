@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 6 - Network Performance Metrics</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span class="bar-num">LECTURE 6</span></header>
+<main>
+<h1>Network Performance Metrics</h1>
+<p class="sub">The four delays, traffic intensity, arrival patterns, packet loss, throughput and the bottleneck link, with the worked numbers.</p>
+<p class="meta">Lecture 6 &middot; 19 blocks &middot; 34 slides in the deck</p>
+<p class="hint">Long lines scroll sideways inside their box.</p>
+<pre class="tree">FOUR SOURCES OF PACKET DELAY
+        │
+        ├──→ d(proc)  : nodal processing
+        ├──→ d(queue) : queuing
+        ├──→ d(trans) : transmission
+        ├──→ d(prop)  : propagation
+        │
+        └──→ d(total) = d(proc) + d(queue) + d(trans) + d(prop)</pre>
+<pre class="tree">NODAL PROCESSING - d(proc)
+        │
+        ├──→ Check bit errors
+        └──→ Determine output link</pre>
+<pre class="tree">QUEUING DELAY - d(queue)
+        │
+        ├──→ Time waiting for transmission
+        └──→ Depends on the CONGESTION LEVEL of the router</pre>
+<pre class="tree">TRANSMISSION DELAY - d(trans)
+        │
+        ├──→ L : packet length (bits)
+        ├──→ R : link bandwidth / transmission rate (bps)
+        └──→ d(trans) = L / R</pre>
+<pre class="tree">PROPAGATION DELAY - d(prop)
+        │
+        ├──→ d : length of the physical link
+        ├──→ s : propagation speed
+        └──→ d(prop) = d / s</pre>
+<pre class="tree">EXAMPLE - PROPAGATION AND TRANSMISSION
+        │
+        ├──→ PROPAGATION
+        │       ├──→ Distance between host A and host B = 4000 km
+        │       ├──→ Propagation speed in the medium ~ 2 * 10^5 km/sec
+        │       └──→ one-way propagation delay = 4000 / (2*10^5) = 0.02 s = 20 ms
+        │
+        └──→ TRANSMISSION
+                ├──→ Channel of 14 Kbps bandwidth
+                ├──→ Packet of 1 Kbit
+                └──→ transmission delay = 1 Kbit / 14 Kbps = 0.0714 s = 71.4 ms</pre>
+<pre class="tree">QUEUING DELAY - REVISITED
+        │
+        │ The most complicated delay
+        ↓
+        ├──→ Can vary from packet to packet (NOT constant)
+        ├──→ Is affected by the rate of packet arrival / packet arrival pattern
+        ├──→ Is affected by the link transmission rate
+        └──→ STATISTICAL MEASURES are used to characterize it
+                ├──→ Average queuing delay
+                ├──→ Variance of queuing delay
+                └──→ Pr(delay &gt; threshold)</pre>
+<pre class="tree">TRAFFIC INTENSITY
+        │
+        ├──→ a : average packet arrival rate (packets/sec)
+        ├──→ L : packet length (bits)
+        ├──→ R : link bandwidth (bps)
+        ├──→ average BIT arrival rate = L * a bits/second
+        └──→ TRAFFIC INTENSITY = L*a / R
+
+WHAT IT TELLS YOU
+        │
+        ├──→ L*a/R -&gt; 0 : average queuing delay SMALL
+        ├──→ L*a/R -&gt; 1 : average queuing delay LARGE
+        └──→ L*a/R &gt; 1 : more &quot;work&quot; arriving than can be serviced,
+                         average delay INFINITE</pre>
+<pre class="tree">ARRIVAL PATTERN 1 - REGULAR
+        │
+        ├──→ One packet every L/R seconds
+        ├──→ Packet length = L bits, link transmission rate = R bps
+        └──→ QUEUING DELAY = 0 (no queuing delay)</pre>
+<pre class="tree">ARRIVAL PATTERN 2 - BURSTS
+        │
+        ├──→ N packets arrive SIMULTANEOUSLY every (L/R) * N seconds
+        ├──→ Packet length = L bits, link transmission rate = R bps
+        │
+        ├──→ 2nd packet -&gt; (L/R) seconds delay (1 packet ahead of it)
+        ├──→ ...
+        ├──→ Nth packet -&gt; (N-1) * (L/R) seconds delay
+        │
+        └──→ AVERAGE DELAY
+                ├──→ DelaySum = 0 + L/R + 2L/R + ... + (N-1)(L/R)
+                ├──→          = [1 + 2 + ... + (N-1)] * (L/R)
+                └──→          = (N-1)/2 * (L/R)</pre>
+<pre class="tree">REAL TRAFFIC
+        │
+        ├──→ Patterns 1 and 2 are &quot;theoretical&quot; arrival patterns
+        ├──→ In real life, packet arrival is RANDOM
+        ├──→ Packets are spaced apart by random amounts of time
+        └──→ E.g. Poisson process with exponential interarrival times between packets</pre>
+<pre class="tree">PACKET LOSS
+        │
+        ├──→ The queue (aka buffer) preceding a link has FINITE capacity
+        ├──→ A packet arriving to a FULL queue is dropped (aka lost)
+        └──→ A lost packet may be retransmitted by the previous node, by the source
+             end system, or not at all</pre>
+<pre class="tree">THROUGHPUT
+        │
+        ├──→ End-to-end throughput is one network performance measure
+        │       └──→ rate at which the destination host is receiving a file
+        │
+        ├──→ INSTANTANEOUS throughput: rate at a given point in time
+        │
+        └──→ AVERAGE throughput
+                ├──→ For a file of F bits sent from A to B
+                ├──→ If it takes T seconds to transfer the whole file
+                └──→ average throughput = F / T (bps)</pre>
+<pre class="tree">BOTTLENECK LINK
+        │
+        ├──→ Rs &lt; Rc : average end-to-end throughput = Rs
+        ├──→ Rs &gt; Rc : average end-to-end throughput = Rc
+        ├──→ BOTTLENECK LINK = the link on the end-to-end path that constrains throughput
+        └──→ With N links of rates R1, R2, ..., RN
+                └──→ THROUGHPUT = min{R1, R2, ..., RN}</pre>
+<pre class="tree">THROUGHPUT - INTERNET SCENARIO 1
+        │
+        ├──→ In the network core, transmission rates are MUCH HIGHER than Rs and Rc
+        ├──→ Constraints come typically from the ACCESS network
+        ├──→ Assume no other traffic
+        └──→ THROUGHPUT = min{Rs, Rc}</pre>
+<pre class="tree">THROUGHPUT - INTERNET SCENARIO 2
+        │
+        ├──→ 10 simultaneous downloads
+        ├──→ 1 link in the network core is SHARED (transmission rate = R)
+        │
+        ├──→ If R &gt;&gt;&gt; Rs and Rc
+        │       └──→ THROUGHPUT = min{Rs, Rc}
+        │
+        └──→ If Rs = 2 Mbps, Rc = 1 Mbps, R = 5 Mbps
+                ├──→ the common link is equally divided among all downloads
+                ├──→ THROUGHPUT = min{Rs, Rc, R/10}
+                └──→            = min{2, 1, 0.5} = 0.5 Mbps</pre>
+<pre class="tree">PRACTICE QUESTION
+        │
+        ├──→ Send a 30 Mbit MP3 file from a source host to a destination host
+        ├──→ All links have a transmission rate of 10 Mbps
+        ├──→ Propagation speed = 2 * 10^8 m/s
+        ├──→ Distance between source and destination = 10,000 km
+        ├──→ One link, the file is sent as ONE MESSAGE
+        ├──→ What is the total delay? (queuing and processing negligible)
+        └──→ How many bits has the source transmitted when the first bit arrives?</pre>
+<pre class="tree">PRACTICE QUESTION - ANSWER
+        │
+        ├──→ L = 30 Mbit, R = 10 Mbps, s = 2*10^8 m/s, dist = 10000 km
+        ├──→ D(total) = d(proc) + d(queue) + d(trans) + d(prop)
+        ├──→          = 0 + 0 + L/R + dist/speed
+        ├──→          = 3 s + 0.05 s
+        ├──→          = 3.05 SECONDS
+        │
+        └──→ In the 0.05 s of propagation delay, a total of 0.5 Mbits
+             would have been transmitted by the time the first bit arrives</pre>
+<pre class="tree">READINGS
+        │
+        └──→ &quot;Computer Networking: A Top Down Approach&quot;, Kurose and Ross, 7th ed.
+                └──→ Section 1.4</pre>
+<nav class="pager">
+<a class="prev" href="lecture-05.html">&larr; TCP/IP Network Architecture</a>
+<a class="next" href="lecture-08.html">Signal Encoding &rarr;</a>
+</nav>
+</main>
+</div></body></html>

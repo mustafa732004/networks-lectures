@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 4 - Layered Network Architecture</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span class="bar-num">LECTURE 4</span></header>
+<main>
+<h1>Layered Network Architecture</h1>
+<p class="sub">Why networks are layered, the terminology (SDU, PDU, SAP, encapsulation), the seven OSI layers from top to bottom, and why OSI lost to TCP/IP.</p>
+<p class="meta">Lecture 4 &middot; 25 blocks &middot; 47 slides in the deck</p>
+<p class="hint">Long lines scroll sideways inside their box.</p>
+<pre class="tree">TDM VS PACKET SWITCHING - WORKED EXAMPLE
+        │
+        │ Shared 1 Mbps link, 10 slots per frame, each slot 1000 bits
+        │ 1 user suddenly generates a thousand 1000-bit packets, others stay inactive
+        ↓
+TDM CIRCUIT SWITCHING
+        │
+        ├──→ Frame size = 10 * 1000 bits
+        ├──→ For 1 Mbps, that is 100 frames per second
+        ├──→ One slot per frame for user A = 100 * 1000 bits per second = 100 kbps
+        ├──→ Total data T = 1000 * 1000 bits = 10^6 bits = 1 Mbit
+        └──→ Time = T / A = (1000*1000) / (100*1000) = 10 SECONDS
+
+PACKET SWITCHING
+        │
+        └──→ The whole 1 Mbps is available to the burst
+                └──→ 1 Mbit / 1 Mbps = ONLY 1 SECOND</pre>
+<pre class="tree">PACKET VS CIRCUIT - THE TRADE
+        │
+        ├──→ Packet switching is great for BURSTY DATA
+        │       ├──→ Resources are shared
+        │       └──→ No call setup -&gt; simpler
+        │
+        └──→ Excessive congestion is possible in packet switching
+                ├──→ Packet delay and loss
+                └──→ Protocols needed for reliable data transfer and congestion control</pre>
+<pre class="tree">TODAY&#x27;S TOPIC - LAYERING
+        │
+        ├──→ How to organize networks
+        ├──→ Layering
+        ├──→ The OSI reference model
+        └──→ The TCP/IP network architecture</pre>
+<pre class="tree">HOW TO ORGANIZE NETWORKS?
+        │
+        └──→ The Internet is complex (and networks in general)
+                ├──→ Hosts, routers, links
+                ├──→ Applications, protocols
+                └──→ Software, hardware</pre>
+<pre class="tree">MONOLITHIC DESIGN?
+        │
+        │ Single large body of software to meet all network requirements
+        ↓
+PROBLEMS
+        │
+        ├──→ Difficult and expensive to modify
+        ├──→ Remember networks are complex
+        ├──→ Quickly becomes obsolete
+        └──→ We need a flexible design to support current services and accommodate
+             future services with as low an overhead as possible</pre>
+<pre class="tree">LAYERING - AIR TRAVEL ANALOGY
+        │
+        ├──→ A series of steps, each one a layer
+        │
+        ├──→ DEPARTURE SIDE
+        │       ├──→ ticket (purchase)
+        │       ├──→ baggage (check)
+        │       ├──→ gates (load)
+        │       ├──→ runway (takeoff)
+        │       └──→ airplane routing
+        │
+        ├──→ INTERMEDIATE
+        │       └──→ air-traffic control centers, airplane routing
+        │
+        └──→ ARRIVAL SIDE
+                ├──→ airplane routing
+                ├──→ runway (land)
+                ├──→ gates (unload)
+                ├──→ baggage (claim)
+                └──→ ticket (complain)
+
+RULE
+        │
+        └──→ Each layer implements a service via its own internal actions,
+             relying on the services provided by the layer below</pre>
+<pre class="tree">WHY LAYERING?
+        │
+        ├──→ Dealing with complex systems
+        │       ├──→ Explicit structure allows identification and relationship of pieces
+        │       └──→ Layered reference model for discussion
+        │
+        ├──→ Modularization eases maintenance and updating
+        │       ├──→ Change of implementation of a layer&#x27;s service is transparent to the rest
+        │       └──→ E.g. a change in gate procedure does not affect the rest of the system
+        │
+        └──→ Open question: &quot;layering considered harmful?&quot;</pre>
+<pre class="tree">WITHOUT LAYERING
+        │
+        └──→ Each new application has to be RE-IMPLEMENTED for every new network technology
+
+WITH LAYERING
+        │
+        └──→ Intermediate layer(s) provide a unique ABSTRACTION for various
+             network technologies</pre>
+<pre class="tree">BENEFITS OF LAYERING
+        │
+        ├──→ MODULARITY
+        │       ├──→ One problem is decomposed into smaller, more manageable subproblems
+        │       └──→ -&gt; more flexibility in designing, modifying and evolving networks
+        │
+        └──→ REUSABILITY
+                ├──→ A common functionality of a lower layer can be shared by many upper layers
+                └──→ An intermediate layer (between the application and the transmission
+                     media) can be reused by any number of application layer protocols</pre>
+<pre class="tree">LAYERING IN NETWORKS
+        │
+        │ Grouping of communication functions into related and manageable sets called LAYERS
+        ↓
+EACH LAYER
+        │
+        ├──→ Has a set of PROTOCOLS that specify how the layer should function
+        ├──→ Performs a related subset of functions required for communication with another system
+        ├──→ Relies on the next lower layer to perform more primitive functions
+        ├──→ Provides service to the next higher layer
+        ├──→ Implements a protocol for communication with the PEER LAYER in other systems
+        └──→ Communication between peer processes is VIRTUAL, i.e. indirect</pre>
+<pre class="tree">TERMINOLOGY
+        │
+        ├──→ LAYER-n ENTITIES = processes at layer n
+        ├──→ SDU (Service Data Unit) = the data
+        ├──→ PDU (Protocol Data Units) = exchanged by entities for communication
+        ├──→ SAP (Service Access Point) = software port to exchange PDUs between layers
+        └──→ ENCAPSULATION
+                ├──→ PDU = SDU + HEADER containing control data
+                └──→ Layer n+1 PDU = layer n SDU
+
+RULES
+        │
+        ├──→ The layer-n protocol governs the behavior of layer-n entities
+        └──→ Communication between peer processes is virtual: no direct link exists</pre>
+<pre class="tree">LAYER-n RECEIVE PROCESS
+        │
+        ├──→ Layer-n peer process receives layer-n PDU
+        ├──→ Uses the HEADER to execute the process
+        ├──→ If appropriate, delivers the SDU to the layer n+1 entity
+        └──→ Communication is complete when the layer n+1 PDU is passed to the
+             layer n+1 peer process
+
+KEY POINT
+        │
+        └──→ Details of the implementation of the layers below layer n+1
+             are irrelevant to layer n+1</pre>
+<pre class="tree">TYPES OF SERVICES - CONNECTION ORIENTED
+        │
+        ├──→ Establish a connection between two layer-n SAPs
+        ├──→ Transfer layer-n SDU using the layer-n protocol
+        └──→ Tear down the connection
+
+TYPES OF SERVICES - CONNECTIONLESS
+        │
+        └──→ No connection setup</pre>
+<pre class="tree">CONFIRMED VS UNCONFIRMED
+        │
+        ├──→ CONFIRMED: sender must be informed of the outcome
+        │       └──→ E.g. connection setup is a confirmed service
+        │
+        └──→ UNCONFIRMED: sender is not informed of the outcome
+
+NOTE
+        │
+        └──→ Connectionless services can be confirmed (ACK sent to the sending entity)
+             or unconfirmed</pre>
+<pre class="tree">SEGMENTATION AND REASSEMBLY
+        │
+        ├──→ A layer may impose a limit on the size of a data block it can transfer
+        ├──→ So a layer-n SDU may be too large for layer-(n-1) to handle as a single unit
+        ├──→ SENDER side: SDU is SEGMENTED into multiple PDUs
+        └──→ RECEIVER side: SDU is REASSEMBLED from a sequence of PDUs</pre>
+<pre class="tree">BLOCKING AND UNBLOCKING
+        │
+        ├──→ BLOCKING
+        │       ├──→ Layer-n SDUs are too small for layer n-1
+        │       └──→ Layer-n entity blocks/combines several SDUs into a single layer-n PDU
+        │
+        └──→ UNBLOCKING
+                └──→ Peer layer-n entity unblocks the received PDU into the individual SDUs</pre>
+<pre class="tree">THE OSI REFERENCE MODEL
+        │
+        ├──→ ISO (International Organization for Standards) developed a reference model
+        │    for Open Systems Interconnection (OSI) and associated standard protocols
+        ├──→ Partitions the communication process into functions carried out by SEVEN layers
+        └──→ In each layer: a process on one machine holds a conversation with a peer
+             process on another machine at the same layer
+
+IN PRACTICE
+        │
+        ├──→ Detailed standards were developed for each layer, but most are not in use
+        └──→ TCP/IP protocols preempted deployment of OSI protocols</pre>
+<pre class="tree">DATA PATH THROUGH THE LAYERS
+        │
+        ├──→ Message moves DOWN through layers on the sending device
+        ├──→ Over intermediate nodes
+        ├──→ To the receiving station, then back UP through the layers
+        └──→ At intermediate nodes (routers), data is pulled only up to the NETWORK layer,
+             so that the next hop can be determined</pre>
+<pre class="tree">PEER-TO-PEER COMMUNICATION OVER 7 LAYERS
+        │
+        ├──→ Each layer in the sending device adds its own information to the message
+        │    it receives from the layer above, and passes the whole package down
+        ├──→ The reverse process occurs at the receiving device
+        └──→ When data reaches the physical layer, it is changed into an
+             ELECTROMAGNETIC SIGNAL and sent along a physical link</pre>
+<pre class="tree">OSI LAYERS 7 TO 4
+        │
+        │ Application, Presentation, Session and Transport are responsible for
+        │ END-TO-END communication and interaction of peer processes in the network
+        ↓
+APPLICATION - LAYER 7
+        │
+        ├──→ Provides services required by applications
+        ├──→ File transfer, remote login, e-mail, ...
+        └──→ For communication with the end user
+
+PRESENTATION - LAYER 6
+        │
+        ├──→ Ensures data is interpreted consistently at the other end of the connection
+        ├──→ Gives the application layer independence from differences in data representation
+        └──→ E.g. ASCII vs. Unicode, big-endian vs. little-endian
+
+SESSION - LAYER 5
+        │
+        ├──→ Establish, maintain and terminate connections
+        ├──→ Enhances a reliable transfer service provided by the transport layer
+        ├──→ Synchronization points that serve as error recovery points
+        └──→ Useful to transfer very long files over connections that have short
+             times between failures
+
+TRANSPORT - LAYER 4
+        │
+        ├──→ End-to-end transfer / process-to-process delivery
+        │       └──→ from a specific process on one computer to a specific process on the other
+        ├──→ PORT ADDRESSING
+        ├──→ Segmentation and reassembly
+        │       └──→ message segments contain SEQUENCE NUMBERS
+        ├──→ Sequence numbers let the transport layer reassemble a message correctly
+        │    and replace lost packets
+        └──→ End-to-end FLOW CONTROL and ERROR CONTROL</pre>
+<pre class="tree">OSI LAYERS 3 TO 1
+        │
+        │ Network, Data Link and Physical are responsible for interaction of peer
+        │ processes ACROSS A SINGLE HOP (not across the whole network)
+        ↓
+NETWORK - LAYER 3
+        │
+        ├──→ Delivers packets from source host to destination host across multiple
+        │    networks/links
+        ├──→ ROUTING / SWITCHING packets to their final destination
+        │       └──→ along the optimal path, across large internetworks
+        ├──→ Internetworking procedures deal with differences in addressing and
+        │    differences in packet size across different networks
+        ├──→ MOST COMPLEX LAYER
+        │       ├──→ nodes in the network must work together to perform routing effectively
+        │       └──→ no single machine anywhere has any idea what the entirety of the
+        │            Internet looks like
+        └──→ NETWORK LAYER vs TRANSPORT LAYER
+                ├──→ Network layer: HOST-TO-HOST delivery
+                └──→ Transport layer: PROCESS-TO-PROCESS delivery
+
+DATA LINK - LAYER 2
+        │
+        ├──→ FRAMING
+        │       └──→ divide the stream of bits from the network layer into frames
+        ├──→ PHYSICAL ADDRESSING (MAC address of the NIC)
+        │       └──→ uses the physical address of the destination NIC, transfers frames
+        │            across the link that directly connects the nodes
+        ├──→ ERROR CONTROL
+        │       └──→ adds a TRAILER to detect/recover damaged frames
+        └──→ ACCESS CONTROL
+                └──→ when two or more devices share a link, decides which device has
+                     control of the link at any given time
+
+PHYSICAL - LAYER 1
+        │
+        ├──→ Transfer BITS on the communication link
+        ├──→ ENCODING: how 0s and 1s are changed into signals
+        │       └──→ parameters: voltage level, signal duration
+        └──→ Socket type, number of pins, wires, ...</pre>
+<pre class="tree">PDU NAMES AT EACH OSI LAYER
+        │
+        ├──→ Application   : PDU
+        ├──→ Presentation  : PDU
+        ├──→ Session       : PDU
+        ├──→ Transport     : SEGMENT
+        ├──→ Network       : PACKET / DATAGRAM
+        ├──→ Data Link     : FRAME
+        └──→ Physical      : BITS</pre>
+<pre class="tree">WHY OSI FAILED IN PRACTICE
+        │
+        ├──→ BAD TIMING
+        │       ├──→ By the time OSI protocol standards were ready, TCP/IP had emerged
+        │       │    as the alternative for open system interconnection
+        │       └──→ Free distribution of TCP/IP as part of Berkeley UNIX ensured
+        │            widespread use and development of many applications at universities
+        │
+        └──→ COMPLEXITY AND INEFFICIENCY
+                ├──→ Several design choices were made in absence of concrete evidence
+                │    of their effectiveness
+                └──→ Some functions, e.g. error control, appear in several layers
+                     (data link, transport, application) -&gt; overall efficiency reduced
+
+RESULT
+        │
+        └──→ The TCP/IP network architecture pre-empted the OSI model</pre>
+<pre class="tree">TCP/IP NETWORK ARCHITECTURE
+        │
+        ├──→ Named after its two most popular protocols
+        │       ├──→ TCP (Transmission Control Protocol) [Transport layer]
+        │       └──→ IP (Internet Protocol) [Network layer]
+        └──→ Covered in the next lecture</pre>
+<pre class="tree">READINGS
+        │
+        └──→ &quot;Communication Networks: Fundamental Concepts and Key Architectures&quot;,
+             Leon-Garcia and Widjaja, 2nd ed.
+                └──→ Sections 2.2, 2.3</pre>
+<nav class="pager">
+<a class="prev" href="lecture-03.html">&larr; Switching</a>
+<a class="next" href="lecture-05.html">TCP/IP Network Architecture &rarr;</a>
+</nav>
+</main>
+</div></body></html>
