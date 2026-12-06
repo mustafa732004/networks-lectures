@@ -232,6 +232,442 @@ RESULT
         │
         └──→ &quot;Computer Networking: A Top Down Approach&quot;, Kurose and Ross, 7th ed.
                 └──→ Sections 1.3.1 (till page 51), 1.6, 1.7</pre>
+<p class="hint">SPEAKER NOTES from the deck, slide by slide (the text the lecturer wrote under each slide).</p>
+<pre class="tree">SLIDE 2 NOTES - QUICK RECAP - PREVIOUS LECTURE
+        │
+        ├──→ Motivation: networks are important because they are part of our daily
+        │     life.
+        ├──→ Computer Network definition:  two or more networks connected by two or
+        │     more nodes or two or more networks connected by two or more nodes.
+        ├──→ terminology: as hosts end system.
+        ├──→ components: as links (guided vs. unguided) and devices (hosts,
+        │     switches and routers).
+        ├──→ direct vs.  Indirect (point to point and multiple access vs. switching
+        │     and internetwork)
+        ├──→ transmission rate: how many bits can be pushed into the link in one
+        │     second.
+        ├──→ transmission delay is calculated based on the length of the packet
+        │     that is to be transmitted based on the transmission rate of the link.
+        └──→ the internet is an example for a network as it is the largest network
+              in the world.</pre>
+<pre class="tree">SLIDE 4 NOTES - THE INTERNET - “NUTS AND BOLTS”
+        │
+        ├──→ nuts and bolts=basic component of the internet.
+        ├──→ Hosts like PC, Server, wireless laptop and smartphone.
+        ├──→ transmission rate (property of the physical mediums (fiber, copper,
+        │     radio))=capacity=bandwidth.
+        ├──→ The number of periods or cycles per second is called frequency. The SI
+        │     unit for frequency is the hertz (Hz). One hertz is the same as one
+        │     cycle per second.
+        ├──→ First, satellites use higher frequencies that are more powerful than
+        │     other radio waves and allow them to concentrate all available power
+        │     into a narrow beam.
+        ├──→ Link:
+        ├──→ https://www.qrg.northwestern.edu/projects/vss/docs/communications/1-
+        │     what-main-difference-radio-ds1.html#:~:text=First%2C%20satellites%20us
+        │     e%20higher%20frequencies,power%20into%20a%20narrow%20beam.&amp;text=They%2
+        │     0are%20much%20more%20sensitive,signal%20from%20other%20radio%20noise.
+        ├──→ Will satellites replace cell towers?
+        ├──→ Capacity Limitations. Secondly, satellites are not designed to handle
+        │     the great cell phone data capacity that consumers are demanding today.
+        │     ... Satellite beams CAN send beams to more locations, but they are
+        │     unable to provide infrastructure similar to traditional cell towers,
+        │     or accommodate such heavy data demands.
+        ├──→ Link:
+        └──→ https://www.celltowerleaseexperts.com/cell-tower-lease-
+              news/satellites-end-near-cell-towers/</pre>
+<pre class="tree">SLIDE 5 NOTES - THE INTERNET
+        │
+        ├──→ The Internet is a “Network of Networks” so it is an interconnection of
+        │     different ISP.
+        ├──→ The Internet is an infrastructure that provides services to
+        │     applications:
+        ├──→ Web, VoIP, email, games, e-commerce, social nets, …
+        ├──→ The Internet is an interconnection of ISPs.
+        └──→ “A protocol defines the format and the order of messages echanged
+              between two  or more communicating entities, as well as the actions
+              taken on the transmission  and/or receipt of a message or other
+              event.”</pre>
+<pre class="tree">SLIDE 8 NOTES - HOW DO YOU CONNECT TO THE INTERNET?
+        │
+        ├──→ All of our devicies are sitting at the network edge.
+        ├──→ Access network is the network that physically connects an end
+        │     system/host to the first router.
+        ├──→ for example, someone that is connecting from home has a host (for
+        │     example a laptop) and it is connecting to the home router so this
+        │     access network is at the edge.
+        └──→ W e can have multiple other options for an access network.</pre>
+<pre class="tree">SLIDE 9 NOTES - HOW DO YOU CONNECT TO THE INTERNET? (CONT’D)
+        │
+        ├──→ dedicated connection is for one home only.
+        ├──→ we have different types of DSL, the most common one is the ADSL which
+        │     stands for asymmetric DSL meaning that download and upload speed are
+        │     different, in this case, the download speed is faster than the upload
+        │     speed.
+        ├──→ A symmetric digital subscriber line (SDSL) is a digital subscriber
+        │     line (DSL) that transmits digital data over the copper wires of the
+        │     telephone network, where the bandwidth in the downstream direction,
+        │     from the network to the subscriber, is identical to the bandwidth in
+        │     the upstream direction, from the subscriber to the network.
+        ├──→ Link:
+        ├──→ https://en.wikipedia.org/wiki/Symmetric_digital_subscriber_line
+        ├──→ DSLAM separates (De-multiplexes) the internet signal (analog signal
+        │     from customer that needs to be directed by the DSLAM to the internet
+        │     (the ISP)) and the phone signal.
+        ├──→ dedicated connection: dedicated for one home only.
+        ├──→ each signal operates on different frequency.
+        └──→ without a spilliter, you won’t be able to be onnected to the internet
+              and receive a phone call at the same time (whenever the phone rings,
+              your internet connection will be down) so they mainly use it to be
+              able to use both simultaneously.</pre>
+<pre class="tree">SLIDE 10 NOTES - HOW DO YOU CONNECT TO THE INTERNET? (CONT’D)
+        │
+        ├──→ cable modem is a different type of modem works for cables network.
+        ├──→ We have different homes that are connected to the same shared medium
+        │     so this cable (the cable coming from the TV. network (from the CMTS)),
+        │     it is shared between all homes that are connected to it.
+        ├──→ The line from the digital subscriber line access multiplexer (DSLAM)
+        │     is dedicated for single home whereas it is shared (broadcast medium)
+        │     from cable modem termination system (CMTS) between multiple home (so
+        │     in peak hours when all users are using the internet, the connection
+        │     will slow down so this is one downside for using cable network as
+        │     opposed to the telephone network).
+        ├──→ Notes:
+        └──→ At the cable head end, the cable modem termination system (CMTS)
+              serves a similar function as the DSL network’s DSLAM—turning the
+              analog signal sent from the cable modems in many downstream homes back
+              into digital format.</pre>
+<pre class="tree">SLIDE 11 NOTES - HOW DO YOU CONNECT TO THE INTERNET? (CONT’D)
+        │
+        ├──→ Corporate ISP like, TE DATA.
+        └──→ Cellular ISP like, Vodafone.</pre>
+<pre class="tree">SLIDE 14 NOTES - THE INTERNET’S STRUCTURE (CONT’D)
+        │
+        ├──→ Mesh network=a fully connected network.
+        ├──→ number of links=N(N-1)/2
+        ├──→ this option does not scale and is not viable.
+        └──→ belal4278@gmail.com</pre>
+<pre class="tree">SLIDE 15 NOTES - THE INTERNET’S STRUCTURE (CONT’D)
+        │
+        ├──→ Reduction from N(N-1)/2 (between all N access ISPs) links to N links
+        │     to the global central ISP.
+        ├──→ global ISP will charge the access ISPs for the service it provides to
+        │     them depending on the traffic.
+        └──→ -this option is a bottle neck.</pre>
+<pre class="tree">SLIDE 17 NOTES - THE INTERNET’S STRUCTURE (CONT’D)
+        │
+        ├──→ Internet structure is hierarchy.
+        ├──→ 1-Another solution is to has IXP (a third-party company can create an
+        │     Internet Exchange Point (IXP) (offers a point where all ISP can be
+        │     interconnected through that point), which is a meeting point where
+        │     multiple ISPs can peer together. An IXP is typically in a stand-alone
+        │     building with its own switches).
+        ├──→ 2-We needed to connect all the global ISPs. One of the solutions is to
+        │     peer (using a peering (direct) link) between global ISPs. This peering
+        │     is settlement free (as they offer each other a service (use each other
+        │     to move its own traffic) so no one is paying the other).
+        └──→ The amount that a customer ISP pays a provider ISP reflects the amount
+              of traffic it exchanges with the provider. To reduce these costs, a
+              pair of nearby ISPs at the same level of the hierarchy can peer, that
+              is, they can directly connect their networks together so that all the
+              traffic between them passes over the direct connection rather than
+              through upstream intermediaries (higher tiers). When two ISPs peer, it
+              is typically settlement-free, that is, neither ISP pays the other.</pre>
+<pre class="tree">SLIDE 18 NOTES - THE INTERNET’S STRUCTURE (CONT’D)
+        │
+        └──→ In this structure, we may also have a regional network which is a
+              lower level ISP, they used to connect a lower number of devices and
+              they pay the global ISPs to connect to the internet which in return
+              (global ISPs pays the IXPs) pays the IXPs or they do peering (global
+              ISPs may do peering) to connect to other networks (other global ISPs).</pre>
+<pre class="tree">SLIDE 19 NOTES - THE INTERNET’S STRUCTURE (CONT’D)
+        │
+        ├──→ A content provider (like google, amazon and facebook) manages access
+        │     (provide content to users) to a central repository of data (Web sites
+        │     and video servers).
+        ├──→ the internet’s structure is a hierarchical structure (that goes from
+        │     your network at home to access ISP to higher tier internet service
+        │     provider).
+        ├──→ By creating its own private network (with servers in datacenters
+        │     spread allover the world), a content provider not only reduces its
+        │     payments to upper-tier ISPs, but also has greater control of how its
+        │     services are ultimately delivered to end users and to save payment to
+        │     the tier1 service providers.
+        ├──→ As the further away the user that needs to connect to web site in the
+        │     content provider, the slower the content will be loaded to him.
+        ├──→ So, Content providers create its own private network with its servers
+        │     in data centers spreading the globe (so users instead of connecting to
+        │     the root server away from them, they connect directly to the closest
+        │     to their geographical location (so one the main goals is to reduce the
+        │     access time so the contents can load very quickly and reduce the load
+        │     on the root server (accelerate internet content delivery)).
+        ├──→ For example we have google.com.eg that we directly connect to it, the
+        │     main advantage of this is to reduce the access time as the content can
+        │     be loaded very quickly and reduce the load on the root server ) where
+        │     they can directly sends the contents to the user instead of going
+        │     through the internet.
+        └──→ Also, they directly connect to lower tiers ISPs instead of going
+              through tier-1 ISPs to save the un-payment to tier-1 ISPs.</pre>
+<pre class="tree">SLIDE 20 NOTES - THE INTERNET’S STRUCTURE (CONT’D)
+        │
+        ├──→ the Google private network only carries traffic to/from Google
+        │     servers. The Google private network attempts to “bypass” the upper
+        │     tiers of the Internet by peering (settlement free/instead of paying
+        │     them) with lower-tier ISPs, either by directly connecting with them or
+        │     by connecting with them at IXPs.
+        └──→ the content provider network has nodes that are spread allover the
+              world so its a private network that only allows traffic of this
+              content provider to move around it</pre>
+<pre class="tree">SLIDE 21 NOTES - THE INTERNET - CHALLENGES
+        │
+        ├──→ Open to everyone
+        └──→ As the goal of internet is to connect any two devices so the major
+              challenge is the security.</pre>
+<pre class="tree">SLIDE 22 NOTES - THE INTERNET - CHALLENGES (CONT’D)
+        │
+        ├──→ Example of security threads is malware
+        ├──→ Maleware definition: is a security thread which is a software runs on
+        │     your device, viruses and worms (both are self-replicating as if they
+        │     infect one device, will spread to other devices) are two types of
+        │     maleware.
+        ├──→ Maleware job: causes harm to crash your device or transmit data to the
+        │     internet without your permission (by controlling your device as a bot
+        │     and use it for DOS attack).
+        ├──→ What is the definition of Viruses and what is it’s job?
+        ├──→ Answer:
+        ├──→ Viruses definition: are malware that require some form of user
+        │     interaction to infect the user’s device (e.g., opening an email
+        │     attachment or visiting a malicious web page,  A virus too can be in
+        │     the form of an exe file too).
+        ├──→ Viruses job: corrupt (damage) or modify or delete files on a targeted
+        │     computer and allows the attacker to control the device and use it for
+        │     DOS attack.
+        ├──→ What is the definition of Worms and what is it’s job?
+        ├──→ Answer:
+        ├──→ Worms definition: Worms are malware that can enter a device without
+        │     any explicit user interaction (spread through a compromised
+        │     application (the hacker controls the application through internet)
+        │     that you run in your device). For example, a user may be running a
+        │     vulnerable (or compromise) network application to which an attacker
+        │     (cybercriminal) can send malware.
+        ├──→ Worms job: corrupt (damage) or modify or delete files on a targeted
+        │     computer and allows the attacker to control the device and use it for
+        │     DOS attack.
+        ├──→ ADDS:
+        ├──→ Computer worms are similar to viruses in that they replicate
+        │     functional copies of themselves and can cause the same type of damage.
+        │     In contrast to viruses, which require the spreading of an infected
+        │     host file, worms are standalone software and do not require a host
+        │     program or human help to propagate.
+        ├──→ Link:
+        ├──→ https://tools.cisco.com/security/center/resources/virus_differences#:~
+        │     :text=Computer%20worms%20are%20similar%20to,or%20human%20help%20to%20p
+        │     ropagate.
+        ├──→ What is the meaning of bots and botnets?
+        ├──→ Answer:
+        ├──→ A bot (short for “robot) is a computer that has been compromised
+        │     through a malware infection (virus or worms) and can be controlled
+        │     remotely by a cybercriminal (hacker).
+        ├──→ A botnet (short for “robot network”) is a network of computers
+        │     infected by malware that are under the control of a single attacker.
+        ├──→ What is the meaning of Dos and DDoS ?
+        ├──→ Answer:
+        ├──→ A DoS attack is a denial of service attack (stop the server from being
+        │     able to offer services so it will deny service to users) where a
+        │     computer (bot which is compromised by an attacker) is used to flood a
+        │     server (it is the target or the victim) with packets (bandwidth
+        │     flooding, the hacker sends much data so that the server is no more
+        │     able to process these data) or with connections (connection flooding,
+        │     the hacker keeps opening connections to the server so that the server
+        │     will be done as it will not be able to handle all these connections).
+        ├──→ A DDoS attack is where multiple systems target a single system with
+        │     a DoS attack. The targeted network is then bombarded with packets from
+        │     multiple locations.
+        ├──→ How the DOS (the simple one not the distributed one, DOS attack from
+        │     one device) can be dedicated?
+        ├──→ Answer:
+        ├──→ one bot can be dedicated easily ad most of the servers put a threshold
+        │     at the number of connections (10 connections) that one IP can open.
+        ├──→ In case one IP (one bot) tries to open more than 10 connections, the
+        │     server will not accept any connections from that IP.
+        └──→ So, attackers do DDOS (as it is hard to be dedicated) from botnets not
+              DOS (as it can be easily dedicated) from one bot.</pre>
+<pre class="tree">SLIDE 23 NOTES - THE INTERNET - CHALLENGES (CONT’D)
+        │
+        ├──→ What is the meaning of Packets sniffing and how it can be done?
+        ├──→ Answer: done by using promiscuous network interface reads/records all
+        │     packets (including passwords and credit card numbers) passing by
+        │     placing a passive receiver in the vicinity of the wireless transmitter
+        │     or wired broadcast transmitter (for example multi-access network in a
+        │     lab.).
+        ├──→ there are two types of Packets sniffing with different implementation
+        │     as follows:
+        ├──→ Passive:  means that the third-part person just copy the message.
+        ├──→ Active: can reply previous messages and modify (alter or delete)
+        │     messages in transit.
+        ├──→ Why passive packet sniffers are difficult to be detected?
+        ├──→ Answer: as passive packet sniffers do not inject packets (chuncks of
+        │     data) into the channel—they are difficult to detect.
+        ├──→ What is the meaning of Packets spoofing?
+        └──→ Answer: masquerade of one entity as some other (pretending to be
+              someone else) to Inject packets into the Internet with a false source
+              address (not the sender IP address).</pre>
+<pre class="tree">SLIDE 24 NOTES - THE INTERNET - HISTORY
+        │
+        ├──→ Considering military concerns, why they needs packet switched based
+        │     network not a circuit switched one?
+        ├──→ Answer:
+        ├──→ the main goal of the Arpanet changed to surviving a nuclear attack
+        │     meaning that after facing a nuclear attack, we need the network to
+        │     still operational to still send and receive through it and the
+        │     solution was to use packet switching as in packet switching the root
+        │     is discovered (not one fixed root from source to destination) and if
+        │     this root is destroyed, the connection between source and destination
+        │     is still available as the packets will go through other roots.
+        ├──→ What is the Difference between Packet Switching and Circuit Switching
+        │     (Packet switching vs. circuit switching)?
+        ├──→ Answer:
+        ├──→ In circuit-switched networks, the resources (buffers and links) needed
+        │     along a path to provide for communication between the end systems are
+        │     reserved for the duration of the communication session between the end
+        │     systems.
+        ├──→ In packet-switched networks (in which messages are divided into chunks
+        │     called packets and passing these packets into different roots to reach
+        │     its destination), these resources are not reserved (shared between
+        │     multiple users); a session’s messages use the resources on demand and,
+        │     as a consequence, packets may have to wait (that is, queue as there is
+        │     no guarantee to transmitted immediately and it may be dropped if the
+        │     queue is full) for access to a communication link.
+        ├──→ -What is ARPANET?
+        ├──→ Answer: The Advanced Research Projects Agency Network (ARPANET) was
+        │     the first wide-area packet-switching network with distributed control
+        │     and one of the first networks to implement the TCP/IP protocol suite.
+        │     Its initial purpose was to link computers at Pentagon funded research
+        │     institutions over telephone lines (circuit switched). ARPANET’s
+        │     purpose was always more academic than military.
+        ├──→ Why did the military use the Internet?
+        ├──→ Answer:
+        ├──→ At the height of the Cold War, military commanders were seeking a
+        │     computer communications system without a central core, with no
+        │     headquarters or base of operations that could be attacked and
+        │     destroyed by enemies thus blacking out the entire network in one fell
+        │     swoop.
+        ├──→ Considering military concerns, why they needs packet switched based
+        │     network not a circuit switched one?
+        ├──→ Answer:
+        ├──→ the main goal of the Arpanet changed to surviving a nuclear attack
+        │     meaning that after facing a nuclear attack, we need the network to
+        │     still operational to still send and receive through it and the
+        │     solution was to use packet switching as in packet switching the root
+        │     is discovered (not one fixed root from source to destination) and if
+        │     this root is destroyed, the connection between source and destination
+        │     is still available as the packets will go through other roots.
+        ├──→ The Advanced Research Projects Agency (ARPA), an arm of the U.S.
+        │     Defense Department, funded the development of the Advanced Research
+        │     Projects Agency Network (ARPANET) in the late 1960s.
+        ├──→ The Pentagon is the headquarters building of the United States
+        │     Department of Defense.
+        ├──→ internetworking was created (to connect theses different networks)
+        ├──→ Why ALOHANET (first wireless network) Is meant to be wirelessly?
+        ├──→ As Hawaii is a group of volcanic islands in the central Pacific Ocean
+        │     so it was difficult to create submarine links to connect universities
+        │     in the Hawaian island.
+        ├──→ Why in 1990’s the ARPANET ceased to exist?
+        ├──→ Answer: its links were too slow to handle the traffic but that was not
+        │     a problem as more networks were created.
+        ├──→ Defense Advanced Research Projects Agency (DARPA).
+        ├──→ DARPA gave us the satellite-based global positioning system (GPS),
+        │     stealth aircraft and the precursor to the internet.
+        ├──→ The Internet owes its existence to the Cold War (between USA and
+        │     Soviet union) is well known.
+        ├──→ The Internet was first invented for academic  purpose and then turned
+        │     to military purposes (within the cold war), and then expanded to the
+        │     purpose of communication among scientists.
+        └──→ Hawaii is a group of volcanic islands in the central Pacific Ocean.
+              The islands lie 2,397 miles (3,857 km) from San Francisco, California,
+              to the east and 5,293 miles (8,516 km) from Manila, in the
+              Philippines, to the west.</pre>
+<pre class="tree">SLIDE 25 NOTES - THE INTERNET - HISTORY (CONT’D)
+        │
+        ├──→ killer apps:
+        ├──→ Without these app.s, the internet would be killed. The core app.s that
+        │     makes the internet, without theses app.s the internet would loss a lot
+        │     of its importance.
+        ├──→ -What is Hangout app used for?
+        ├──→ What is the meaning of killer apps (marketing term)?
+        ├──→ Answer: Without these app.s, the internet would be killed. The core
+        │     app.s that makes the internet, without theses app.s the internet would
+        │     loss a lot of its importance (without these app.s, the internet would
+        │     be killed).
+        ├──→ Google Hangouts is a unified communications service that allows
+        │     members to initiate and participate in text, voice or video chats,
+        │     either one-on-one or in a group.
+        ├──→ wireless connectivity enable user to be connected on the go via
+        │     smartphones which enabled the location-specific apps to shown up which
+        │     is useful to locate your location on the go and provide services based
+        │     on your location (you can been shown a map for all near restaurants).
+        ├──→ This wireless connectivity made handheld computers meaningful.
+        ├──→ Why Cloud service providers is useful?
+        ├──→ Answer: allows users to use servers on the cloud instead of buying
+        │     your own servers.
+        ├──→ Adds:
+        ├──→ What are cloud definition and examples?
+        ├──→ Cloud services Definition:  uses the internet for storing and managing
+        │     data on remote servers, and then access data via the internet rather
+        │     than an on-site server.
+        ├──→ Examples:
+        └──→ Application hosting</pre>
+<pre class="tree">SLIDE 26 NOTES - THE NETWORK CORE
+        │
+        ├──→ Network core (as opposed to the network edge) is a mesh of
+        │     interconnected routers that built the actual core of the network which
+        │     enables to pass data through the network and create the actual
+        │     connections between different networks.
+        ├──→ The message can be created by some application, may be your web
+        │     browser.
+        ├──→ We look at the internet as specific example of a computer network.
+        ├──→ A web browser is an application for accessing websites. When a user
+        │     requests a web page from a particular website, the browser retrieves
+        │     its files from a web server and then displays the page on the user&#x27;s
+        │     screen.
+        ├──→ Link:
+        └──→ https://en.wikipedia.org/wiki/Web_browser</pre>
+<pre class="tree">SLIDE 27 NOTES - PACKET SWITCHING: STORE-AND-FORWARD
+        │
+        ├──→ Packet switching: means how to move the packet through the network.
+        ├──→ Because the router employs store-and-forwarding, at this instant of
+        │     time, the router cannot transmit the bits it has received; instead it
+        │     must first buffer (i.e., “store”) the packet’s bits. Only after the
+        │     router has received all of the packet’s bits can it begin to transmit
+        │     (i.e., “forward”) the packet onto the outbound link
+        ├──→ Link:
+        └──→ Book, page 53</pre>
+<pre class="tree">SLIDE 28 NOTES - PACKET SWITCHING: STORE-AND-FORWARD (CONT’D)
+        │
+        ├──→ That is, the propagation delay is d/s, where d is the distance between
+        │     router A and router B and s is the propagation speed of the link. Once
+        │     the last bit of the packet propagates to node B, it and all the
+        │     preceding bits of the packet are stored in router B. The whole process
+        │     then continues with router B now performing the forwarding. In wide-
+        │     area networks, propagation delays are on the order of milliseconds.
+        ├──→ Link:
+        └──→ Book, page 67</pre>
+<pre class="tree">SLIDE 30 NOTES - PACKET SWITCHING: STORE-AND-FORWARD (CONT’D)
+        │
+        ├──→ What does hop mean in networking?
+        ├──→ A hop is a computer networking term that refers to the number of
+        │     routers that a packet (a portion of data) passes through from its
+        │     source to its destination.
+        ├──→ Link:
+        └──→ https://www.lifewire.com/what-are-hops-hop-counts-
+              2625905#:~:text=A%20hop%20is%20a%20computer,%2C%20access%20points%2C%2
+              0and%20repeaters.</pre>
+<pre class="tree">SLIDE 31 NOTES - PACKET SWITCHING: STORE-AND-FORWARD (CONT’D)
+        │
+        └──→ N links and N-1 routers.</pre>
+<pre class="tree">SLIDE 34 NOTES - PACKET SWITCHING: STORE-AND-FORWARD (CONT’D)
+        │
+        └──→ N links and N-1 hops</pre>
 <nav class="pager">
 <a class="prev" href="lecture-01.html">&larr; Networks Introduction</a>
 <a class="next" href="lecture-03.html">Switching &rarr;</a>
