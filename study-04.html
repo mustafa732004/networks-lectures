@@ -1,0 +1,1371 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study mode</title><link rel="stylesheet" href="style.css">
+<style>
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;position:sticky;top:0;background:#0d1117;padding:8px 0;z-index:5}
+.tools button,.act button{background:#151b24;color:#d8dee7;border:1px solid #222b37;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
+.tools button.on{background:#16211c;color:#7ee0a2;border-color:#2f6b4a}
+.prog{font-size:13px;color:#8b98a9;margin:4px 0 10px}
+details.card{border:1px solid #222b37;border-radius:10px;margin:0 0 12px;background:#10151c}
+details.card.ok{border-left:3px solid #7ee0a2}details.card.no{border-left:3px solid #e6c07b}
+details.card summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;color:#d8dee7}
+details.card summary .num{font-family:ui-monospace,monospace;color:#5b6878;margin-right:8px}
+details.card summary .st{float:right;font-size:12px;color:#7ee0a2}
+details.card.no summary .st{color:#e6c07b}
+details.card pre.tree{margin:0 10px 10px}
+.act{display:flex;gap:8px;padding:0 10px 12px;flex-wrap:wrap}
+.chk{margin:0 10px 10px;padding:10px;background:#0f151d;border:1px dashed #2f6b4a;border-radius:8px;font-size:13px;color:#b9c4d0}.chk button{margin-top:6px;background:#151b24;color:#7ee0a2;border:1px solid #2f6b4a;border-radius:6px;padding:5px 10px}.ans{color:#7ee0a2;font-weight:700}
+.k{color:#7ee0a2;font-weight:600;border-bottom:1px dotted #2f6b4a;cursor:pointer}
+body.test .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;text-shadow:none;user-select:none}
+.card.testing .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;user-select:none}
+details.note summary{color:#8b98a9;font-weight:400}
+</style></head><body><div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span class="bar-num">STUDY MODE</span></header><main>
+<h1>Layered Network Architecture</h1><p class="sub">Study mode (sample). Tap a title to open or close. Green words are the key terms. Test me hides them, tap a box to reveal it.</p>
+<div class="tools"><button id="all">Open all</button><button id="none">Close all</button><button id="tm">Test all</button><button id="rs">Reset marks</button></div>
+<div class="prog" id="prog"></div>
+<details class="card" data-i="0"><summary><span class="num">01</span> TDM VS PACKET SWITCHING - WORKED EXAMPLE<span class="st"></span></summary><pre class="tree">        │
+        │ Shared 1 Mbps link, 10 slots per frame, each slot 1000 bits
+        │ 1 user suddenly generates a thousand 1000-bit packets, others stay inactive
+        ↓
+<span class="k" tabindex="0">TDM CIRCUIT SWITCHING</span>
+        │
+        ├──→ Frame size = 10 * 1000 bits
+        ├──→ For 1 Mbps, that is 100 frames per second
+        ├──→ One slot per frame for user A = 100 * 1000 bits per second = 100 kbps
+        ├──→ Total data T = 1000 * 1000 bits = 10^6 bits = 1 Mbit
+        └──→ Time = T / A = (1000*1000) / (100*1000) = 10 SECONDS
+
+<span class="k" tabindex="0">PACKET SWITCHING</span>
+        │
+        └──→ The whole 1 Mbps is available to the burst
+                └──→ 1 Mbit / 1 Mbps = <span class="k" tabindex="0">ONLY</span> 1 <span class="k" tabindex="0">SECOND</span></pre><div class="chk"><b>Quick check:</b> 1 Mbit / 1 Mbps = _____ 1 SECOND<br><button class="shw">Show answer</button> <span class="ans" hidden>ONLY</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="1"><summary><span class="num">02</span> PACKET VS CIRCUIT - THE TRADE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Packet switching is great for <span class="k" tabindex="0">BURSTY DATA</span>
+        │       ├──→ Resources are shared
+        │       └──→ No call setup -&gt; simpler
+        │
+        └──→ Excessive congestion is possible in packet switching
+                ├──→ Packet delay and loss
+                └──→ Protocols needed for reliable data transfer and congestion control</pre><div class="chk"><b>Quick check:</b> Packet switching is great for _____ DATA<br><button class="shw">Show answer</button> <span class="ans" hidden>BURSTY</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="2"><summary><span class="num">03</span> TODAY&#x27;S TOPIC - LAYERING<span class="st"></span></summary><pre class="tree">        │
+        ├──→ How to organize networks
+        ├──→ Layering
+        ├──→ The <span class="k" tabindex="0">OSI</span> reference model
+        └──→ The <span class="k" tabindex="0">TCP/IP</span> network architecture</pre><div class="chk"><b>Quick check:</b> The _____ network architecture<br><button class="shw">Show answer</button> <span class="ans" hidden>TCP/IP</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="3"><summary><span class="num">04</span> HOW TO ORGANIZE NETWORKS?<span class="st"></span></summary><pre class="tree">        │
+        └──→ The Internet is complex (and networks in general)
+                ├──→ Hosts, routers, links
+                ├──→ Applications, protocols
+                └──→ Software, hardware</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="4"><summary><span class="num">05</span> MONOLITHIC DESIGN?<span class="st"></span></summary><pre class="tree">        │
+        │ Single large body of software to meet all network requirements
+        ↓
+<span class="k" tabindex="0">PROBLEMS</span>
+        │
+        ├──→ Difficult and expensive to modify
+        ├──→ Remember networks are complex
+        ├──→ Quickly becomes obsolete
+        └──→ We need a flexible design to support current services and accommodate
+             future services with as low an overhead as possible</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="5"><summary><span class="num">06</span> LAYERING - AIR TRAVEL ANALOGY<span class="st"></span></summary><pre class="tree">        │
+        ├──→ A series of steps, each one a layer
+        │
+        ├──→ <span class="k" tabindex="0">DEPARTURE SIDE</span>
+        │       ├──→ ticket (purchase)
+        │       ├──→ baggage (check)
+        │       ├──→ gates (load)
+        │       ├──→ runway (takeoff)
+        │       └──→ airplane routing
+        │
+        ├──→ <span class="k" tabindex="0">INTERMEDIATE</span>
+        │       └──→ air-traffic control centers, airplane routing
+        │
+        └──→ <span class="k" tabindex="0">ARRIVAL SIDE</span>
+                ├──→ airplane routing
+                ├──→ runway (land)
+                ├──→ gates (unload)
+                ├──→ baggage (claim)
+                └──→ ticket (complain)
+
+<span class="k" tabindex="0">RULE</span>
+        │
+        └──→ Each layer implements a service via its own internal actions,
+             relying on the services provided by the layer below</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="6"><summary><span class="num">07</span> WHY LAYERING?<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Dealing with complex systems
+        │       ├──→ Explicit structure allows identification and relationship of pieces
+        │       └──→ Layered reference model for discussion
+        │
+        ├──→ Modularization eases maintenance and updating
+        │       ├──→ Change of implementation of a layer&#x27;s service is transparent to the rest
+        │       └──→ E.g. a change in gate procedure does not affect the rest of the system
+        │
+        └──→ Open question: &quot;layering considered harmful?&quot;</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="7"><summary><span class="num">08</span> WITHOUT LAYERING<span class="st"></span></summary><pre class="tree">        │
+        └──→ Each new application has to be <span class="k" tabindex="0">RE-IMPLEMENTED</span> for every new network technology
+
+<span class="k" tabindex="0">WITH LAYERING</span>
+        │
+        └──→ Intermediate layer(s) provide a unique <span class="k" tabindex="0">ABSTRACTION</span> for various
+             network technologies</pre><div class="chk"><b>Quick check:</b> Each new application has to be _____ for every new network technology<br><button class="shw">Show answer</button> <span class="ans" hidden>RE-IMPLEMENTED</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="8"><summary><span class="num">09</span> BENEFITS OF LAYERING<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">MODULARITY</span>
+        │       ├──→ One problem is decomposed into smaller, more manageable subproblems
+        │       └──→ -&gt; more flexibility in designing, modifying and evolving networks
+        │
+        └──→ <span class="k" tabindex="0">REUSABILITY</span>
+                ├──→ A common functionality of a lower layer can be shared by many upper layers
+                └──→ An intermediate layer (between the application and the transmission
+                     media) can be reused by any number of application layer protocols</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="9"><summary><span class="num">10</span> LAYERING IN NETWORKS<span class="st"></span></summary><pre class="tree">        │
+        │ Grouping of communication functions into related and manageable sets called <span class="k" tabindex="0">LAYERS</span>
+        ↓
+<span class="k" tabindex="0">EACH LAYER</span>
+        │
+        ├──→ Has a set of <span class="k" tabindex="0">PROTOCOLS</span> that specify how the layer should function
+        ├──→ Performs a related subset of functions required for communication with another system
+        ├──→ Relies on the next lower layer to perform more primitive functions
+        ├──→ Provides service to the next higher layer
+        ├──→ Implements a protocol for communication with the <span class="k" tabindex="0">PEER LAYER</span> in other systems
+        └──→ Communication between peer processes is <span class="k" tabindex="0">VIRTUAL</span>, i.e. indirect</pre><div class="chk"><b>Quick check:</b> Grouping of communication functions into related and manageable sets called _____<br><button class="shw">Show answer</button> <span class="ans" hidden>LAYERS</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="10"><summary><span class="num">11</span> TERMINOLOGY<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">LAYER</span>-n <span class="k" tabindex="0">ENTITIES</span> = processes at layer n
+        ├──→ <span class="k" tabindex="0">SDU</span> (Service Data Unit) = the data
+        ├──→ <span class="k" tabindex="0">PDU</span> (Protocol Data Units) = exchanged by entities for communication
+        ├──→ <span class="k" tabindex="0">SAP</span> (Service Access Point) = software port to exchange PDUs between layers
+        └──→ <span class="k" tabindex="0">ENCAPSULATION</span>
+                ├──→ <span class="k" tabindex="0">PDU</span> = <span class="k" tabindex="0">SDU</span> + <span class="k" tabindex="0">HEADER</span> containing control data
+                └──→ Layer n+1 <span class="k" tabindex="0">PDU</span> = layer n <span class="k" tabindex="0">SDU</span>
+
+<span class="k" tabindex="0">RULES</span>
+        │
+        ├──→ The layer-n protocol governs the behavior of layer-n entities
+        └──→ Communication between peer processes is virtual: no direct link exists</pre><div class="chk"><b>Quick check:</b> _____-n ENTITIES = processes at layer n<br><button class="shw">Show answer</button> <span class="ans" hidden>LAYER</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="11"><summary><span class="num">12</span> LAYER-n RECEIVE PROCESS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Layer-n peer process receives layer-n <span class="k" tabindex="0">PDU</span>
+        ├──→ Uses the <span class="k" tabindex="0">HEADER</span> to execute the process
+        ├──→ If appropriate, delivers the <span class="k" tabindex="0">SDU</span> to the layer n+1 entity
+        └──→ Communication is complete when the layer n+1 <span class="k" tabindex="0">PDU</span> is passed to the
+             layer n+1 peer process
+
+<span class="k" tabindex="0">KEY POINT</span>
+        │
+        └──→ Details of the implementation of the layers below layer n+1
+             are irrelevant to layer n+1</pre><div class="chk"><b>Quick check:</b> Layer-n peer process receives layer-n _____<br><button class="shw">Show answer</button> <span class="ans" hidden>PDU</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="12"><summary><span class="num">13</span> TYPES OF SERVICES - CONNECTION ORIENTED<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Establish a connection between two layer-n SAPs
+        ├──→ Transfer layer-n <span class="k" tabindex="0">SDU</span> using the layer-n protocol
+        └──→ Tear down the connection
+
+TYPES OF <span class="k" tabindex="0">SERVICES</span> - <span class="k" tabindex="0">CONNECTIONLESS</span>
+        │
+        └──→ No connection setup</pre><div class="chk"><b>Quick check:</b> Transfer layer-n _____ using the layer-n protocol<br><button class="shw">Show answer</button> <span class="ans" hidden>SDU</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="13"><summary><span class="num">14</span> CONFIRMED VS UNCONFIRMED<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">CONFIRMED</span>: sender must be informed of the outcome
+        │       └──→ E.g. connection setup is a confirmed service
+        │
+        └──→ <span class="k" tabindex="0">UNCONFIRMED</span>: sender is not informed of the outcome
+
+NOTE
+        │
+        └──→ Connectionless services can be confirmed (<span class="k" tabindex="0">ACK</span> sent to the sending entity)
+             or unconfirmed</pre><div class="chk"><b>Quick check:</b> _____: sender is not informed of the outcome<br><button class="shw">Show answer</button> <span class="ans" hidden>UNCONFIRMED</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="14"><summary><span class="num">15</span> SEGMENTATION AND REASSEMBLY<span class="st"></span></summary><pre class="tree">        │
+        ├──→ A layer may impose a limit on the size of a data block it can transfer
+        ├──→ So a layer-n <span class="k" tabindex="0">SDU</span> may be too large for layer-(n-1) to handle as a single unit
+        ├──→ <span class="k" tabindex="0">SENDER</span> side: <span class="k" tabindex="0">SDU</span> is <span class="k" tabindex="0">SEGMENTED</span> into multiple PDUs
+        └──→ <span class="k" tabindex="0">RECEIVER</span> side: <span class="k" tabindex="0">SDU</span> is <span class="k" tabindex="0">REASSEMBLED</span> from a sequence of PDUs</pre><div class="chk"><b>Quick check:</b> So a layer-n _____ may be too large for layer-(n-1) to handle as a single unit<br><button class="shw">Show answer</button> <span class="ans" hidden>SDU</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="15"><summary><span class="num">16</span> BLOCKING AND UNBLOCKING<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">BLOCKING</span>
+        │       ├──→ Layer-n SDUs are too small for layer n-1
+        │       └──→ Layer-n entity blocks/combines several SDUs into a single layer-n <span class="k" tabindex="0">PDU</span>
+        │
+        └──→ <span class="k" tabindex="0">UNBLOCKING</span>
+                └──→ Peer layer-n entity unblocks the received <span class="k" tabindex="0">PDU</span> into the individual SDUs</pre><div class="chk"><b>Quick check:</b> Layer-n entity blocks/combines several SDUs into a single layer-n _____<br><button class="shw">Show answer</button> <span class="ans" hidden>PDU</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="16"><summary><span class="num">17</span> THE OSI REFERENCE MODEL<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">ISO</span> (International Organization for Standards) developed a reference model
+        │    for Open Systems Interconnection (<span class="k" tabindex="0">OSI</span>) and associated standard protocols
+        ├──→ Partitions the communication process into functions carried out by <span class="k" tabindex="0">SEVEN</span> layers
+        └──→ In each layer: a process on one machine holds a conversation with a peer
+             process on another machine at the same layer
+
+IN <span class="k" tabindex="0">PRACTICE</span>
+        │
+        ├──→ Detailed standards were developed for each layer, but most are not in use
+        └──→ <span class="k" tabindex="0">TCP/IP</span> protocols preempted deployment of <span class="k" tabindex="0">OSI</span> protocols</pre><div class="chk"><b>Quick check:</b> _____ (International Organization for Standards) developed a reference model<br><button class="shw">Show answer</button> <span class="ans" hidden>ISO</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="17"><summary><span class="num">18</span> DATA PATH THROUGH THE LAYERS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Message moves <span class="k" tabindex="0">DOWN</span> through layers on the sending device
+        ├──→ Over intermediate nodes
+        ├──→ To the receiving station, then back UP through the layers
+        └──→ At intermediate nodes (routers), data is pulled only up to the NETWORK layer,
+             so that the next hop can be determined</pre><div class="chk"><b>Quick check:</b> Message moves _____ through layers on the sending device<br><button class="shw">Show answer</button> <span class="ans" hidden>DOWN</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="18"><summary><span class="num">19</span> PEER-TO-PEER COMMUNICATION OVER 7 LAYERS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Each layer in the sending device adds its own information to the message
+        │    it receives from the layer above, and passes the whole package down
+        ├──→ The reverse process occurs at the receiving device
+        └──→ When data reaches the physical layer, it is changed into an
+             <span class="k" tabindex="0">ELECTROMAGNETIC SIGNAL</span> and sent along a physical link</pre><div class="chk"><b>Quick check:</b> _____ SIGNAL and sent along a physical link<br><button class="shw">Show answer</button> <span class="ans" hidden>ELECTROMAGNETIC</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="19"><summary><span class="num">20</span> OSI LAYERS 7 TO 4<span class="st"></span></summary><pre class="tree">        │
+        │ Application, Presentation, Session and Transport are responsible for
+        │ <span class="k" tabindex="0">END-TO-END</span> communication and interaction of peer processes in the network
+        ↓
+<span class="k" tabindex="0">APPLICATION</span> - <span class="k" tabindex="0">LAYER</span> 7
+        │
+        ├──→ Provides services required by applications
+        ├──→ File transfer, remote login, e-mail, ...
+        └──→ For communication with the end user
+
+<span class="k" tabindex="0">PRESENTATION</span> - <span class="k" tabindex="0">LAYER</span> 6
+        │
+        ├──→ Ensures data is interpreted consistently at the other end of the connection
+        ├──→ Gives the application layer independence from differences in data representation
+        └──→ E.g. <span class="k" tabindex="0">ASCII</span> vs. Unicode, big-endian vs. little-endian
+
+<span class="k" tabindex="0">SESSION</span> - <span class="k" tabindex="0">LAYER</span> 5
+        │
+        ├──→ Establish, maintain and terminate connections
+        ├──→ Enhances a reliable transfer service provided by the transport layer
+        ├──→ Synchronization points that serve as error recovery points
+        └──→ Useful to transfer very long files over connections that have short
+             times between failures
+
+<span class="k" tabindex="0">TRANSPORT</span> - <span class="k" tabindex="0">LAYER</span> 4
+        │
+        ├──→ End-to-end transfer / process-to-process delivery
+        │       └──→ from a specific process on one computer to a specific process on the other
+        ├──→ <span class="k" tabindex="0">PORT ADDRESSING</span>
+        ├──→ Segmentation and reassembly
+        │       └──→ message segments contain <span class="k" tabindex="0">SEQUENCE NUMBERS</span>
+        ├──→ Sequence numbers let the transport layer reassemble a message correctly
+        │    and replace lost packets
+        └──→ End-to-end <span class="k" tabindex="0">FLOW CONTROL</span> and <span class="k" tabindex="0">ERROR CONTROL</span></pre><div class="chk"><b>Quick check:</b> _____ communication and interaction of peer processes in the network<br><button class="shw">Show answer</button> <span class="ans" hidden>END-TO-END</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="20"><summary><span class="num">21</span> OSI LAYERS 3 TO 1<span class="st"></span></summary><pre class="tree">        │
+        │ Network, Data Link and Physical are responsible for interaction of peer
+        │ processes <span class="k" tabindex="0">ACROSS</span> A <span class="k" tabindex="0">SINGLE HOP</span> (not across the whole network)
+        ↓
+NETWORK - <span class="k" tabindex="0">LAYER</span> 3
+        │
+        ├──→ Delivers packets from source host to destination host across multiple
+        │    networks/links
+        ├──→ <span class="k" tabindex="0">ROUTING</span> / <span class="k" tabindex="0">SWITCHING</span> packets to their final destination
+        │       └──→ along the optimal path, across large internetworks
+        ├──→ Internetworking procedures deal with differences in addressing and
+        │    differences in packet size across different networks
+        ├──→ <span class="k" tabindex="0">MOST COMPLEX LAYER</span>
+        │       ├──→ nodes in the network must work together to perform routing effectively
+        │       └──→ no single machine anywhere has any idea what the entirety of the
+        │            Internet looks like
+        └──→ <span class="k" tabindex="0">NETWORK LAYER</span> vs <span class="k" tabindex="0">TRANSPORT LAYER</span>
+                ├──→ Network layer: <span class="k" tabindex="0">HOST-TO-HOST</span> delivery
+                └──→ Transport layer: <span class="k" tabindex="0">PROCESS-TO-PROCESS</span> delivery
+
+<span class="k" tabindex="0">DATA LINK</span> - <span class="k" tabindex="0">LAYER</span> 2
+        │
+        ├──→ <span class="k" tabindex="0">FRAMING</span>
+        │       └──→ divide the stream of bits from the network layer into frames
+        ├──→ <span class="k" tabindex="0">PHYSICAL ADDRESSING</span> (<span class="k" tabindex="0">MAC</span> address of the <span class="k" tabindex="0">NIC</span>)
+        │       └──→ uses the physical address of the destination <span class="k" tabindex="0">NIC</span>, transfers frames
+        │            across the link that directly connects the nodes
+        ├──→ <span class="k" tabindex="0">ERROR CONTROL</span>
+        │       └──→ adds a <span class="k" tabindex="0">TRAILER</span> to detect/recover damaged frames
+        └──→ <span class="k" tabindex="0">ACCESS CONTROL</span>
+                └──→ when two or more devices share a link, decides which device has
+                     control of the link at any given time
+
+<span class="k" tabindex="0">PHYSICAL</span> - <span class="k" tabindex="0">LAYER</span> 1
+        │
+        ├──→ Transfer <span class="k" tabindex="0">BITS</span> on the communication link
+        ├──→ <span class="k" tabindex="0">ENCODING</span>: how 0s and 1s are changed into signals
+        │       └──→ parameters: voltage level, signal duration
+        └──→ Socket type, number of pins, wires, ...</pre><div class="chk"><b>Quick check:</b> processes _____ A SINGLE HOP (not across the whole network)<br><button class="shw">Show answer</button> <span class="ans" hidden>ACROSS</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="21"><summary><span class="num">22</span> PDU NAMES AT EACH OSI LAYER<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Application   : <span class="k" tabindex="0">PDU</span>
+        ├──→ Presentation  : <span class="k" tabindex="0">PDU</span>
+        ├──→ Session       : <span class="k" tabindex="0">PDU</span>
+        ├──→ Transport     : <span class="k" tabindex="0">SEGMENT</span>
+        ├──→ Network       : <span class="k" tabindex="0">PACKET</span> / <span class="k" tabindex="0">DATAGRAM</span>
+        ├──→ Data Link     : <span class="k" tabindex="0">FRAME</span>
+        └──→ Physical      : <span class="k" tabindex="0">BITS</span></pre><div class="chk"><b>Quick check:</b> Network       : _____ / DATAGRAM<br><button class="shw">Show answer</button> <span class="ans" hidden>PACKET</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="22"><summary><span class="num">23</span> WHY OSI FAILED IN PRACTICE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">BAD TIMING</span>
+        │       ├──→ By the time <span class="k" tabindex="0">OSI</span> protocol standards were ready, <span class="k" tabindex="0">TCP/IP</span> had emerged
+        │       │    as the alternative for open system interconnection
+        │       └──→ Free distribution of <span class="k" tabindex="0">TCP/IP</span> as part of Berkeley <span class="k" tabindex="0">UNIX</span> ensured
+        │            widespread use and development of many applications at universities
+        │
+        └──→ <span class="k" tabindex="0">COMPLEXITY AND INEFFICIENCY</span>
+                ├──→ Several design choices were made in absence of concrete evidence
+                │    of their effectiveness
+                └──→ Some functions, e.g. error control, appear in several layers
+                     (data link, transport, application) -&gt; overall efficiency reduced
+
+<span class="k" tabindex="0">RESULT</span>
+        │
+        └──→ The <span class="k" tabindex="0">TCP/IP</span> network architecture pre-empted the <span class="k" tabindex="0">OSI</span> model</pre><div class="chk"><b>Quick check:</b> By the time _____ protocol standards were ready, TCP/IP had emerged<br><button class="shw">Show answer</button> <span class="ans" hidden>OSI</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="23"><summary><span class="num">24</span> TCP/IP NETWORK ARCHITECTURE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Named after its two most popular protocols
+        │       ├──→ <span class="k" tabindex="0">TCP</span> (Transmission Control Protocol) [Transport layer]
+        │       └──→ IP (Internet Protocol) [Network layer]
+        └──→ Covered in the next lecture</pre><div class="chk"><b>Quick check:</b> _____ (Transmission Control Protocol) [Transport layer]<br><button class="shw">Show answer</button> <span class="ans" hidden>TCP</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="24"><summary><span class="num">25</span> READINGS<span class="st"></span></summary><pre class="tree">        │
+        └──→ &quot;Communication Networks: Fundamental Concepts and Key Architectures&quot;,
+             Leon-Garcia and Widjaja, 2nd ed.
+                └──→ Sections 2.2, 2.3</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="25"><summary><span class="num">26</span> SLIDE 2 NOTES - QUICK RECAP - PREVIOUS LECTURE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Why packet switching suffers from delays??
+        ├──→ Answer:
+        ├──→ As in packet switching the resource is not reserved so the packet may
+        │     suffer from queuing delay and may be lost.
+        ├──→ With packet-switched networks, the multiplex for different services is
+        │     already integrated, so there&#x27;s much less need for additional
+        │     multiplexing. Wi-Fi uses (a kind of) FDM to allow multiple channels.
+        │     These channels can be used independently or they may be bonded to
+        │     increase the bandwidth of a single link.
+        ├──→ Link:
+        ├──→ https://networkengineering.stackexchange.com/questions/56974/is-fdm-
+        │     and-tdm-only-used-in-circuit-switched-networks#:~:text=With%20packet%2
+        │     Dswitched%20networks%2C%20the,bandwidth%20of%20a%20single%20link
+        ├──→ WDM: When FDM is used in optical communication systems it is called
+        │     WDM.
+        ├──→ In many cases, WDM is combined with TDM.
+        ├──→ Link:
+        ├──→ http://users.eecs.northwestern.edu/~rberry/ECE333/Lectures/lec21.pdf
+        ├──→ What are packet and circuit switching?
+        ├──→ Circuit switching, which is set up at the physical layer, sends the
+        │     entire message through the dedicated channel. This type of switching
+        │     isn’t ideal for data transmission because data is sent and received in
+        │     streams (stream of bits), meaning the line would remain idle in
+        │     between transmission spurts. That would be a waste of bandwidth.
+        ├──→ Circuit switching is suitable for voice transmisssion not for data
+        │     transimission.
+        ├──→ packet switching:
+        ├──→ Unlike circuit switching, packet switching does not require the use of
+        │     a dedicated channel. Packet-based networks break down a message into
+        │     smaller data packets which then look for the most efficient route
+        │     available. For efficiency’s sake, each data packet could go a
+        │     different route. The header address contains the source and
+        │     destination nodes. Once all of the data packets reach the correct
+        │     destination, the packets are extracted and reassembled to create the
+        │     sender’s original message.
+        ├──→ What are the cons and pros of packet and circuit switching?
+        ├──→ Advantages of circuit switching:
+        ├──→ 1) Decreases the delay the user experiences before and during a call.
+        ├──→ The call will be done with a steady bandwidth, dedicated channel, and
+        │     consistent data rate.
+        ├──→ Packets are always delivered in the correct order.
+        ├──→ Disadvantages of circuit switching:
+        ├──→ Great for only voice communication
+        ├──→ Doesn’t use resources efficiently as
+        ├──→ in case the circuit remains idle (in case its ended users are), the
+        │     reserved resources cannot be shared even if they are not used.
+        ├──→ Dedicated channels for circuit switching are unavailable for any other
+        │     use
+        ├──→ There is a higher cost to dedicate one channel per use
+        ├──→ Advantages of packet switching:
+        ├──→ More efficient than circuit switching
+        ├──→ As data packets are able to find the destination without the use of a
+        │     dedicated channel (by using headers that contain the source and
+        │     destination addresses)
+        ├──→ Reduces lost data packets through allowing for resending of packets
+        ├──→ More cost-effective since there is no need for a dedicated channel for
+        │     voice or data traffic
+        ├──→ Disadvantages of packet switching:
+        ├──→ each packet will be transmitted at the full link capacity but it may
+        │     need to wait (suffering from delay) or may be dropped (there is no
+        │     guarantee in which time in will be delivered).
+        ├──→ There is a lack of security for data packets during transmission (so
+        │     Protocols needed for reliable data transfer and congestion control).
+        └──→ Ip is a routing protocol.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="26"><summary><span class="num">27</span> SLIDE 4 NOTES - CIRCUIT SWITCHING VS. PACKET SWITCHING (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        └──→ A slot is used to transmit only one packet (which is 1000 bits).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="27"><summary><span class="num">28</span> SLIDE 5 NOTES - CIRCUIT SWITCHING VS. PACKET SWITCHING (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ 1) What is bursty data?
+        ├──→ Bursty data (we do not have a Constant stream of data at constant
+        │     rate) as may be suddenly one user issuing large amount of data and
+        │     then remains inactive.
+        ├──→ packet switching can be as efficient as circuit switching in some
+        │     circumstances (when we have bursty data (this is the case in computer
+        │     communication) in which we don’t have a constant stream of data at a
+        │     constant rate instead we may have one user suddenly downloads/uploads
+        │     a large amount giant of data and then remains inactive).
+        ├──→ 2) Why Packet switching is great for bursty data?
+        ├──→ as resources are shared, we can use all resources to serve these
+        │     bursty data at once (in case the other users are inactive or issuing
+        │     small amount of data) and no time will be waste in call setup as in
+        │     circuit switching.
+        ├──→ 3) What is packet congestion and what it’s side effect?
+        ├──→ occurs when a network node (router) or link is carrying more data than
+        │     it can handle.
+        ├──→ excessive congestion can cause packet delay and if the buffer at the
+        │     destination is full, it can cause packet loss.
+        ├──→ 4) What is needed in packet switching to handle delay and loss of
+        │     packets and ensure that data is transmitted reliably?
+        ├──→ We need protocols for reliable data transfer and congestion control.
+        ├──→ Link:
+        ├──→ https://en.wikipedia.org/wiki/Network_congestion
+        ├──→ 5) What is the cons and pros (downsides and upsides)
+        ├──→ Pros of packet switching:
+        ├──→ Packet switching is great for bursty data??
+        ├──→ as resources are shared, we can use all resources to serve bursty data
+        │     at once (in case the other users are inactive or issuing small amount
+        │     of data) and no time will be waste in call setup as in circuit
+        │     switching.
+        ├──→ Cons of packet switching:
+        ├──→ each packet will be transmitted at the full link capacity but it may
+        │     need to wait (suffering from delay) or may be dropped (there is no
+        │     guarantee in which time it will be delivered).
+        ├──→ Congestion Control techniques in Computer Networks:
+        ├──→ 1) Retransmission Policy :  It is the policy in which retransmission
+        │     of the packets are taken care of. If the sender feels that a sent
+        │     packet is lost or corrupted, the packet needs to be retransmitted.
+        │     This transmission may increase the congestion in the network.  To
+        │     prevent congestion, retransmission timers must be designed to prevent
+        │     congestion and also able to optimize efficiency.
+        ├──→ 2) Window Policy :  The type of window at the sender’s side may also
+        │     affect the congestion. Several packets in the Go-back-n window are re-
+        │     sent, although some packets may be received successfully at the
+        │     receiver side. This duplication may increase the congestion in the
+        │     network and make it worse.  Therefore, Selective repeat window should
+        │     be adopted as it sends the specific packet that may have been lost.
+        ├──→ 3) Discarding Policy :  A good discarding policy adopted by the
+        │     routers is that the routers may prevent congestion and at the same
+        │     time partially discard the corrupted or less sensitive packages and
+        │     also be able to maintain the quality of a message.  In case of audio
+        │     file transmission, routers can discard less sensitive packets to
+        │     prevent congestion and also maintain the quality of the audio file.
+        ├──→ 4) Acknowledgment Policy :  Since acknowledgements are also the part
+        │     of the load in the network, the acknowledgment policy imposed by the
+        │     receiver may also affect congestion. Several approaches can be used to
+        │     prevent congestion related to acknowledgment.  The receiver should
+        │     send acknowledgement for N packets rather than sending acknowledgement
+        │     for a single packet. The receiver should send an acknowledgment only
+        │     if it has to send a packet or a timer expires.
+        ├──→ Link:
+        └──→ https://www.geeksforgeeks.org/congestion-control-techniques-in-
+              computer-networks/</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="28"><summary><span class="num">29</span> SLIDE 6 NOTES - TODAY’S TOPIC - LAYERING<span class="st"></span></summary><pre class="tree">        │
+        └──→ in general networks and in specific internet have a very complex
+              structure so we need a way to organize this networks using layering,
+              there are two specific examples of layering models for network
+              architectures which are The OSI reference model and The TCP/IP network
+              architecture.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="29"><summary><span class="num">30</span> SLIDE 7 NOTES - HOW TO ORGANIZE NETWORKS ?<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Why internet is complex (also network in general is complex)?
+        ├──→ because it is a hierarchical structure that has billion of different
+        │     hosts (different hardware and different software), different routers,
+        │     a lot of different links media (physical and wireless media), a lot of
+        │     different running applications that need to communicate and for each
+        │     application there are different protocols running.
+        ├──→ Important note:
+        ├──→ transmission media (often referred to in the literature as the
+        │     physical media).
+        ├──→ Link:
+        └──→ https://en.wikipedia.org/wiki/Network_topology#:~:text=Links,-
+              Further%20information%3A%20data&amp;text=The%20transmission%20media%20(oft
+              en%20referred,radio%20waves%20(wireless%20networking).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="30"><summary><span class="num">31</span> SLIDE 8 NOTES - MONOLITHIC DESIGN ?<span class="st"></span></summary><pre class="tree">        │
+        ├──→ What is a Monolithic Design for software or for network in general?
+        ├──→ Single large body of software to meet all network/application
+        │     requirements
+        ├──→ For example:
+        ├──→ If you put your whole code into a single function, a minor change will
+        │     have to propagate all over the code and you will have to change a lot
+        │     of lines in that one big function.
+        ├──→ Why monolithic design (as one big code function in coding) failed to
+        │     organize internet (or network in general) or why it is not efficient
+        │     to use a monolithic design?
+        ├──→ because it is not scalable and its maintenance is very difficult and
+        │     expensive (whenever you need some change, the changes need to
+        │     propagate through the whole code).
+        └──→ because it is little centralized and when a minor update needed, it
+              will lead to a major needed changes (difficult and expensive to
+              modify).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="31"><summary><span class="num">32</span> SLIDE 9 NOTES - MONOLITHIC DESIGN ?<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The idea for monolithic design whether it is for network or for
+        │     software in general means you have a single body of software that
+        │     should meet all the network requirements or all the application
+        │     requirements, it will be difficult to modify so instead of a
+        │     monolithic design, we need a flexible design that supports the current
+        │     services that are required by the network and can accommodate the
+        │     future services easily as low of an overhead as possible.
+        ├──→ Networks are complex and they definitely need some organization as
+        │     there are a lot of different devices connecting to the same network
+        │     with different hardware and software so we need a way to organize a
+        │     network.
+        ├──→ Monolithic design failed (is not efficient) to organize networks as it
+        │     is not scalable and its maintenance (changing, modifying, and
+        │     updating) is very difficult.
+        ├──→ For example, whenever you need a change in a monolithic design code,
+        │     the changes have to propagate through the whole code.
+        ├──→ why a layered architecture is better for network design rather than
+        │     the monolithic architecture?
+        ├──→ As layers are separate modules and modularity allows for flexibility
+        │     in the modifying the existing design and evolving the computer
+        │     networks.
+        └──→ some layers can be reused (upper layers can use the same lower
+              layers).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="32"><summary><span class="num">33</span> SLIDE 10 NOTES - LAYERED<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Instead of the monolithic design, we can choose the layered design
+        │     (inspired by services in real life as post office service as a layered
+        │     service).
+        ├──→ Note that each layer provide different addressing, city addressing vs.
+        │     street addressing..
+        └──→ Types of transportation: air, land and water.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="33"><summary><span class="num">34</span> SLIDE 12 NOTES - INTRODUCTION<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Each layer provides its service by
+        ├──→ (1) performing certain actions within that layer (for example, at the
+        │     gate layer, loading and unloading people from an airplane)
+        ├──→ and by
+        └──→ (2) using the services of the layer directly below it (for example, in
+              the gate layer, using the runway-to-runway passenger transfer service
+              of the takeoff/landing layer).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="34"><summary><span class="num">35</span> SLIDE 13 NOTES - INTRODUCTION<span class="st"></span></summary><pre class="tree">        │
+        ├──→ A protocol layer can be implemented in software, in hardware, or in a
+        │     combination of the two.
+        ├──→ As we have seen, layering provides a structured way to discuss system
+        │     components. Modularity makes it easier to update system components.
+        ├──→ One potential drawback of layering is that one layer may duplicate
+        │     lower-layer functionality.
+        ├──→ Link:
+        └──→ Book, page 77</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="35"><summary><span class="num">36</span> SLIDE 14 NOTES - LAYERED DESIGN (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Network technology refers to the hardware, software, protocols, and
+        │     standards used to establish, maintain, and manage communication
+        │     networks.
+        ├──→ Link:
+        ├──→ https://www.quora.com/What-is-network-technology#:~:text=Network%20tec
+        │     hnology%20refers%20to%20the%20hardware%2C%20software%2C%20protocols%2C
+        │     %20and,other%2C%20both%20locally%20and%20globally.
+        ├──→ The main goal of networking is to allow application at different
+        │     devices to communicate over the network.
+        ├──→ if we did not use layering, we would have to re-implement the
+        │     connection between the application and the transmission media for each
+        │     new transmission media (which is a lot of redundant work).
+        ├──→ Intermediate layer(s) will abstract the details of the various network
+        │     technologies from the application layer.
+        ├──→ Intermediate layer(s) responsible for the translation between the
+        │     application layer and the transmission media.
+        ├──→ Telnet, Ftp, …. are protocols in the application layer of networking,
+        │     these are protocols of the processes that need to communicate over the
+        │     network.
+        ├──→ Telnet is a protocol that allows you to connect to remote computers
+        │     (called hosts) (access some devices remotely/log in to some devices
+        │     remotely) over a TCP/IP network (such as the internet).
+        │     Using telnet client software on your computer, you can make a
+        │     connection to a telnet server (that is, the remote host).
+        ├──→ Link:
+        ├──→ https://kb.iu.edu/d/aayd#:~:text=Telnet%20is%20a%20protocol%20that,is%
+        │     2C%20the%20remote%20host).
+        ├──→ HTTP protocol: you use this protocol when you access web pages.
+        ├──→ FTP vs. NFS
+        ├──→ Ftp stands for File Transfer Protocol which is used for transferring
+        │     files from one location to another location, normally using Internet.
+        │     NFS stands for Network File system which allows a user to access a
+        │     file remotely (file location) usually in a server.
+        ├──→ NFS is an automatic protocol. Once mounted, files appear as if they
+        │     are local files. Programs can read or write, or do random access.
+        │     Blocks of the files are transferred as needed; no need to copy the
+        │     entire file just to read its last block.
+        ├──→ Network File System (NFS) is a distributed file system protocol for
+        │     shared storage. The NFS shared storage protocol defines the way files
+        │     are stored and retrieved from storage devices across networks.
+        ├──→ Google Cloud Filestore is an example of Cloud Providers’ NFS Shared
+        │     Storage Services.
+        ├──→ Link:
+        ├──→ https://www.quora.com/What-is-the-difference-between-FTP-and-NFS
+        └──→ HTTP is a protocol which allows the fetching of resources, such as
+              HTML documents. It is the foundation of any data exchange on the Web
+              and it is a client-server protocol, which means requests are initiated
+              by the recipient, usually the Web browser. A complete document is
+              reconstructed from the different sub-documents fetched, for instance
+              text, layout description, images,</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="36"><summary><span class="num">37</span> SLIDE 15 NOTES - LAYERED DESIGN (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ State the definition of a layer??
+        ├──→ Answer:
+        ├──→ It is a related and manageable set of communication functions.
+        ├──→ Why layering??
+        ├──→ Answer:
+        ├──→ Layers are separate modules and this modularity offers more
+        │     flexibility in designing, modifying, and evolving computer networks.
+        ├──→ Modularity
+        ├──→ One problem is decomposed into a number of smaller more manageable
+        │     sub-problems which offers more flexibility in designing, modifying,
+        │     and evolving computer networks.
+        ├──→ 2) Reusability (some layers can be reused)
+        ├──→ A common functionality of a lower layer can be shared by many upper
+        │     layers (in the previous slide, the intermediate layer (that allows the
+        │     communication between the application and the transmission media) can
+        │     be reused by any number of application layer protocols).
+        ├──→ Notes:
+        ├──→ Internet is an extremely complicated system. We have seen that there
+        │     are many pieces to the Internet: numerous applications and protocols,
+        │     various types of end systems and packet switches.
+        ├──→ Note:
+        ├──→ Layers of the model are independent (the main idea of modularity)
+        │     which means that the details of the implementation of the layers
+        │     below layer n+1 are irrelevant to layer n+1, they just communicate and
+        │     send their messages and relies on services provided by the lower
+        │     layers.
+        ├──→ There are two types of transmission media, namely guided and unguided.
+        │     Guided transmission media are cables like twisted pair cables, coaxial
+        │     cables, and fiber optic cables. Unguided transmission media are
+        │     wireless, such as infrared, radio waves, and microwaves.
+        ├──→ Link:
+        └──→ https://study.com/academy/lesson/transmission-basics-in-networking-
+              media-characteristics-connector-types.html#:~:text=There%20are%20two%2
+              0types%20of%20transmission%20media%2C%20namely%20guided%20and,%2C%20ra
+              dio%20waves%2C%20and%20microwaves.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="37"><summary><span class="num">38</span> SLIDE 16 NOTES - LAYERED DESIGN (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ How does layering in networks work?
+        ├──→ we have a lot of communication functions that are required in
+        │     networking and these are grouped into related and manageable sets and
+        │     these sets are called layers.
+        ├──→ Processes on two different end systems communicate with each other by
+        │     exchanging messages across the computer network.
+        ├──→ A sending process creates and sends messages into the network; a
+        │     receiving process receives these messages and possibly responds by
+        │     sending messages back.
+        ├──→ Note:
+        ├──→ In the context of a communication session between a pair of processes,
+        │     the process that initiates the communication (that is, initially
+        │     contacts the other process at the beginning of the session) is labeled
+        │     as the client. The process that waits to be contacted to begin the
+        │     session is the server.
+        ├──→ Link:
+        ├──→ Book, page 118
+        ├──→ What is the use of each layer protocols?
+        ├──→ Protocol in each layer: Specifies how this layer should function
+        ├──→ Layers relay on each other as layerN gets some services from layerN-1
+        │     and at the same time provides services to layerN+1 and it also
+        │     communicate with  a peer layerN at another device.
+        ├──→ Communication between peer processes is virtual meaning there is no
+        │     direct/physical link between peer processes (process in different
+        │     devices (the sender and the reciever)) as the communication happens
+        │     through the network.
+        ├──→ What is the meaning of Communication between peer processes is virtual
+        │     or indirect??
+        ├──→ Answer:
+        └──→ Means we do not have a direct link (physical link) between the peer
+              processes (peer processes in different communicated nodes).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="38"><summary><span class="num">39</span> SLIDE 17 NOTES - LAYERED DESIGN (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Each layer encapsulates the message inside the PDU and adds the
+        │     header.
+        ├──→ When the SDU encapsulation occurs?
+        ├──→ 1) when each layer adds header to its SDU to create its PDU.
+        ├──→ 2) encapsulation happens at the sender side and it is the process in
+        │     which each layer appends some header (control data like destination
+        │     address and data type) to the SDU and passes it to its lower layer or
+        │     it will send it over the network to the peer process on the other
+        │     device (destination host).
+        ├──→ 3) in the sending side, if the data is correct, LayerN+1 sends its PDU
+        │     to its peer process on other device or to layerN through service
+        │     access point called SAP (software port where layer exchange their
+        │     PDUs).
+        ├──→ When the PDU decapsulation occurs?
+        ├──→ in the receiving side, layerN sends the extracted SDU from the PDU to
+        │     the upper layerN+1 and uses the control information in the header to
+        │     process the packet (based on the header value, layerN can do some
+        │     functions and then passes the SDU (without the header) to the upper
+        │     layer).
+        ├──→ Note:
+        ├──→ The header is relative to the used protocol.
+        ├──→ The communication between the peer processes on the two devices are
+        │     virtual:
+        └──→ As there is no direct communication (no physical link), the
+              communication happens through the network (that is why the line is
+              dashed).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="39"><summary><span class="num">40</span> SLIDE 18 NOTES - LAYERED DESIGN (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Important note:
+        ├──→ routers implements only the fist three layers as other layers are not
+        │     required to move data around the network.
+        ├──→ Packet or datagram based on the used protocol
+        ├──→ UDP packets are often called &quot;Datagrams“.
+        └──→ (the reverse of what happening in the source) In the destination, each
+              layer will extract the header from the message and based on the header
+              value, some functions can be done and this layer will pass the SDU
+              without the header to the upper layer.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="40"><summary><span class="num">41</span> SLIDE 19 NOTES - LAYERED DESIGN (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Layer-n peer process receives layer-n PDU (which contains the header
+        │     and LayerN SDU) so, it will used the header to execute the process (do
+        │     some function based on the header) and if the data is found to be
+        │     correct, it will deliver the SDU to LayerN+1 (as the SDU of LayerN is
+        │     the PDU of LayerN+1) and then, the upper layerN+2 will extract the
+        │     header and it will continue like so till the most upper layer by then
+        │     the communication process is complete when the highest layer PDU is
+        │     passed to LayerN+1 peer process.
+        ├──→ If the data is correct, layer-n peer process will deliver the SDU to
+        │     Layer n+1.
+        ├──→ Note:
+        └──→ When we use layering, Layers of the model are independent (the main
+              idea of modularity) which means that the details of the implementation
+              of the layers  below layer n+1 are irrelevant to layer n+1, they just
+              communicate and send their messages and relies on services provided by
+              the lower layers.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="41"><summary><span class="num">42</span> SLIDE 20 NOTES - TYPES OF SERVICES PROVIDED BY A LAYER<span class="st"></span></summary><pre class="tree">        │
+        ├──→ We have two types of services that can be provided by a layer, they
+        │     can be either connection-oriented services or connectionless services.
+        ├──→ What is meant by connection-oriented services?
+        ├──→ we need to establish a connection between two layer proccess so, first
+        │     we establish the connection and then the layerN SDUs are transfered
+        │     using some protocol that is valid for that layer and then after the
+        │     transfer, we will tear down the connection.
+        ├──→ In connectionless service, we don’t need connection setup and tear
+        │     down.
+        └──→ TCP offers Connection-oriented services whereas UDP offers
+              Connectionless service</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="42"><summary><span class="num">43</span> SLIDE 21 NOTES - TYPES OF SERVICES PROVIDED BY A LAYER (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Another classification of services provided by a layer are one class
+        │     is confirmed services and another class is unconfirmed services.
+        ├──→ In confirmed services, the sender must be informed of the outcome (the
+        │     receiver must send an ACK message confirming that the sent message
+        │     from the sender is received).
+        ├──→ The connection setup is a confirmed service so if one device asks for
+        │     a connection set up and if the receiver accepts this connection, it
+        │     will send an ACK to indicate the approval/confirm of connection set
+        │     up.
+        ├──→ In unconfirmed service, Sender is not informed of the outcome as the
+        │     sender just sends the messages and there is nothing that will tell him
+        │     whether these messages arrived or not.
+        ├──→ connectionless services that don’t require connection setup can be
+        │     either confirmed or unconfirmed.
+        └──→ for example, you can have one connectionless services where there is
+              no connection setup before sending the message so no ACKs were sent to
+              indicate that the connection was setup so no actual connection setup
+              happened however still an ACK is sent when data is received by the
+              destination.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="43"><summary><span class="num">44</span> SLIDE 22 NOTES - SEGMENTATION AND REASSEMBLY<span class="st"></span></summary><pre class="tree">        │
+        ├──→ another thing that happens at layers is segmentation and reassembly.
+        ├──→ layers send data to some lower layers but some lower layers may impose
+        │     a limit on the size of a  data block that it can transfer so in this
+        │     case if layer-n SDU is too large to be  handled as a single unit by
+        │     layer-(n-1), it will be segmented like in figure (a), layerN SDU
+        │     splits into three layerN pieces and we will add a header to each piece
+        │     so we will have three layerN PDUs that will be sent to lower layer.
+        ├──→ At receiver side, the peer process will do reassembly to combine these
+        │     three layerN PDUs into one SDU.
+        ├──→ Layer n SDUs are too large for layer n-1.
+        └──→ lower layer may impose a limit on the size of a data block that it can
+              transfer.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="44"><summary><span class="num">45</span> SLIDE 23 NOTES - BLOCKING AND UNBLOCKING<span class="st"></span></summary><pre class="tree">        │
+        ├──→ LayerN entity is the process of layerN.
+        ├──→ Layer n SDUs are too small for layer n-1.
+        ├──→ What is the benefit from blocking??
+        └──→ Reduce the header overhead (use one header for block of (multiple)
+              SDUs not a separate one for each SDU).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="45"><summary><span class="num">46</span> SLIDE 24 NOTES - THE OSI REFERENCE MODEL<span class="st"></span></summary><pre class="tree">        │
+        ├──→ OSI was mainly used for educational purposes and it is not a practical
+        │     model (it is a theoretical model/reference model and it is not used in
+        │     real life).
+        ├──→ Why OSI model is failed in practice?
+        ├──→ The TCP/IP network architecture pre-empted the OSI model and it is the
+        │     seat for today’s internet.
+        ├──→ Free distribution of TCP/IP as part of Berkeley UNIX system ensured
+        │     widespread use and development of numerous applications at various
+        │     academic institutions.
+        ├──→ The TCP/IP architecture evolved out of research as they wanted to
+        │     connect different networks with different architectures, it was the
+        │     ARPANET, a packet radio network, and a packet satellite Network, they
+        │     wanted to transfer packet across these networks (and as their project
+        │     was a military orientation so their goal was robustness with regard to
+        │     failures flexibility in operating over diverse networks).
+        ├──→ OSI model is not efficient as there is redundancies in the OSI model
+        │     as error control is implemented in several layers (data link,
+        │     transport, application).
+        └──→ Inefficiency of OSI model comes from the redundancy of services
+              carried out by layers.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="46"><summary><span class="num">47</span> SLIDE 25 NOTES - THE OSI  REFERENCE MODEL<span class="st"></span></summary><pre class="tree">        │
+        ├──→ the communication network is the mesh of connected routers.
+        ├──→ routers implements only the first three layers as other layers are not
+        │     required to move data around the network.
+        ├──→ Network, data link, and physical layers (layer 3-1) are responsible
+        │     for interaction of peer processes across a single hop only (not across
+        │     the whole network).
+        ├──→ layer 3-1 concerned with the communication between two devices that
+        │     are one hop away.
+        ├──→ Layer 7-4 interaction are responsible for interaction of peer
+        │     processes at the ends (between actually communicating devices).
+        ├──→ Transport layer is used for process to process communication (that’s
+        │     why it uses port addressing) but, network layer is for host to host
+        │     communication (considers the whole device not which process runs on
+        │     that device).
+        ├──→ the links between the layers are virtual, there is no direct links.
+        ├──→ between the two devices that probably not in the same place, there is
+        │     a communication network (the network core) that contains a mesh of
+        │     connected routers.
+        ├──→ Why routers are called three layer devices?
+        ├──→ as they implement the lower three layers of the model.
+        ├──→ Important note:
+        ├──→ A hop is the act of a packet passing through a router or switch (or
+        │     any networking device), and the number of hops is the number of
+        │     routers and switches that the packet passed through along the way to
+        │     its destination.
+        ├──→ Link:
+        └──→ https://www.networkcomputing.com/network-infrastructure/the-role-of-
+              hop-by-hop-analysis-in-network-visibility#:~:text=A%20hop%20is%20the%2
+              0act,the%20way%20to%20its%20destination.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="47"><summary><span class="num">48</span> SLIDE 26 NOTES - THE OSI REFERENCE MODEL (CONT’D)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The message is converted to bits in the physical layer that are
+        │     transmitted to electromagnetically signals and passes through two
+        │     intermediate nodes (through the three layers implemented in the
+        │     router) to the physical layer of the destination and goes up till it
+        │     reaches the application layer.
+        ├──→ Digital and analog signals are transmitted through electromagnetic
+        │     waves.
+        ├──→ Radio frequencies are high-frequency alternating current (AC)
+        │     electromagnetic signals that travel through a copper wire and radiate
+        │     from an antenna through the air as both transmitter and receiver.
+        ├──→ Satellites communicate by using radio waves to send signals to the
+        │     antennas on the Earth.
+        ├──→ Link:
+        └──→ https://www.nasa.gov/directorates/space-operations/space-
+              communications-and-navigation-scan-program/scan-outreach/fun-facts/#:~
+              :text=Satellites%20communicate%20by%20using%20radio,information%20comi
+              ng%20from%20those%20signals.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="48"><summary><span class="num">49</span> SLIDE 27 NOTES - PEER-TO-PEER COMMUNICATION OVER 7 OSI LAYERS<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Trailer in the data link layer is used for error control.
+        ├──→ Data Link layer protocols add a trailer to the end of each frame.
+        │     The trailer is used to determine if the frame arrived (at the receiver
+        │     side) without error. This process is called error detection. Note that
+        │     this is different from error correction.
+        ├──→ Error detection is accomplished by placing a logical or mathematical
+        │     summary of the bits that comprise the frame in the trailer.
+        ├──→ For example:
+        ├──→ The Frame Check Sequence (FCS) field contains a checksum value which
+        │     uses by receiving side to prove that the data is not corrupted in the
+        │     middle. The algorithm that is used to generate the FCS is a Cyclic
+        │     Redundancy Check(CRC). The CRC algorithm is used by a number of
+        │     technologies, and not restricted to networking.
+        ├──→ Are digital signals electromagnetic?
+        ├──→ Digital and analog signals are transmitted through electromagnetic
+        │     waves. Changes in frequency and amplitude create the music you listen
+        │     to or images that you see on a screen. Analog signals are composed of
+        │     continuous waves that can have any values for frequency and amplitude.
+        ├──→ Electrical Energy usually needs medium like wire, transmission lines
+        │     etc. Electromagnetic Energy, just like light , needs no medium and can
+        │     travel in free space.
+        ├──→ Sine waves and square waves are two common analog signals.
+        ├──→ What is meant by electrical signal?
+        ├──→ An electrical signal is a form of energy transmission through electric
+        │     charges.
+        ├──→ An electrical charge is created when electrons are transferred to or
+        │     removed from an object. Because electrons have a negative charge, when
+        │     they are added to an object, it becomes negatively charged. When
+        │     electrons are removed from an object, it becomes positively charged.
+        ├──→ Link:
+        ├──→ https://www.sciencelearn.org.nz/resources/2746-static-electricity-and-
+        │     electrical-charge#:~:text=An%20electrical%20charge%20is%20created,obje
+        │     ct%2C%20it%20becomes%20positively%20charged.
+        ├──→ https://www.keysight.com/used/us/en/knowledge/glossary/oscilloscopes/w
+        │     hat-is-an-electrical-signal#:~:text=An%20electrical%20signal%20is%20a,
+        │     from%20one%20point%20to%20another.
+        ├──→ Electromagnetic waves differ from mechanical waves in that they do not
+        │     require a medium to propagate. This means that electromagnetic waves
+        │     can travel not only through air and solid materials, but also through
+        │     the vacuum of space.
+        ├──→ We usually don&#x27;t notice it, but air has weight, and it is held onto
+        │     the surface by the earth&#x27;s gravity.
+        ├──→ We usually don&#x27;t notice it, but air has weight, and it is held onto
+        │     the surface by the earth&#x27;s gravity. Higher than 400 km above the
+        │     ground, where the International Space Station (ISS) is flying, there
+        │     is almost no air. This state where no air exists is called a vacuum.
+        │     Space is a vacuum.
+        ├──→ Link:
+        ├──→ https://iss.jaxa.jp/kids/en/space/201.html#:~:text=We%20usually%20don&#x27;
+        │     t%20notice,Space%20is%20a%20vacuum.
+        ├──→ A mechanical wave is a wave that is a vibration in matter,
+        │     transferring energy through a material. Not all waves are like this.
+        │     For example, electromagnetic waves such as visible light are not
+        │     mechanical because they can travel through the vacuum of space to
+        │     reach us from the sun.
+        ├──→ A mechanical wave is a wave that is an oscillation of matter, and
+        │     therefore transfers energy through a material medium.
+        └──→ Sound waves, earthquake waves, and water waves are all examples of
+              mechanical waves.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="49"><summary><span class="num">50</span> SLIDE 28 NOTES - APPLICATION LAYER (LAYER 7)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ In the application layer (for the communication with the end users):
+        │     there are the protocols that manage the communication between web
+        │     browser and server or between two zoom application running in
+        │     different devices.
+        ├──→ Is used for the interaction with the user.
+        ├──→ The application layer is used by end-user software such as web
+        │     browsers and email clients. It provides protocols that allow software
+        │     to send and receive information and present meaningful data to users.
+        ├──→ It supporting network applications such as:
+        ├──→ FTP, SMTP, HTTP
+        ├──→ Link:
+        └──→ https://www.imperva.com/learn/application-security/osi-model/</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="50"><summary><span class="num">51</span> SLIDE 29 NOTES -<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Messenger. Messenger is a social messaging app attached to Facebook.
+        ├──→ Link:
+        ├──→ https://www.webfx.com/social-media/social-messaging-apps.html
+        ├──→ Remote desktop connection in windows
+        ├──→ Link:
+        ├──→ https://support.microsoft.com/en-us/windows/how-to-use-remote-
+        │     desktop-5fe128d5-8fb1-7a23-3b8a-41e636865e8c
+        ├──→ https://www.pcmag.com/how-to/how-to-use-microsofts-remote-desktop-conn
+        │     ection#:~:text=Use%20the%20Remote%20Desktop%20App%20for%20Windows%2010
+        │     &amp;text=Install%20the%20app%20from%20the,button%20to%20add%20your%20acco
+        │     unt.
+        ├──→ P2P file sharing allows users to access media files such as books,
+        │     music, movies, and games using a P2P software program that searches
+        │     for other connected computers on a P2P network to locate the desired
+        │     content. The nodes (peers) of such networks are end-user computers and
+        │     distribution servers (not required).
+        ├──→ BitTorrent, also referred to simply as torrent, is a communication
+        │     protocol for peer-to-peer file sharing (P2P).
+        ├──→ BitTorrent is an internet transfer protocol. Much like http (hypertext
+        │     transfer protocol) and ftp (file transfer protocol), BitTorrent is a
+        │     way to download files from the internet. However, unlike http and ftp,
+        │     BitTorrent is a distributed transfer protocol.
+        ├──→ Ex.: BitTorrent .
+        ├──→ Link:
+        ├──→ https://en.wikipedia.org/wiki/Peer-to-peer_file_sharing#:~:text=P2P%20
+        │     file%20sharing%20allows%20users,distribution%20servers%20(not%20requir
+        │     ed).
+        ├──→ And most recently, along with the arrival of the smartphone, there has
+        │     been a profusion of location based mobile apps, including popular
+        │     check-in, dating, and road-traffic forecasting apps (such as Yelp,
+        │     Tinder, Waz, and Yik Yak).
+        ├──→ Link:
+        ├──→ Book, page 111
+        ├──→ send sms free using network app.:
+        ├──→ Link:
+        └──→ https://www.google.com/search?ei=IXvWX6GEIJTHxgPks6_IDQ&amp;q=how+to+send+
+              SMS+messages+to+mobile+phones+free.&amp;oq=how+to+send+SMS+messages+to+mob
+              ile+phones+free.&amp;gs_lcp=CgZwc3ktYWIQAzIJCAAQyQMQFhAeOgsIABDJAxCRAhCLAz
+              oFCAAQkQI6CAgAELEDEIMBOgsILhCxAxDHARCjAjoFCC4QsQM6BQgAELEDOgsILhCxAxDH
+              ARCvAToOCC4QsQMQgwEQxwEQowI6CAgAEMkDEJECOggIABCRAhCLAzoICC4QsQMQgwE6CA
+              guELEDEIsDOgUIABCLAzoICAAQsQMQiwM6BQguEIsDUOLpBFiv-QRg3PsEaABwAXgAgAH0
+              AYgB2A2SAQUwLjIuNpgBAKABAaABAqoBB2d3cy13aXq4AQLAAQE&amp;sclient=psy-ab&amp;ved
+              =0ahUKEwjhmNHC58vtAhWUo3EKHeTZC9kQ4dUDCA0&amp;uact=5#kpvalbx=_c3vWX9uYO7yg
+              1fAP3f6-0AI15</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="51"><summary><span class="num">52</span> SLIDE 30 NOTES -<span class="st"></span></summary><pre class="tree">        │
+        ├──→ HTML is the standard markup language for creating Web pages.
+        ├──→ Web - Server Types (Common and top web server software on the market)
+        ├──→ *Apache HTTP Server. This is the most popular web server in the world
+        │     developed by the Apache Software Foundation. ...
+        ├──→ *The Internet Information Server (IIS) is a high performance Web
+        │     Server from Microsoft.
+        ├──→ Link:
+        ├──→ https://www.google.com/search?q=examples+of+web+servers&amp;oq=examples+of
+        │     +web+servers&amp;aqs=chrome..69i57j0l2j0i10i22i30j0i22i30l4.6424j0j9&amp;sourc
+        │     eid=chrome&amp;ie=UTF-8
+        ├──→ https://whatis.techtarget.com/definition/Web-server
+        ├──→ Note:
+        ├──→ In the Web application there are two distinct programs that
+        │     communicate with each other: the browser program running in the user’s
+        │     host (desktop, laptop, tablet, smartphone, and so on); and the Web
+        │     server program running in the Web server host. As another example, in
+        │     a P2P file-sharing system there is a program in each host that
+        │     participates in the file-sharing community. In this case, the programs
+        │     in the various hosts may be similar or identical.
+        ├──→ HTTP defines how Web clients request Web pages from Web servers and
+        │     how servers transfer Web pages to clients.
+        ├──→ *An application-layer protocol defines how an application’s processes,
+        │     running on different end systems, pass messages to each other. In
+        │     particular, an application-layer protocol defines:
+        ├──→ Link:
+        ├──→ Book, page 125
+        ├──→ Note:
+        ├──→ Client software is a specific application that&#x27;s installed on your
+        │     computer, that can be used to communicate to some other piece of
+        │     software over a network (such as the internet&#x27;s world wide web). ...
+        │     Microsoft Outlook on your desktop is a software client, and indeed web
+        │     browsers are software clients.
+        ├──→ Note:
+        ├──→ HTTP defines how Web clients request Web pages from Web servers and
+        │     how servers transfer Web pages to clients.
+        ├──→ *An application-layer protocol defines how an application’s processes,
+        │     running on different end systems, pass messages to each other. In
+        │     particular, an application-layer protocol defines:
+        ├──→ Definition:
+        ├──→ A web server is software and hardware that uses HTTP (Hypertext
+        │     Transfer Protocol) and other protocols to respond to client requests
+        │     made over the World Wide Web.
+        ├──→ Note:
+        ├──→ Skype is always ready to provide the full experience even if you don&#x27;t
+        │     have access to your phone or desktop app. Simply log in
+        │     to web.skype.com and get down to business with a fully
+        │     functional Skype in-browser application.
+        ├──→ Link:
+        ├──→ https://www.skype.com/en/features/skype-web/
+        ├──→ What is the Difference Between Client and Server Operating System
+        └──→ https://pediaa.com/what-is-the-difference-between-client-and-server-
+              operating-system/#:~:text=The%20main%20difference%20between%20client,s
+              pecial%20device%20called%20a%20server.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="52"><summary><span class="num">53</span> SLIDE 31 NOTES -<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Link:
+        ├──→ Book, page 125
+        ├──→ Note:
+        ├──→ Skype is always ready to provide the full experience even if you don&#x27;t
+        │     have access to your phone or desktop app. Simply log in
+        │     to web.skype.com and get down to business with a fully
+        │     functional Skype in-browser application.
+        ├──→ Link:
+        └──→ https://www.skype.com/en/features/skype-web/</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="53"><summary><span class="num">54</span> SLIDE 32 NOTES - PRESENTATION LAYER (LAYER 6)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Presentation layer ensures data is interpreted consistently as
+        │     different computers may interpret bits differently for example, ACSII
+        │     and Unicode representation of characters.
+        ├──→ The role of the presentation layer is to provide services that allow
+        │     communicating applications to interpret the meaning of data.
+        ├──→ These services include data compression and data encryption (which are
+        │     self-explanatory) as well as data description (which frees the
+        │     applications from having to worry about the internal format in which
+        │     data are represented/stored—formats that may differ from one computer
+        │     to another).
+        ├──→ The presentation layer is responsible for the formatting and delivery
+        │     of information to the application layer for further processing or
+        │     display. It relieves the application layer of concern regarding
+        │     syntactical differences in data representation within the end-
+        │     user systems.
+        ├──→ An example of a presentation service would be the conversion of
+        │     an EBCDIC-coded text computer file to an ASCII-coded file.
+        ├──→ This is called endianness and it refers to the ordering of the bytes.
+        │     Specifically, little-endian is when the least significant bytes are
+        │     stored before the most significant bytes, and big-endian is when the
+        │     most significant bytes are stored before the least significant bytes.
+        ├──→ Note:
+        ├──→ Big endian is “the most common format in data networking”.
+        ├──→ Link:
+        ├──→ https://uynguyen.github.io/2018/04/30/Big-Endian-vs-Little-Endian/
+        ├──→ Important:
+        └──→ Also in the presentation layer: Allows applications to interpret
+              meaning of data, e.g., encryption, compression, machine-specific
+              conventions</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="54"><summary><span class="num">55</span> SLIDE 33 NOTES - SESSION LAYER (LAYER 5)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ What is the meaning of connection?
+        ├──→ means opening a session (between a server and client), connection is
+        │     identified by ip and port number (socket) of the sender (server) and
+        │     receiver (client) which is important for to ensure that the server is
+        │     available for your request. Note that in case of nonreliable
+        │     application, you send a data but no guarantee that you will get the
+        │     service.
+        ├──→ For example:
+        ├──→ There is a get request in HTTP, where inside the get message you put
+        │     the URL you need to access, before you send this get message, you have
+        │     to send a connection request, when the server replies by “OK” (the
+        │     connection setup is opened) then you can send your request for your
+        │     URL.
+        ├──→ Why the establishment, maintaining, and terminating connections are
+        │     important in the session layer?
+        ├──→ to enhance a reliable transfer services Provided by the transport
+        │     layer.
+        ├──→ session layer is used to establish, maintain, and terminate
+        │     connections which is important to enhance a reliable transfer services
+        │     Provided by the transport layer.
+        ├──→ Also, it is useful for transferring very long file over connection
+        │     that have short time between failure (by creating some Synchronization
+        │     points that serve as error recovery points).
+        ├──→ The role of the session layer is to provide delimiting and
+        │     synchronization
+        ├──→ of data exchange, including the means to build a checkpointing and
+        │     recovery scheme.
+        ├──→ Synchronization : This layer allows a process to add checkpoints which
+        │     are considered as synchronization points into stream of data.
+        ├──→ Example: If a system is sending a file of 800 pages, adding
+        │     checkpoints after every 50 pages is recommended. This ensures that 50
+        │     page unit is successfully received and acknowledged.
+        ├──→ Link:
+        ├──→ https://www.studytonight.com/computer-networks/osi-model-session-layer
+        │     #:~:text=Synchronization%20%3A%20This%20layer%20allows%20a,is%20succes
+        │     sfully%20received%20and%20acknowledged.
+        ├──→ Checkpointing is a technique that provides fault
+        │     tolerance for computing systems. It basically consists of saving a
+        │     snapshot of the application&#x27;s state, so that applications can restart
+        │     from that point in case of failure. This is particularly important for
+        │     the long running applications that are executed in the failure-prone
+        │     computing systems.
+        ├──→ Link:
+        ├──→ https://en.wikipedia.org/wiki/Application_checkpointing An example of
+        │     a session-layer protocol is the OSI protocol suite session-layer
+        │     protocol, also known as X.225 or ISO 8327. In case of a connection
+        │     loss this protocol may try to recover the connection. If a connection
+        │     is not used for a long period, the session-layer protocol may close it
+        │     and re-open it.
+        ├──→ Note:
+        ├──→ The fact that the Internet lacks two layers found in the OSI reference
+        │     model poses a couple of interesting questions: Are the services
+        │     provided by these layers unimportant? What if an application needs one
+        │     of these services? The Internet’s answer to both of these questions is
+        │     the same—it’s up to the application developer.
+        ├──→ It’s up to the application developer to decide if a service is
+        │     important, and if the service is important, it’s up to the application
+        │     developer to build that functionality into the application.
+        ├──→ Link:
+        ├──→ Book, page 81
+        ├──→ Note:
+        ├──→ What causes computer system failure?
+        ├──→ A system failure can occur because of a hardware failure or a severe
+        │     software issue
+        ├──→ Link:
+        └──→ https://www.computerhope.com/jargon/s/systemfa.htm</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="55"><summary><span class="num">56</span> SLIDE 34 NOTES - TRANSPORT LAYER (LAYER 4)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ port used to identify the process (used as process number) that you
+        │     need to communicate.
+        ├──→ In the transport layer, the name of the PDU is the segment (message
+        │     from upper layer is divided into multiple segments), each message
+        │     contains a sequence number that contains the original order.
+        ├──→ Important Note:
+        ├──→ Each of the application (running web browser or zoom) running is a
+        │     separate process and has a separate port address.
+        ├──→ when messages come into the computer, you need to transfer the message
+        │     to a specific process (to this unique port address).
+        ├──→ in the transport layer, the name of the PDU is the segment.
+        ├──→ Transport layer is responsible for End-to-end transfer/ Process-to-
+        │     process (meaning that it is responsible to transfer data from specific
+        │     process on device A to specific process on device B and to do so it
+        │     uses port addressing) Delivery and segmenting the message using a
+        │     sequence number. It also uses algorithms for error detection and error
+        │     recovery.
+        ├──→ Why sequence number is important?
+        ├──→ Because it allows the peer process of the transport layer to
+        │     reassemble the message correctly and if the message is lost on its way
+        │     and to detect the packet is lost and ensure the message  received
+        │     correctly at the other device.
+        ├──→ Note:
+        ├──→ In the transport layer, the name of the PDU is the segment.
+        ├──→ The message is divided into multiple segments and each segment
+        │     contains a sequence number which is used to define the order of the
+        │     original message.
+        ├──→ *Port:
+        ├──→ TCP/IP transport layer addressing is accomplished using TCP and
+        │     UDP ports. Each port number within a particular IP device identifies a
+        │     particular software process.
+        ├──→ Of course, this just defers the problem to the transport layer: both
+        │     TCP and UDP are used by many applications at once. This means TCP or
+        │     UDP must figure out which process to send the data to. To make this
+        │     possible, an additional addressing element is necessary. This address
+        │     allows a more specific location—a software process—to be identified
+        │     within a particular IP address. In TCP/IP, this transport layer
+        │     address is called a port.
+        ├──→ For each of the processes (such as Web browser, zoom application,
+        │     email application), the transport layer assign it a different port
+        │     number.
+        ├──→ Link:
+        ├──→ http://www.tcpipguide.com/free/t_TCPIPPortsTransportLayerTCPUDPAddress
+        │     ing.htm#:~:text=In%20TCP%2FIP%2C%20this%20transport,identifies%20a%20p
+        │     articular%20software%20process.
+        ├──→ *Flow control:
+        ├──→ flow control that is, sender/receiver speed matching. It is used to
+        │     ensure that the sender does not overflow/overwhelming the receiver
+        │     buffer to ensure that no packets will be lost at the receiver side.
+        ├──→ Flow control is a technique that allows two stations working at
+        │     different speeds to communicate with each other. It is a set of
+        │     measures taken to regulate the amount of data that a sender sends so
+        │     that a fast sender does not overwhelm (overflow the receiver buffer) a
+        │     slow receiver. In data link layer, flow control restricts the number
+        │     of frames the sender can send before it waits for an acknowledgment
+        │     from the receiver.
+        ├──→ Link:
+        ├──→ https://www.tutorialspoint.com/flow-control-in-data-link-layer#:~:text
+        │     =Flow%20control%20is%20a%20technique,to%20communicate%20with%20each%20
+        │     other.&amp;text=In%20data%20link%20layer%2C%20flow,an%20acknowledgment%20f
+        │     rom%20the%20receiver.
+        ├──→ *Error recovery:
+        ├──→ Link layer Error Detection: A method to verify the integrity of frames
+        │     when they are transmitted over the media. The receiving side can
+        │     verify if the received frame has been damaged on transit. If link
+        │     layer detects a damaged frame, then it discards the frame and could or
+        │     not ask for a retransmission. (Ethernet never asks for retransmission,
+        │     it simply discards).
+        ├──→ Transport layer Error Control: The sending side send segments that are
+        │     divided on multiple packets at network layer and each packet on
+        │     multiple frames at link level.
+        ├──→ Each segment travels the network (divided as frames and packets) and
+        │     is recomposed only at the receiving side.
+        ├──→ Between the sending and receiving side could be a lot of intermediate
+        │     routers.
+        ├──→ During that transit there could be problems as:
+        ├──→ One or more frames are discarded.
+        ├──→ One or more packets get lost.
+        ├──→ Packets lose their original order.
+        ├──→ A malfunctioning router modifies the data in a packet.
+        ├──→ These problems will pass undetected through the routers until they get
+        │     to the error control of the transport layer on the receiving side.
+        ├──→ This error control verifies that there wasn&#x27;t problems on the
+        │     underneath layers problems and asks for retransmission.
+        ├──→ Summary: As most of the errors happen on the media, not on network
+        │     layer (routers, for example) there is a little redundancy, however
+        │     only Transport layer is under the obligation of asking for
+        │     retransmission.
+        ├──→ Link
+        ├──→ https://networkengineering.stackexchange.com/questions/26173/differenc
+        │     e-between-data-link-and-transport-layer-error-detection#:~:text=Transp
+        │     ort%20layer%20Error%20Control%3A%20The,only%20at%20the%20receiving%20s
+        │     ide.&amp;text=One%20or%20more%20packets%20get%20lost.
+        ├──→ What is the significance of error control in transport layer?
+        └──→ TCP protocol has methods for finding out corrupted segments, missing
+              segments, out-of-order segments and duplicated segments.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="56"><summary><span class="num">57</span> SLIDE 35 NOTES - OSI LAYERS 7 - 4<span class="st"></span></summary><pre class="tree">        │
+        └──→ For example application layer needs to interact with peer process at
+              the destination and the same for the presentation, session and the
+              transport layer.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="57"><summary><span class="num">58</span> SLIDE 36 NOTES - NETWORK LAYER (LAYER 3)<span class="st"></span></summary><pre class="tree">        │
+        └──→ Network layer is responsible for delivering packets from source host
+              to destination host across multiple networks/links which means it does
+              not care about the port number or the process number, sending here is
+              from one computer to another so it cares only about the host ip
+              addresses.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="58"><summary><span class="num">59</span> SLIDE 37 NOTES - NETWORK LAYER (LAYER 3)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Internetworks: connects multiple independent  networks together which
+        │     happen in the internet.
+        ├──→ What are the two main functions of network layer ?
+        ├──→ Answer:
+        ├──→ routing and forwarding.
+        ├──→ Note:
+        ├──→ Internetworking procedures deal with difference in addressing (IPv4
+        │     and IPv6) and differences in packet size across different networks.
+        ├──→ Network layer is responsible for routing/switching (Determines the
+        │     best (optimal) route from source to destination across large
+        │     internetworks) and forwarding (Move packets from router’s input to
+        │     appropriate output link) packets.
+        ├──→ Note:
+        ├──→ routing is the function of determining the best path from source to
+        │     destination.
+        ├──→ No single machine anywhere has any idea what the entirety (Big
+        │     picture) of the Internet looks like, it just moves the packet one hop
+        │     at a time.
+        └──→ internetworking connect multiple independent networks together.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="59"><summary><span class="num">60</span> SLIDE 38 NOTES - NETWORK LAYER (LAYER 3)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ What is the difference between network layer and data link layer?
+        ├──→ In OSI model Network layer is responsible for &#x27;source-to-destination&#x27;
+        │     delivery of a packet possibly across the multiple networks (links),
+        │     whereas the data link layer oversees the delivery of the packets
+        │     between &#x27;two&#x27; systems on same network.
+        ├──→ True or false
+        ├──→ The network layer is responsible for communications (between sender
+        │     and receiver) only over a direct link between two nodes.
+        ├──→ Answer:
+        ├──→ False
+        ├──→ Correction:
+        ├──→ the Network Layer provides communications between devices that are not
+        │     necessarily connected together they will have a network in between
+        │     them.
+        ├──→ Link:
+        ├──→ https://www.sciencedirect.com/topics/engineering/layer-network
+        ├──→ What is delivery from point of view of the transport layer vs. from
+        │     point of view of the network layer? Or what is the service provided by
+        │     the transport layer and the network layer?
+        ├──→ Network Layer: host-to-host delivery (transfers the message (or packet
+        │     or information) from one computer (host) to computer (host)).
+        ├──→ Transport Layer: process-to-process delivery (end-end delivery,
+        │     delivery to the actual process to the actual port that needs the
+        │     message or delivery from a specific process on the source machine to a
+        │     specific process on the destination machine).
+        ├──→ A host (also known as &quot;network host&quot;) is a computer or other device
+        │     that communicates with other hosts on a network. Hosts on a network
+        │     include clients and servers -- that send or receive data, services or
+        │     applications.
+        ├──→ Hosts typically do not include intermediary network devices
+        │     like switches and routers, which are instead often categorized
+        │     as nodes. A node is also a broader term that includes anything
+        │     connected to a network, while a host requires an IP address. In other
+        │     words, all hosts are nodes, but network nodes are not hosts unless
+        │     they require an IP address to function.
+        ├──→ Link:
+        └──→ https://www.techtarget.com/searchnetworking/definition/host</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="60"><summary><span class="num">61</span> SLIDE 39 NOTES - DATA LINK LAYER (LAYER 2)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Data link layer responsible for framing (divide stream of bits
+        │     received (datagrams) from network Layer into data units called
+        │     frames).
+        └──→ It also uses physical address (Mac address of  NIC) to transfers
+              frames across the link that directly connects the nodes after sending
+              it to the physical layer.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="61"><summary><span class="num">62</span> SLIDE 40 NOTES - DATA LINK LAYER (LAYER 2)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ State the schemes used in the data link layer and their usage?
+        ├──→ In the data link layer, we have two schemes:
+        ├──→ 1st: in the receiver side, this layer can detect damaged frames and
+        │     asks for retransmission of the damaged frames.
+        ├──→ 2st: : in the receiver side, this layer can detect and recover the
+        │     damaged frames without the need for retransmission depending on the
+        │     type of trailer used.
+        ├──→ Access control:
+        ├──→ When having two or more devices that sharing the same link (like multi
+        │     access network/multiple pcs in a LAN network), data-link layer
+        │     contains protocols (like ethernet protocol in the Lan network) that
+        │     determine which device (allowed to access the link) is allowed to send
+        │     data over the link at a given time to avoid collision between signals
+        │     of the devices.
+        └──→ access control protocol (as they are the protocols that control how
+              the shared medium is accessed).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="62"><summary><span class="num">63</span> SLIDE 41 NOTES - PHYSICAL LAYER (LAYER 1)<span class="st"></span></summary><pre class="tree">        │
+        ├──→ the physical layer determine which encoding (convert from bits to
+        │     signals) to use.
+        ├──→ if the transmission rate (T)=1Mbps so the bit duration=1/T=1 micro
+        │     second=10-6 second.
+        ├──→ 1 bit=1 signal element.
+        ├──→ Physical layer (of the sender side) receives data from the data link
+        │     layers as bits and converts it into signals that is to be transmitted
+        │     over the medium and it will be received by the peer process at the
+        │     other end which have to convert it back from signal to bits.
+        ├──→ Physical layer determines which encoding (convert bits into signals)
+        │     is to be used.
+        └──→ voltage level is used to indicate zeros and ones.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="63"><summary><span class="num">64</span> SLIDE 42 NOTES - OSI LAYERS 3 - 1<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Important note:
+        ├──→ 1) -Layer 7-4, are responsible for the peer process on the source
+        │     machine and on the destination machine (the two machines that need to
+        │     communicate) so, they are responsible for end to end communication
+        │     between the peer process on the source and the destination machine.
+        ├──→ Layer 1-3, are responsible for interaction of peer process across a
+        │     single hop only (does not concern with peer processes on connecting
+        │     entities but concerns with the communication between two devices that
+        │     are one hop away).
+        ├──→ 2) The service provided by the Transport layer vs. the service
+        │     provided by the Network layer:
+        ├──→ Transport layer provides, End to End delivery, delivery from a
+        │     specific process on the source machine to a specific process on the
+        │     destination machine.
+        ├──→ Network layer responsible for Host to Host delivery, delivery of the
+        │     packet from the source machine to the destination machine but the
+        │     specific process on  the machine is decided by the Transport layer.
+        ├──→ 3) The Network layer operates across a single hop but the summation of
+        │     all network layers throughout the path that the packet takes results
+        │     in host to host delivery.
+        ├──→ Network, data link, and physical layers (layer 3-1) are responsible
+        │     for interaction of peer processes across a single hop only (not across
+        │     the whole network).
+        ├──→ layer 3-1 concerned with the communication between two devices that
+        │     are one hop away (interaction of peer processes across single hop only
+        │     not across the whole network).
+        ├──→ Layer 7-4 are responsible for interaction of peer processes at the
+        │     ends (between actually communicating devices).
+        └──→ Transport layer is used for process to process communication (that’s
+              why it uses port addressing) but, network layer is for host to host
+              communication (considers the whole device not which process runs on
+              that device).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="64"><summary><span class="num">65</span> SLIDE 44 NOTES - THE OSI REFERENCE MODEL … FAILED IN PRACTICE<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The goal of the OSI was to standardize the networking process.
+        ├──→ Ethernet protocol (datalink layer protocol) controls multiple
+        │     connected pcs in a LAN.
+        ├──→ Ethernet determines which device (allowed to access the link) is
+        │     allowed to send data over the shared link at a given time to avoid
+        │     collision of devices signals (which is done by using the CSMA/CD
+        │     method).
+        ├──→ there was no place for the OSI model to enforce another standard when
+        │     there was already a de facto standard (TCP/IP model).
+        └──→ error control, appear in several layers (data link, transport,
+              application) which all in all reduce the overall efficiency</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="65"><summary><span class="num">66</span> SLIDE 45 NOTES - THE TCP/IP NETWORK ARCHITECTURE PRE-EMPTED THE OSI<span class="st"></span></summary><pre class="tree">        │
+        └──→ pre-empted=enforce finishing</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+</main></div>
+<script>
+var KEY='netstudy.v1.l04',st=JSON.parse(localStorage.getItem(KEY)||'{}');
+var cs=[].slice.call(document.querySelectorAll('details.card'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st))}
+function paint(){var ok=0,no=0;cs.forEach(function(c){var v=st[c.dataset.i];c.classList.toggle('ok',v==='ok');c.classList.toggle('no',v==='no');c.querySelector('.st').textContent=v==='ok'?'got it':(v==='no'?'review':'');if(v==='ok')ok++;if(v==='no')no++});
+document.getElementById('prog').textContent='Got it: '+ok+' / '+cs.length+'   Review: '+no}
+cs.forEach(function(c){
+ c.querySelector('.rec').onclick=function(e){e.preventDefault();c.open=true;c.classList.toggle('testing');[].forEach.call(c.querySelectorAll('.k'),function(k){k.classList.remove('show')})};
+ c.querySelector('.got').onclick=function(){st[c.dataset.i]='ok';save();paint()};
+ c.querySelector('.rev').onclick=function(){st[c.dataset.i]='no';save();paint()};
+ [].forEach.call(c.querySelectorAll('.k'),function(k){k.onclick=function(){k.classList.toggle('show')}});
+});
+document.getElementById('all').onclick=function(){cs.forEach(function(c){c.open=true})};
+document.getElementById('none').onclick=function(){cs.forEach(function(c){c.open=false})};
+document.getElementById('tm').onclick=function(){var b=document.getElementById('tm');document.body.classList.toggle('test');b.classList.toggle('on');b.textContent=document.body.classList.contains('test')?'Show all terms':'Test all';[].forEach.call(document.querySelectorAll('.k'),function(k){k.classList.remove('show')});};
+document.getElementById('rs').onclick=function(){st={};save();paint()};
+[].forEach.call(document.querySelectorAll('.shw'),function(b){b.onclick=function(){var a=b.parentNode.querySelector('.ans');a.hidden=!a.hidden}});
+paint();
+</script><script src="nav.js" data-cur="3"></script></body></html>
