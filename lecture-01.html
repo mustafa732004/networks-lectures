@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 1 - Networks Introduction</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span class="bar-num">LECTURE 1</span></header>
+<main>
+<h1>Networks Introduction</h1>
+<p class="sub">What a network is, what it is made of, how it is classified, and the Internet as the main example.</p>
+<p class="meta">Lecture 1 &middot; 20 blocks &middot; 24 slides in the deck</p>
+<p class="hint">Long lines scroll sideways inside their box.</p>
+<pre class="tree">NETWORKS INTRODUCTION
+        │
+        │ Lecture 1 covers
+        ↓
+GOALS
+        │
+        ├──→ Get familiar with networks
+        ├──→ Understand MOTIVATION (why networks are important)
+        ├──→ Understand DEFINITION (what is a computer network)
+        ├──→ Learn BASIC TERMINOLOGY and COMPONENTS
+        └──→ Focus on the INTERNET as an example network</pre>
+<pre class="tree">MOTIVATION
+        │
+        │ Why are computer networks important?
+        ↓
+DAILY LIFE INTEGRATION
+        │
+        ├──→ Part of our daily lives
+        ├──→ Online lectures
+        ├──→ Smartphones
+        ├──→ Internet of Things (IoT)
+        └──→ ... (evolving applications)
+
+ENGINEER RESPONSIBILITY
+        │
+        │ As a computer science engineer you need to learn
+        ↓
+KNOWLEDGE REQUIREMENTS
+        │
+        ├──→ How networks work
+        ├──→ Their challenges
+        └──→ Contribute to solving their issues</pre>
+<pre class="tree">WHAT IS A COMPUTER NETWORK?
+        │
+        │ Definition
+        ↓
+BASIC NETWORK
+        │
+        │ Network = two or more nodes connected by a link
+        ↓
+NODES
+        │
+        ├──→ PC
+        ├──→ Smartphone
+        ├──→ Switch
+        └──→ Router
+LINKS
+        │
+        ├──→ Cable
+        └──→ Wireless medium</pre>
+<pre class="tree">COMPUTER NETWORK (cont&#x27;d)
+        │
+        │ Extended definition
+        ↓
+INTERCONNECTED NETWORKS
+        │
+        └──→ Network = two or more networks connected by two or more nodes</pre>
+<pre class="tree">WHAT ARE COMPUTER NETWORKS USED FOR?
+        │
+        ├──→ SHARING RESOURCES
+        │       ├──→ Printers
+        │       └──→ Scanners
+        │
+        └──→ TRANSFERRING FILES
+                └──→ jpg, mp3, any data ...</pre>
+<pre class="tree">NETWORK COMPONENTS - DEVICES
+        │
+        │ Devices connected by a network
+        ↓
+HOSTS = END SYSTEMS
+        │
+        ├──→ PC, smartphone, laptop, watches, ...
+        └──→ Running network applications
+
+PACKET SWITCHES
+        │
+        │ forward packets (chunks of data)
+        ↓
+SWITCHES
+        │
+        └──→ Connect computers within a network
+ROUTERS
+        │
+        └──→ Connect multiple networks together</pre>
+<pre class="tree">NETWORK COMPONENTS - LINKS
+        │
+        ├──→ GUIDED MEDIA
+        │       ├──→ Coaxial cable (used e.g. in cable TV)
+        │       ├──→ Fiber optic cables (Internet overseas links)
+        │       └──→ Twisted pair copper wire (Ethernet)
+        │
+        └──→ UNGUIDED MEDIA
+                └──→ Radio spectrum (used e.g. in WiFi and satellite)</pre>
+<pre class="tree">NETWORK COMPONENTS - OPTIONS FOR CONNECTIONS
+        │
+        ├──→ DIRECT CONNECTIVITY
+        │       ├──→ Point-to-Point (PPP)
+        │       └──→ Direct connection between two devices
+        │
+        └──→ MULTIACCESS TOPOLOGY
+                ├──→ Multiple Access
+                ├──→ Multiple sending and receiving nodes
+                ├──→ Connected to the same channel
+                └──→ E.g. LAN in a building</pre>
+<pre class="tree">OPTIONS FOR CONNECTIONS (cont&#x27;d)
+        │
+        └──→ INDIRECT CONNECTIVITY
+                │
+                ├──→ SWITCHED
+                │       └──→ Devices are connected through one or more Switches
+                │
+                └──→ INTERNETWORK
+                        └──→ Collection of individual networks connected by routers</pre>
+<pre class="tree">NETWORK ARCHITECTURES
+        │
+        ├──→ CLIENT-SERVER NETWORKS
+        │       ├──→ One or more central computers (= server) manage shared resources
+        │       └──→ Most common in the Internet
+        │
+        └──→ PEER-TO-PEER (P2P) NETWORKS
+                ├──→ Shared resources are available to all devices
+                ├──→ Each computer acts as both client and server
+                └──→ Most common in home networks</pre>
+<pre class="tree">MAIN NETWORK TYPES
+        │
+        │ Classification based on geographic span
+        ↓
+NETWORK TYPES
+        │
+        ├──→ LOCAL AREA NETWORK (LAN)
+        │       └──→ In a building or across multiple buildings in close proximity (school, business, ...)
+        │
+        ├──→ WIDE AREA NETWORK (WAN)
+        │       └──→ Groups of LANs interconnected over long distances
+        │
+        └──→ OTHER TYPES
+                ├──→ Metropolitan Area Network (MAN)
+                ├──→ Campus Area Network (CAN)
+                └──→ Personal Area Network (PAN)
+
+SIZE ORDER
+        │
+        └──→ WAN &gt; MAN &gt; CAN &gt; LAN &gt; PAN</pre>
+<pre class="tree">A CLOSER LOOK AT NETWORK STRUCTURE
+        │
+        ↓
+NETWORK EDGE
+        │
+        ├──→ HOSTS: clients and servers
+        └──→ Servers often in data centers</pre>
+<pre class="tree">NETWORK EDGE (cont&#x27;d)
+        │
+        │ Hosts send packets of data
+        ↓
+PACKETIZATION
+        │
+        ├──→ Takes application message
+        ├──→ Breaks into smaller chunks, known as PACKETS, of length L bits
+        └──→ Transmits packet into access network at transmission rate R
+
+LINK CAPACITY
+        │
+        ├──→ Link transmission rate R
+        ├──→ aka link capacity
+        └──→ aka link bandwidth
+
+PACKET TRANSMISSION TIME
+        │
+        └──→ time needed to transmit L-bit packet into link = L(bits) / R(bits/sec)</pre>
+<pre class="tree">ACCESS NETWORKS
+        │
+        │ The network that physically connects an end system to the first router
+        ↓
+EXAMPLES
+        │
+        ├──→ Residential access network
+        ├──→ Institutional access network
+        └──→ Mobile access network</pre>
+<pre class="tree">RESIDENTIAL ACCESS NETWORK
+        │
+        ├──→ Wireless access point (54 Mbps)
+        ├──→ Router, firewall, NAT
+        ├──→ Wired Ethernet (1 Gbps)
+        ├──→ Cable or DSL modem
+        └──→ to/from headend or central office
+
+WIDE AREA WIRELESS ACCESS NETWORK
+        │
+        └──→ Connects to Internet</pre>
+<pre class="tree">THE INTERNET
+        │
+        │ What is the Internet?
+        ↓
+NETWORK OF NETWORKS
+        │
+        ├──→ End systems connect into the Internet via an access Internet Service Provider (ISP)
+        └──→ Access ISPs themselves must be connected</pre>
+<pre class="tree">THE INTERNET - SERVICE VIEW
+        │
+        └──→ The Internet is an infrastructure that provides services to applications:
+                ├──→ Web
+                ├──→ VoIP
+                ├──→ Email
+                ├──→ Games
+                ├──→ E-commerce
+                └──→ Social nets, ...</pre>
+<pre class="tree">COMMUNICATION IN THE INTERNET
+        │
+        ├──→ Computers communicate using 0&#x27;s and 1&#x27;s
+        ├──→ The same goes for networks
+        └──→ How are 0&#x27;s and 1&#x27;s transmitted in a network?
+                └──→ That&#x27;s what PROTOCOLS are there for</pre>
+<pre class="tree">WHAT IS A PROTOCOL?
+        │
+        ├──→ HUMAN PROTOCOL
+        │       ├──→ &quot;What&#x27;s the time?&quot;
+        │       ├──→ &quot;I have a question&quot;
+        │       ├──→ Introductions
+        │       ├──→ ... specific messages sent
+        │       └──→ ... specific actions taken on receipt or on other events
+        │
+        └──→ COMPUTER NETWORK PROTOCOL
+                └──→ Machines instead of humans, same idea: format, order, actions
+
+DEFINITION
+        │
+        └──→ &quot;A protocol defines the FORMAT and the ORDER of messages exchanged
+             between two or more communicating entities, as well as the ACTIONS
+             taken on the transmission and/or receipt of a message or other event.&quot;</pre>
+<pre class="tree">READINGS
+        │
+        └──→ &quot;Computer Networking: A Top Down Approach&quot;, Kurose and Ross, 7th ed.
+                └──→ Sections 1.1 and 1.2</pre>
+<nav class="pager">
+<span></span>
+<a class="next" href="lecture-02.html">The Internet &rarr;</a>
+</nav>
+</main>
+</div></body></html>
