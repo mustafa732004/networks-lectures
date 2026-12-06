@@ -79,6 +79,102 @@ AT THE RECEIVER
         │
         └──→ &quot;Computer Networking: A Top Down Approach&quot;, Kurose and Ross, 7th ed.
                 └──→ Section 6.2.1</pre>
+<p class="hint">SPEAKER NOTES from the deck, slide by slide (the text the lecturer wrote under each slide).</p>
+<pre class="tree">SLIDE 6 NOTES - ERROR DETECTION
+        │
+        ├──→ Note:
+        ├──→ The data link layer SDU is the datagram that passed to it from its
+        │     upper layer (the network layer) and it adds headers (frame header) to
+        │     this datagram and all this is the data that has to be protected by
+        │     error checking.
+        ├──→ EDC is additional data which is a redundant data (not the actual data
+        │     the sender wants to send) and it is added in order to be able to
+        │     detect the presence of errors at the receiver side.
+        ├──→ D+EDC=Frame
+        ├──→ Note:
+        ├──→ In Network layer we deal with packets
+        ├──→ IP packets = datagrams
+        ├──→ Note:
+        ├──→ PDU = SDU + header containing control data
+        └──→ Layer n+1 PDU = layer n SDU</pre>
+<pre class="tree">SLIDE 7 NOTES - ERROR DETECTION
+        │
+        ├──→ Destination receives D’ and EDC’ (may differ from D and EDC) as some
+        │     bits may be flipped when moving from the sender to the receiver along
+        │     the bit-error prone link (which is one link only as the data link
+        │     layer is responsible for point to point communication between adjacent
+        │     nodes).
+        ├──→ the destination doesn’t know which data it should receive but it need
+        │     to decide whether the data is correct or not.
+        ├──→ Error detection not 100% reliable!
+        └──→ Protocol at the receiving node may miss some errors</pre>
+<pre class="tree">SLIDE 8 NOTES - PARITY CHECKING
+        │
+        ├──→ The first technique for error detection is called parity checking and
+        │     the very simple one is called the single bit parity (which means we
+        │     add only one additional bit).
+        ├──→ there are two schemes of the single bit parity technique which are
+        │     Even bit parity and odd bit parity (by adding only one redundant bit
+        │     and give it a value either one or zero in order to make the total
+        │     number of ones inside the whole data (the D data bits and the parity
+        │     bit) is even or odd (based on the used scheme)).
+        ├──→ Both detect only odd number of errors
+        ├──→ If the data you have an even number of ones and you are using an even
+        │     parity so the parity bit has to be zero at the sender side but if on
+        │     the way from the sender to the receiver two ones are flipped to two
+        │     zeros, the parity will be still ok (still even as the remaining number
+        │     is still even) so in this case there will be no error that is detected
+        │     at the receiver side.
+        ├──→ Does not indicate location of error
+        └──→ because the number of ones should be even (using the even bit parity)
+              and if we count the number of received ones in the receiving data, we
+              find that it is odd although we are using even parity so something
+              must have went wrong but we do not know which bit exactly is flipped
+              (it might be any bit in the data bits or the parity bit itself) so
+              this is the main problem of the single bit parity.</pre>
+<pre class="tree">SLIDE 9 NOTES - PARITY CHECKING
+        │
+        └──→ In this example, we have d data bits (the data plus the header) and we
+              are using one bit even parity, we must have an error in this received
+              data because we are using even parity, the number of ones in the data
+              bits plus the parity bit has to be even but the number of ones in this
+              example is odd (either the parity bit was flipped or one of the ones
+              in the data was actually a zero or one of the zeros in the data was
+              actually a one).</pre>
+<pre class="tree">SLIDE 10 NOTES - PARITY CHECKING
+        │
+        ├──→ An extension of the single bit parity checking is called Two-
+        │     dimensional bit parity.
+        ├──→ the advantage of Two-dimensional bit parity is that it is able to
+        │     detect and correct single bit error.
+        ├──→ bits in D include the datagram and the header of the data link layer.
+        ├──→ bits in D are divided into rows and columns.
+        ├──→ we will compute a single bit parity (as in the previous example) for
+        │     each row and each column.
+        ├──→ Assume in the above example that we are using an even bit parity.
+        ├──→ we can add additional one bit (it can be used as a parity bit for the
+        │     parity bits row or the parity bits column or for both), so we will
+        │     have in total i+j+1 redundant bits (in the previous example, we had
+        │     one redundant bit only).
+        ├──→ In the above example, we are using an even parity bit scheme.
+        ├──→ assume that we calculate the redundant bit for the bits parity column.
+        ├──→ assume that the second bit in the second row has flipped from one to
+        │     zero, this error can be detected as the corresponding parity bit in
+        │     the second row should have been one but it is received as zero so the
+        │     receiver now knows that there is something wrong with this row (does
+        │     not match the used even bit parity).
+        ├──→ for the second column, the corresponding parity bit should have been
+        │     one as we have only one in this column data so the receiver will
+        │     detect that there is something wrong in this column.
+        └──→ looking at the intersection of both the second column and the second
+              row, we will know that the error is exactly in the second bit in the
+              second row (this how the Two-dimensional bit parity detect and correct
+              error).</pre>
+<pre class="tree">SLIDE 14 NOTES - PARITY CHECKING
+        │
+        └──→ The green are the parity bits of the sender and the receiver will
+              calculate its own parity bits which are in blue (from the point of
+              view of the receiver).</pre>
 <nav class="pager">
 <a class="prev" href="lecture-09.html">&larr; Signal Encoding (2)</a>
 </nav>
