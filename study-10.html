@@ -1,0 +1,194 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study mode</title><link rel="stylesheet" href="style.css">
+<style>
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;position:sticky;top:0;background:#0d1117;padding:8px 0;z-index:5}
+.tools button,.act button{background:#151b24;color:#d8dee7;border:1px solid #222b37;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
+.tools button.on{background:#16211c;color:#7ee0a2;border-color:#2f6b4a}
+.prog{font-size:13px;color:#8b98a9;margin:4px 0 10px}
+details.card{border:1px solid #222b37;border-radius:10px;margin:0 0 12px;background:#10151c}
+details.card.ok{border-left:3px solid #7ee0a2}details.card.no{border-left:3px solid #e6c07b}
+details.card summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;color:#d8dee7}
+details.card summary .num{font-family:ui-monospace,monospace;color:#5b6878;margin-right:8px}
+details.card summary .st{float:right;font-size:12px;color:#7ee0a2}
+details.card.no summary .st{color:#e6c07b}
+details.card pre.tree{margin:0 10px 10px}
+.act{display:flex;gap:8px;padding:0 10px 12px;flex-wrap:wrap}
+.chk{margin:0 10px 10px;padding:10px;background:#0f151d;border:1px dashed #2f6b4a;border-radius:8px;font-size:13px;color:#b9c4d0}.chk button{margin-top:6px;background:#151b24;color:#7ee0a2;border:1px solid #2f6b4a;border-radius:6px;padding:5px 10px}.ans{color:#7ee0a2;font-weight:700}
+.k{color:#7ee0a2;font-weight:600;border-bottom:1px dotted #2f6b4a;cursor:pointer}
+body.test .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;text-shadow:none;user-select:none}
+.card.testing .k:not(.show){color:transparent;background:#26303c;border-radius:4px;border-bottom:0;user-select:none}
+details.note summary{color:#8b98a9;font-weight:400}
+</style></head><body><div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span class="bar-num">STUDY MODE</span></header><main>
+<h1>Data Link Layer (I)</h1><p class="sub">Study mode (sample). Tap a title to open or close. Green words are the key terms. Test me hides them, tap a box to reveal it.</p>
+<div class="tools"><button id="all">Open all</button><button id="none">Close all</button><button id="tm">Test all</button><button id="rs">Reset marks</button></div>
+<div class="prog" id="prog"></div>
+<details class="card" data-i="0"><summary><span class="num">01</span> QUICK RECAP<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Bipolar-<span class="k" tabindex="0">AMI</span>
+        └──→ Pseudoternary</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="1"><summary><span class="num">02</span> THE DATA LINK LAYER<span class="st"></span></summary><pre class="tree">        │
+        └──→ Our goal: understand the principles behind link layer services
+                ├──→ <span class="k" tabindex="0">ERROR DETECTION</span>
+                └──→ <span class="k" tabindex="0">CORRECTION</span></pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="2"><summary><span class="num">03</span> ERROR DETECTION - THE FRAME<span class="st"></span></summary><pre class="tree">        │
+        ├──→ D    = <span class="k" tabindex="0">DATA</span> protected by error checking, includes the frame header
+        ├──→ <span class="k" tabindex="0">EDC</span>  = Error Detection and Correction bits (<span class="k" tabindex="0">REDUNDANCY</span>)
+        └──→ The source sends D and <span class="k" tabindex="0">EDC</span> together in a link-level <span class="k" tabindex="0">FRAME</span></pre><div class="chk"><b>Quick check:</b> D    = _____ protected by error checking, includes the frame header<br><button class="shw">Show answer</button> <span class="ans" hidden>DATA</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="3"><summary><span class="num">04</span> AT THE DESTINATION<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Destination receives D&#x27; and EDC&#x27; (may differ from D and <span class="k" tabindex="0">EDC</span>)
+        ├──→ Destination has to <span class="k" tabindex="0">DETECT</span> errors
+        ├──→ Error detection is NOT 100% <span class="k" tabindex="0">RELIABLE</span>
+        │       └──→ the protocol may miss some errors
+        └──→ <span class="k" tabindex="0">GOAL</span> of an error detection scheme
+                ├──→ keep the probability of <span class="k" tabindex="0">UNDETECTED</span> errors small
+                └──→ usually a <span class="k" tabindex="0">LARGER EDC FIELD</span> yields better detection and correction</pre><div class="chk"><b>Quick check:</b> Destination receives D&#x27; and _____&#x27; (may differ from D and EDC)<br><button class="shw">Show answer</button> <span class="ans" hidden>EDC</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="4"><summary><span class="num">05</span> PARITY CHECKING - SINGLE BIT<span class="st"></span></summary><pre class="tree">        │
+        ├──→ <span class="k" tabindex="0">EVEN</span> parity: add 1 bit so the total number of 1s is <span class="k" tabindex="0">EVEN</span>
+        ├──→ <span class="k" tabindex="0">ODD</span> parity: add 1 bit so the total number of 1s is <span class="k" tabindex="0">ODD</span>
+        ├──→ Both detect only an <span class="k" tabindex="0">ODD NUMBER</span> of errors
+        ├──→ Does NOT indicate the <span class="k" tabindex="0">LOCATION</span> of the error -&gt; no correction
+        └──→ Example: using even parity, does this frame contain errors?
+                └──→ count the 1s: an odd count -&gt; <span class="k" tabindex="0">YES</span>, an error is detected</pre><div class="chk"><b>Quick check:</b> _____ parity: add 1 bit so the total number of 1s is EVEN<br><button class="shw">Show answer</button> <span class="ans" hidden>EVEN</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="5"><summary><span class="num">06</span> PARITY CHECKING - TWO DIMENSIONAL<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Can <span class="k" tabindex="0">DETECT AND CORRECT</span> a single bit error
+        ├──→ Bits in D are divided into i <span class="k" tabindex="0">ROWS</span> and j <span class="k" tabindex="0">COLUMNS</span>
+        └──→ Parity is computed for each <span class="k" tabindex="0">ROW</span> and each <span class="k" tabindex="0">COLUMN</span></pre><div class="chk"><b>Quick check:</b> Can _____ AND CORRECT a single bit error<br><button class="shw">Show answer</button> <span class="ans" hidden>DETECT</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="6"><summary><span class="num">07</span> 2D PARITY - HOW IT WORKS (illustration, even parity)<span class="st"></span></summary><pre class="tree">        │
+        │ <span class="k" tabindex="0">DATA</span>, 2 rows x 4 columns, plus row parity and column parity
+        ↓
+                 c1  c2  c3  c4 | row parity
+        r1        1   1   0   1 |    1
+        r2        0   1   1   0 |    0
+        -----------------------+-------------
+        col par   1   0   1   1 |    1
+
+<span class="k" tabindex="0">HOW THE PARITY BITS ARE COMPUTED</span>
+        │
+        ├──→ r1: 1+1+0+1 = three 1s -&gt; parity 1, to make the count even
+        ├──→ r2: 0+1+1+0 = two 1s   -&gt; parity 0
+        ├──→ c1: 1+0 = one 1        -&gt; parity 1
+        ├──→ c2: 1+1 = two 1s       -&gt; parity 0
+        ├──→ c3: 0+1 = one 1        -&gt; parity 1
+        ├──→ c4: 1+0 = one 1        -&gt; parity 1
+        └──→ bottom-right corner: parity of the row parity bits AND of the column parity bits
+                └──→ both give 1, so the corner is consistent
+
+AT <span class="k" tabindex="0">THE RECEIVER</span>
+        │
+        ├──→ Recalculate the parity bits and compare
+        ├──→ <span class="k" tabindex="0">ROW</span> parity mismatch only         -&gt; error is in that row&#x27;s parity bit
+        ├──→ <span class="k" tabindex="0">COLUMN</span> parity mismatch only      -&gt; error is in that column&#x27;s parity bit
+        └──→ <span class="k" tabindex="0">ONE ROW AND ONE COLUMN</span> mismatch  -&gt; the data bit at their <span class="k" tabindex="0">INTERSECTION</span> is wrong
+                └──→ <span class="k" tabindex="0">FLIP</span> IT to correct it</pre><div class="chk"><b>Quick check:</b> _____, 2 rows x 4 columns, plus row parity and column parity<br><button class="shw">Show answer</button> <span class="ans" hidden>DATA</span></div><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card" data-i="7"><summary><span class="num">08</span> READINGS<span class="st"></span></summary><pre class="tree">        │
+        └──→ &quot;Computer Networking: A Top Down Approach&quot;, Kurose and Ross, 7th ed.
+                └──→ Section 6.2.1</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="8"><summary><span class="num">09</span> SLIDE 6 NOTES - ERROR DETECTION<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Note:
+        ├──→ The data link layer SDU is the datagram that passed to it from its
+        │     upper layer (the network layer) and it adds headers (frame header) to
+        │     this datagram and all this is the data that has to be protected by
+        │     error checking.
+        ├──→ EDC is additional data which is a redundant data (not the actual data
+        │     the sender wants to send) and it is added in order to be able to
+        │     detect the presence of errors at the receiver side.
+        ├──→ D+EDC=Frame
+        ├──→ Note:
+        ├──→ In Network layer we deal with packets
+        ├──→ IP packets = datagrams
+        ├──→ Note:
+        ├──→ PDU = SDU + header containing control data
+        └──→ Layer n+1 PDU = layer n SDU</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="9"><summary><span class="num">10</span> SLIDE 7 NOTES - ERROR DETECTION<span class="st"></span></summary><pre class="tree">        │
+        ├──→ Destination receives D’ and EDC’ (may differ from D and EDC) as some
+        │     bits may be flipped when moving from the sender to the receiver along
+        │     the bit-error prone link (which is one link only as the data link
+        │     layer is responsible for point to point communication between adjacent
+        │     nodes).
+        ├──→ the destination doesn’t know which data it should receive but it need
+        │     to decide whether the data is correct or not.
+        ├──→ Error detection not 100% reliable!
+        └──→ Protocol at the receiving node may miss some errors</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="10"><summary><span class="num">11</span> SLIDE 8 NOTES - PARITY CHECKING<span class="st"></span></summary><pre class="tree">        │
+        ├──→ The first technique for error detection is called parity checking and
+        │     the very simple one is called the single bit parity (which means we
+        │     add only one additional bit).
+        ├──→ there are two schemes of the single bit parity technique which are
+        │     Even bit parity and odd bit parity (by adding only one redundant bit
+        │     and give it a value either one or zero in order to make the total
+        │     number of ones inside the whole data (the D data bits and the parity
+        │     bit) is even or odd (based on the used scheme)).
+        ├──→ Both detect only odd number of errors
+        ├──→ If the data you have an even number of ones and you are using an even
+        │     parity so the parity bit has to be zero at the sender side but if on
+        │     the way from the sender to the receiver two ones are flipped to two
+        │     zeros, the parity will be still ok (still even as the remaining number
+        │     is still even) so in this case there will be no error that is detected
+        │     at the receiver side.
+        ├──→ Does not indicate location of error
+        └──→ because the number of ones should be even (using the even bit parity)
+              and if we count the number of received ones in the receiving data, we
+              find that it is odd although we are using even parity so something
+              must have went wrong but we do not know which bit exactly is flipped
+              (it might be any bit in the data bits or the parity bit itself) so
+              this is the main problem of the single bit parity.</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="11"><summary><span class="num">12</span> SLIDE 9 NOTES - PARITY CHECKING<span class="st"></span></summary><pre class="tree">        │
+        └──→ In this example, we have d data bits (the data plus the header) and we
+              are using one bit even parity, we must have an error in this received
+              data because we are using even parity, the number of ones in the data
+              bits plus the parity bit has to be even but the number of ones in this
+              example is odd (either the parity bit was flipped or one of the ones
+              in the data was actually a zero or one of the zeros in the data was
+              actually a one).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="12"><summary><span class="num">13</span> SLIDE 10 NOTES - PARITY CHECKING<span class="st"></span></summary><pre class="tree">        │
+        ├──→ An extension of the single bit parity checking is called Two-
+        │     dimensional bit parity.
+        ├──→ the advantage of Two-dimensional bit parity is that it is able to
+        │     detect and correct single bit error.
+        ├──→ bits in D include the datagram and the header of the data link layer.
+        ├──→ bits in D are divided into rows and columns.
+        ├──→ we will compute a single bit parity (as in the previous example) for
+        │     each row and each column.
+        ├──→ Assume in the above example that we are using an even bit parity.
+        ├──→ we can add additional one bit (it can be used as a parity bit for the
+        │     parity bits row or the parity bits column or for both), so we will
+        │     have in total i+j+1 redundant bits (in the previous example, we had
+        │     one redundant bit only).
+        ├──→ In the above example, we are using an even parity bit scheme.
+        ├──→ assume that we calculate the redundant bit for the bits parity column.
+        ├──→ assume that the second bit in the second row has flipped from one to
+        │     zero, this error can be detected as the corresponding parity bit in
+        │     the second row should have been one but it is received as zero so the
+        │     receiver now knows that there is something wrong with this row (does
+        │     not match the used even bit parity).
+        ├──→ for the second column, the corresponding parity bit should have been
+        │     one as we have only one in this column data so the receiver will
+        │     detect that there is something wrong in this column.
+        └──→ looking at the intersection of both the second column and the second
+              row, we will know that the error is exactly in the second bit in the
+              second row (this how the Two-dimensional bit parity detect and correct
+              error).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+<details class="card note" data-i="13"><summary><span class="num">14</span> SLIDE 14 NOTES - PARITY CHECKING<span class="st"></span></summary><pre class="tree">        │
+        └──→ The green are the parity bits of the sender and the receiver will
+              calculate its own parity bits which are in blue (from the point of
+              view of the receiver).</pre><div class="act"><button class="rec">Test me</button><button class="got">I got it</button><button class="rev">Review later</button></div></details>
+</main></div>
+<script>
+var KEY='netstudy.v1.l10',st=JSON.parse(localStorage.getItem(KEY)||'{}');
+var cs=[].slice.call(document.querySelectorAll('details.card'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st))}
+function paint(){var ok=0,no=0;cs.forEach(function(c){var v=st[c.dataset.i];c.classList.toggle('ok',v==='ok');c.classList.toggle('no',v==='no');c.querySelector('.st').textContent=v==='ok'?'got it':(v==='no'?'review':'');if(v==='ok')ok++;if(v==='no')no++});
+document.getElementById('prog').textContent='Got it: '+ok+' / '+cs.length+'   Review: '+no}
+cs.forEach(function(c){
+ c.querySelector('.rec').onclick=function(e){e.preventDefault();c.open=true;c.classList.toggle('testing');[].forEach.call(c.querySelectorAll('.k'),function(k){k.classList.remove('show')})};
+ c.querySelector('.got').onclick=function(){st[c.dataset.i]='ok';save();paint()};
+ c.querySelector('.rev').onclick=function(){st[c.dataset.i]='no';save();paint()};
+ [].forEach.call(c.querySelectorAll('.k'),function(k){k.onclick=function(){k.classList.toggle('show')}});
+});
+document.getElementById('all').onclick=function(){cs.forEach(function(c){c.open=true})};
+document.getElementById('none').onclick=function(){cs.forEach(function(c){c.open=false})};
+document.getElementById('tm').onclick=function(){var b=document.getElementById('tm');document.body.classList.toggle('test');b.classList.toggle('on');b.textContent=document.body.classList.contains('test')?'Show all terms':'Test all';[].forEach.call(document.querySelectorAll('.k'),function(k){k.classList.remove('show')});};
+document.getElementById('rs').onclick=function(){st={};save();paint()};
+[].forEach.call(document.querySelectorAll('.shw'),function(b){b.onclick=function(){var a=b.parentNode.querySelector('.ans');a.hidden=!a.hidden}});
+paint();
+</script><script src="nav.js" data-cur="8"></script></body></html>
