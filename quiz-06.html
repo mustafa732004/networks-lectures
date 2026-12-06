@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Performance Metrics - Questions</title>
+<style>
+:root{--bg:#0d1117;--panel:#151b24;--line:#222b37;--fg:#d8dee7;--dim:#8b98a9;--faint:#5b6878;--accent:#7ee0a2;--bad:#ef7d7d;--warn:#e6c07b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+#navtoggle{position:fixed;top:10px;left:10px;z-index:40;display:none;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:16px}
+aside{position:fixed;top:0;left:0;bottom:0;width:250px;overflow-y:auto;background:#0b0f15;border-right:1px solid var(--line);padding:18px 14px 40px}
+aside .brand{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 4px}
+aside .brand b{display:block;color:var(--fg);font-size:13px;letter-spacing:.06em;margin-top:3px}
+aside .grp{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#3f4a57;margin:20px 0 8px}
+aside a.item{display:flex;gap:8px;align-items:baseline;padding:7px 6px;border-radius:7px;text-decoration:none;font-size:13px;color:var(--dim)}
+aside a.item:hover{background:#131a23;color:var(--fg)}
+aside a.item.on{background:#16211c;color:var(--accent)}
+aside a.item .n{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#46525f;min-width:16px}
+aside .row{display:flex;align-items:center;gap:6px}
+aside .row a.item{flex:1;min-width:0}
+aside a.q{font-size:10px;letter-spacing:.08em;border:1px solid var(--line);border-radius:5px;padding:2px 6px;color:#6f7d8d;text-decoration:none}
+aside a.q:hover{color:var(--fg);border-color:#33414f}
+aside a.q.on{color:var(--accent);border-color:#2f6b4a}
+main{margin-left:250px;padding:0 20px 80px;max-width:900px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line)}
+.bar a{color:var(--accent);text-decoration:none}
+h1{font-size:27px;line-height:1.15;margin:28px 0 6px;font-weight:650}
+.sub{color:var(--dim);margin:0 0 18px;font-size:15px}
+.scorebar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--dim)}
+.pill b{color:var(--fg)}
+.pill.ok b{color:var(--accent)} .pill.no b{color:var(--bad)}
+.idea{margin:0 0 30px}
+.idea h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0c2;margin:0 0 4px;font-weight:600}
+.idea h2 span{color:#3f4a57}
+.qcard{background:var(--panel);border:1px solid var(--line);border-left:2px solid #2b3a33;border-radius:9px;padding:14px 16px;margin:0 0 10px}
+.qcard.right{border-left-color:var(--accent)}
+.qcard.wrong{border-left-color:var(--bad)}
+.qtag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#55616f;margin:0 0 6px}
+.qtext{font-size:15px;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:7px}
+button.opt,button.tf{text-align:left;background:#101720;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:9px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+button.opt:hover,button.tf:hover{border-color:#33414f}
+button.opt.sel.right,button.tf.sel.right{border-color:var(--accent);background:#14211a}
+button.opt.sel.wrong,button.tf.sel.wrong{border-color:var(--bad);background:#241618}
+button.opt:disabled,button.tf:disabled{cursor:default;opacity:.9}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+input.fill{flex:1;min-width:180px;background:#101720;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:9px 12px;font-size:14px;font-family:inherit}
+textarea{width:100%;min-height:70px;background:#101720;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:10px 12px;font-size:14px;font-family:inherit;resize:vertical}
+button.go{background:#1b2733;color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:9px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+button.go:hover{border-color:#3a4a5a}
+button.go.ghost{background:transparent;color:var(--dim)}
+.fb{margin-top:11px;font-size:13px;display:none}
+.fb.show{display:block}
+.fb .tag{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.fb.right .tag{color:var(--accent)} .fb.wrong .tag{color:var(--bad)}
+.fb .why{color:var(--dim);margin-top:5px}
+.model{background:#101720;border:1px dashed #2c3a48;border-radius:7px;padding:10px 12px;margin-top:10px;font-size:13.5px;color:#c3cedb;display:none}
+.model.show{display:block}
+.selfgrade{display:flex;gap:8px;margin-top:10px;display:none}
+.selfgrade.show{display:flex}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:34px}
+.summary h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0c2;margin:0 0 12px}
+.sumgrid{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.sumrow{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px solid #1a222c}
+.sumrow .s{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.sumrow .s.ok{color:var(--accent)} .sumrow .s.no{color:var(--bad)} .sumrow .s.none{color:#46525f}
+.review{font-size:13.5px;color:var(--warn);margin:12px 0 0}
+.review ul{margin:6px 0 0;padding-left:18px;color:var(--dim)}
+.foot{color:#4e5a68;font-size:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:820px){
+  #navtoggle{display:block}
+  aside{transform:translateX(-100%);transition:transform .2s;z-index:30;width:82vw;max-width:300px}
+  aside.open{transform:none;box-shadow:0 0 40px #000}
+  main{margin-left:0;padding:0 14px 70px}
+  h1{font-size:23px;margin-top:22px}
+  .bar{padding:14px 0 14px 54px;border-top:none}
+}
+</style>
+</head>
+<body>
+<button id="navtoggle" aria-label="Menu">&#9776;</button>
+<aside id="nav"></aside>
+<main>
+  <header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span id="barRight">LECTURE 6 · QUESTIONS</span></header>
+  <h1>Network Performance Metrics</h1>
+  <p class="sub">Four questions per idea: multiple choice, true or false, fill in the blank, and essay. Answer first, then reveal.</p>
+  <div class="scorebar" id="scorebar"></div>
+  <div id="quiz"></div>
+  <section class="summary" id="summary"></section>
+  <p class="foot">Questions are built only from the Network Performance Metrics deck. Scores are saved in this browser.</p>
+</main>
+<script>
+var CUR=5;
+var LEC=[
+ {n:'01',t:'Networks Introduction',f:'lecture-01.html',q:'quiz-01.html'},
+ {n:'02',t:'The Internet',f:'lecture-02.html',q:'quiz-02.html'},
+ {n:'03',t:'Switching',f:'lecture-03.html',q:'quiz-03.html'},
+ {n:'04',t:'Layered Network Architecture',f:'lecture-04.html',q:'quiz-04.html'},
+ {n:'05',t:'TCP/IP Network Architecture',f:'lecture-05.html',q:'quiz-05.html'},
+ {n:'06',t:'Network Performance Metrics',f:'lecture-06.html',q:'quiz-06.html'},
+ {n:'08',t:'Signal Encoding',f:'lecture-08.html',q:'quiz-08.html'},
+ {n:'09',t:'Signal Encoding (2)',f:'lecture-09.html',q:'quiz-09.html'},
+ {n:'09',t:'Data Link Layer (I)',f:'lecture-10.html',q:'quiz-10.html'}
+];
+var IDEAS=[{"id":"i1","title":"FOUR SOURCES OF PACKET DELAY","qs":[{"type":"mcq","q":"Which of these is NOT one of the four sources of packet delay?","o":["Nodal processing","Queuing","Propagation","Encoding"],"a":3,"why":"The four are processing, queuing, transmission and propagation."},{"type":"tf","q":"Total nodal delay is the sum of the four delays.","a":true,"why":"d(total) = d(proc) + d(queue) + d(trans) + d(prop)."},{"type":"fill","q":"d(trans) = L / __________.","a":["r"],"why":"Transmission delay is packet length over link rate."},{"type":"essay","q":"Name the four sources of packet delay and say what each depends on.","model":"Nodal processing (checking bit errors and determining the output link), queuing (time waiting for transmission, which depends on the congestion level of the router), transmission (L/R: packet length over link rate) and propagation (d/s: link length over propagation speed). The total is their sum."}]},{"id":"i2","title":"PROCESSING AND QUEUING","qs":[{"type":"mcq","q":"What two things happen during nodal processing?","o":["Check bit errors and determine the output link","Encode bits and modulate","Queue and drop","Route and forward"],"a":0,"why":"Nodal processing: check bit errors, determine output link."},{"type":"tf","q":"Queuing delay depends on the congestion level of the router.","a":true,"why":"Queuing delay is the time waiting for transmission and depends on the congestion level."},{"type":"fill","q":"Queuing delay is the time waiting for __________.","a":["transmission"],"why":"Time waiting for transmission."},{"type":"essay","q":"Why is queuing delay harder to describe than the other delays?","model":"It is the most complicated delay: it can vary from packet to packet and is not constant, it is affected by the rate and pattern of packet arrival and by the link transmission rate, so statistical measures (average, variance, probability above a threshold) are used to characterize it. Nodal processing is essentially fixed, and transmission and propagation follow simple formulas."}]},{"id":"i3","title":"TRANSMISSION AND PROPAGATION","qs":[{"type":"mcq","q":"A 1 Kbit packet on a 14 Kbps channel takes about:","o":["71.4 ms","14 ms","1 ms","140 ms"],"a":0,"why":"1 Kbit / 14 Kbps = 0.0714 s = 71.4 ms."},{"type":"tf","q":"4000 km at 2 * 10^5 km/s gives a one-way propagation delay of 20 ms.","a":true,"why":"4000 / 200000 = 0.02 s = 20 ms."},{"type":"fill","q":"d(prop) = d / __________, where s is the propagation speed.","a":["s"],"why":"Propagation delay is distance over speed."},{"type":"essay","q":"Distinguish transmission delay from propagation delay with the two formulas.","model":"Transmission delay is the time to push the bits onto the link: d(trans) = L/R, where L is packet length in bits and R is the link rate. Propagation delay is the time for the signal to travel the link: d(prop) = d/s, where d is the link length and s the propagation speed. A long packet on a fast link can have a large transmission delay and a tiny propagation delay, or the reverse."}]},{"id":"i4","title":"QUEUING AND STATISTICS","qs":[{"type":"mcq","q":"Which is NOT a statistical measure of queuing delay mentioned?","o":["Average queuing delay","Variance of queuing delay","Pr(delay > threshold)","Peak signal-to-noise ratio"],"a":3,"why":"The three statistical measures are average, variance and probability above a threshold."},{"type":"tf","q":"Queuing delay is constant for every packet.","a":false,"why":"It can vary from packet to packet; it is not constant."},{"type":"fill","q":"Queuing delay is affected by the rate of packet arrival and by the link __________ rate.","a":["transmission"],"why":"It is affected by the arrival rate and the link transmission rate."},{"type":"essay","q":"Why are statistical measures used for queuing delay?","model":"Because queuing delay is not constant: it varies from packet to packet and depends on the arrival rate and pattern and on the link transmission rate. So it is characterized statistically, with the average queuing delay, the variance of queuing delay, and the probability that the delay exceeds a threshold."}]},{"id":"i5","title":"TRAFFIC INTENSITY","qs":[{"type":"mcq","q":"What is traffic intensity?","o":["R / (L*a)","L*a / R","L / R","a / L"],"a":1,"why":"Traffic intensity = La/R, the average bit arrival rate over the transmission rate."},{"type":"tf","q":"If La/R is greater than 1, the average delay becomes infinite.","a":true,"why":"More work arrives than can be serviced, so average delay is infinite."},{"type":"fill","q":"The average bit arrival rate is L * __________ bits per second.","a":["a"],"why":"a is the average packet arrival rate, so L*a bits per second."},{"type":"essay","q":"Explain what traffic intensity tells you as it approaches and passes 1.","model":"Traffic intensity is La/R, where a is the average packet arrival rate, L the packet length and R the link rate. As La/R approaches 0 the average queuing delay is small; as it approaches 1 the delay becomes large; above 1 more work arrives than can be serviced, so the average delay is infinite."}]},{"id":"i6","title":"ARRIVAL PATTERNS","qs":[{"type":"mcq","q":"One packet arriving every L/R seconds gives what queuing delay?","o":["L/R","(N-1) * L/R","Zero","Infinite"],"a":2,"why":"Pattern 1: one packet every L/R seconds means no queuing delay."},{"type":"tf","q":"When N packets arrive at once, the Nth packet waits (N-1) * (L/R).","a":true,"why":"Each packet ahead adds one transmission time."},{"type":"fill","q":"For N packets arriving simultaneously, the average delay is (N-1)/2 * (__________).","a":["l/r"],"why":"The sum 0 + L/R + ... + (N-1)L/R divided by N gives (N-1)/2 * L/R."},{"type":"essay","q":"Compare the two theoretical arrival patterns.","model":"Pattern 1: one packet every L/R seconds with packet length L and rate R, so there is no queuing delay. Pattern 2: N packets arrive simultaneously every (L/R)*N seconds; the second packet waits L/R, the Nth waits (N-1)(L/R), and the average delay is (N-1)/2 * (L/R). Real traffic is random, often modelled as a Poisson process with exponential interarrival times."}]},{"id":"i7","title":"REAL TRAFFIC AND PACKET LOSS","qs":[{"type":"mcq","q":"What happens to a packet that arrives at a full queue?","o":["It is buffered in a second queue","It is dropped (lost)","It is delayed until space frees","It is duplicated"],"a":1,"why":"The queue has finite capacity, so a packet arriving at a full queue is dropped."},{"type":"tf","q":"A lost packet may be retransmitted by the previous node, by the source, or not at all.","a":true,"why":"That is exactly what the slide says."},{"type":"fill","q":"Real packet arrival is often modelled as a __________ process with exponential interarrival times.","a":["poisson"],"why":"Poisson process with exponential interarrival times."},{"type":"essay","q":"Explain how packet loss happens and what can be done about a lost packet.","model":"The queue (buffer) before a link has finite capacity, so a packet arriving at a full queue is dropped. A lost packet may be retransmitted by the previous node, by the source end system, or not at all. Real arrivals are random, for example a Poisson process with exponential interarrival times, so loss is a statistical event."}]},{"id":"i8","title":"THROUGHPUT AND THE BOTTLENECK","qs":[{"type":"mcq","q":"Average throughput for a file of F bits taking T seconds is:","o":["F * T","F / T","T / F","F - T"],"a":1,"why":"Average throughput = F/T bits per second."},{"type":"tf","q":"With N links, throughput is the minimum of their rates.","a":true,"why":"Throughput = min{R1, ..., RN}: the bottleneck link constrains it."},{"type":"fill","q":"The link on the end-to-end path that constrains throughput is called the __________ link.","a":["bottleneck"],"why":"Bottleneck link."},{"type":"essay","q":"Define instantaneous and average throughput and explain the bottleneck.","model":"Throughput is the rate at which the destination host is receiving a file. Instantaneous throughput is the rate at a given point in time; average throughput for a file of F bits taking T seconds is F/T bps. The bottleneck is the link on the end-to-end path that constrains throughput, so with N links the throughput is min{R1, ..., RN}."}]},{"id":"i9","title":"THROUGHPUT SCENARIOS","qs":[{"type":"mcq","q":"10 downloads share a core link of 5 Mbps, with Rs = 2 Mbps and Rc = 1 Mbps. Throughput is:","o":["1 Mbps","0.5 Mbps","2 Mbps","5 Mbps"],"a":1,"why":"min{Rs, Rc, R/10} = min{2, 1, 0.5} = 0.5 Mbps."},{"type":"tf","q":"When the core rates are much higher than Rs and Rc, the access network constrains throughput.","a":true,"why":"Constraints typically come from the access network, so throughput = min{Rs, Rc}."},{"type":"fill","q":"In scenario 1, with no other traffic, throughput = min{Rs, __________}.","a":["rc"],"why":"min{Rs, Rc}."},{"type":"essay","q":"Explain the 10-download scenario and why the shared link matters.","model":"Ten downloads share one core link of rate R. If R is much larger than Rs and Rc the throughput is still min{Rs, Rc}, because the access links constrain it. But if the common link is equally divided among all downloads, each gets R/10, so throughput becomes min{Rs, Rc, R/10}. With Rs = 2 Mbps, Rc = 1 Mbps and R = 5 Mbps that is min{2, 1, 0.5} = 0.5 Mbps."}]},{"id":"i10","title":"PRACTICE QUESTION","qs":[{"type":"mcq","q":"A 30 Mbit file over a 10 Mbps link with 10,000 km at 2*10^8 m/s: total delay?","o":["3.00 s","3.05 s","3.5 s","0.05 s"],"a":1,"why":"L/R = 3 s plus dist/speed = 0.05 s gives 3.05 s."},{"type":"tf","q":"In that example the source has transmitted 0.5 Mbit by the time the first bit arrives.","a":true,"why":"In 0.05 s at 10 Mbps the source sends 0.5 Mbit."},{"type":"fill","q":"D(total) = d(proc) + d(queue) + d(trans) + __________.","a":["d(prop)","dprop"],"why":"The four delays sum to the total."},{"type":"essay","q":"Solve the practice question and explain the second part.","model":"L = 30 Mbit, R = 10 Mbps, s = 2*10^8 m/s, distance = 10,000 km, queuing and processing negligible. D(total) = L/R + dist/speed = 3 s + 0.05 s = 3.05 s. In the 0.05 s of propagation delay the source keeps transmitting at 10 Mbps, so 0.5 Mbit has already been sent by the time the first bit reaches the destination."}]}];
+var KEY='netquiz.v1', LECKEY='lec06';
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'{}');return d[LECKEY]||{}}catch(e){return{}}}
+function save(st){var d={};try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}d[LECKEY]=st;localStorage.setItem(KEY,JSON.stringify(d))}
+var state=load();
+function norm(s){return (s||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff ]/g,' ').replace(/\s+/g,' ').trim()}
+function setRes(i,q,r){state[i]=state[i]||[null,null,null,null];state[i][q]=r;save(state);renderScore()}
+function buildNav(){
+  var h='<p class="brand">COMPUTER NETWORKS<b>LECTURE NOTES</b></p>';
+  h+='<a class="item" href="index.html"><span class="n">&#8962;</span> Home</a>';
+  h+='<p class="grp">Lectures</p>';
+  LEC.forEach(function(l,idx){
+    var on=(idx===CUR);
+    h+='<div class="row"><a class="item '+(on?'on':'')+'" href="'+l.f+'"><span class="n">'+l.n+'</span><span>'+l.t+'</span></a><a class="q'+(on?' on':'')+'" href="'+l.q+'">Q</a></div>';
+  });
+  h+='<p class="grp">Performance</p><a class="item" href="summary.html"><span class="n">&#9679;</span> All lectures</a>';
+  document.getElementById('nav').innerHTML=h;
+}
+function buildQuiz(){
+  var h='';
+  IDEAS.forEach(function(idea,ii){
+    h+='<section class="idea" data-idea="'+ii+'"><h2><span>'+(ii+1<10?'0':'')+(ii+1)+'</span> '+idea.title+'</h2>';
+    idea.qs.forEach(function(q,qi){
+      h+='<div class="qcard" id="c-'+ii+'-'+qi+'"><p class="qtag">Q'+(qi+1)+' &middot; '+({mcq:'Multiple choice',tf:'True or false',fill:'Fill in the blank',essay:'Essay'})[q.type]+'</p><p class="qtext">'+q.q+'</p>';
+      if(q.type==='mcq'){
+        h+='<div class="opts">';
+        q.o.forEach(function(o,oi){h+='<button class="opt" data-i="'+ii+'" data-q="'+qi+'" data-o="'+oi+'">'+String.fromCharCode(65+oi)+'. '+o+'</button>'});
+        h+='</div>';
+      }else if(q.type==='tf'){
+        h+='<div class="opts"><button class="tf" data-i="'+ii+'" data-q="'+qi+'" data-o="1">True</button><button class="tf" data-i="'+ii+'" data-q="'+qi+'" data-o="0">False</button></div>';
+      }else if(q.type==='fill'){
+        h+='<div class="fillrow"><input class="fill" id="f-'+ii+'-'+qi+'" placeholder="type your answer"><button class="go" data-check="'+ii+'-'+qi+'">Check</button></div>';
+      }else{
+        h+='<textarea id="e-'+ii+'-'+qi+'" placeholder="write your answer"></textarea><div class="fillrow" style="margin-top:9px"><button class="go" data-reveal="'+ii+'-'+qi+'">Reveal model answer</button></div>';
+        h+='<div class="model" id="m-'+ii+'-'+qi+'">'+q.model+'</div>';
+        h+='<div class="selfgrade" id="g-'+ii+'-'+qi+'"><button class="go" data-self="'+ii+'-'+qi+'" data-r="right">I got it</button><button class="go ghost" data-self="'+ii+'-'+qi+'" data-r="wrong">I missed it</button></div>';
+      }
+      h+='<div class="fb" id="fb-'+ii+'-'+qi+'"></div></div>';
+    });
+    h+='</section>';
+  });
+  document.getElementById('quiz').innerHTML=h;
+}
+function showFb(ii,qi,right,why,correctText){
+  var fb=document.getElementById('fb-'+ii+'-'+qi);var c=document.getElementById('c-'+ii+'-'+qi);
+  c.classList.remove('right','wrong');c.classList.add(right?'right':'wrong');
+  fb.className='fb show '+(right?'right':'wrong');
+  fb.innerHTML='<span class="tag">'+(right?'Correct':'Not quite')+'</span>'+(correctText?' &middot; '+correctText:'')+'<div class="why">'+why+'</div>';
+}
+function renderScore(){
+  var right=0,wrong=0,ans=0;
+  IDEAS.forEach(function(idea,ii){(state[ii]||[]).forEach(function(r){if(r){ans++;if(r==='right')right++;else wrong++}})});
+  var total=IDEAS.reduce(function(a,b){return a+b.qs.length},0);
+  document.getElementById('scorebar').innerHTML=
+   '<span class="pill">Answered <b>'+ans+'</b> / '+total+'</span>'+
+   '<span class="pill ok">Right <b>'+right+'</b></span>'+
+   '<span class="pill no">Wrong <b>'+wrong+'</b></span>';
+  renderSummary(right,wrong,ans,total);
+}
+function renderSummary(right,wrong,ans,total){
+  var h='<h2>Performance summary &middot; lecture 1</h2>';
+  h+='<div class="sumgrid"><span class="pill ok">Right <b>'+right+'</b></span><span class="pill no">Wrong <b>'+wrong+'</b></span><span class="pill">Answered <b>'+ans+'</b> / '+total+'</span><span class="pill">Score <b>'+(ans?Math.round(100*right/ans):0)+'%</b></span></div>';
+  var review=[];
+  IDEAS.forEach(function(idea,ii){
+    var arr=state[ii]||[],r=0,w=0;
+    arr.forEach(function(x){if(x==='right')r++;if(x==='wrong')w++});
+    var st=w?'no':(r===idea.qs.length?'ok':'none');
+    h+='<div class="sumrow"><span>'+idea.title+'</span><span class="s '+st+'">'+(w?w+' to review':(r===idea.qs.length?'clear':'not finished'))+'</span></div>';
+    if(w)review.push(idea.title);
+  });
+  if(review.length){h+='<p class="review">Ideas to review:<ul>'+review.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></p>';}
+  h+='<p style="margin:16px 0 0"><button class="go ghost" id="reset">Reset this lecture</button></p>';
+  document.getElementById('summary').innerHTML=h;
+  var rb=document.getElementById('reset');
+  if(rb)rb.onclick=function(){state={};save(state);location.reload()};
+}
+function restoreAnswered(){
+  IDEAS.forEach(function(idea,ii){
+    idea.qs.forEach(function(q,qi){
+      var r=(state[ii]||[])[qi]; if(!r) return;
+      var card=document.getElementById('c-'+ii+'-'+qi);
+      if(q.type==='mcq'||q.type==='tf'){
+        Array.prototype.forEach.call(card.querySelectorAll('button.opt,button.tf'),function(b){
+          b.disabled=true;
+          var bo=+b.getAttribute('data-o');
+          var bc=(q.type==='mcq')?bo===q.a:((bo===1)===q.a);
+          if(bc)b.classList.add('sel','right');
+        });
+        var ct=(q.type==='mcq')?('Answer: '+String.fromCharCode(65+q.a)+'. '+q.o[q.a]):('Answer: '+(q.a?'True':'False'));
+        showFb(ii,qi,r==='right',q.why,ct);
+      } else if(q.type==='fill'){
+        showFb(ii,qi,r==='right',q.why,'Answer: '+q.a[0]);
+      } else {
+        document.getElementById('m-'+ii+'-'+qi).classList.add('show');
+        document.getElementById('g-'+ii+'-'+qi).classList.add('show');
+        showFb(ii,qi,r==='right',q.why,'');
+      }
+    });
+  });
+}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.id==='navtoggle'){document.getElementById('nav').classList.toggle('open');return}
+  if(t.classList.contains('opt')||t.classList.contains('tf')){
+    var ii=+t.getAttribute('data-i'),qi=+t.getAttribute('data-q'),oi=+t.getAttribute('data-o');
+    var q=IDEAS[ii].qs[qi];
+    var right=(q.type==='mcq')?oi===q.a:((oi===1)===q.a);
+    var card=document.getElementById('c-'+ii+'-'+qi);
+    Array.prototype.forEach.call(card.querySelectorAll('button.opt,button.tf'),function(b){
+      b.disabled=true;
+      var bo=+b.getAttribute('data-o');
+      var bc=(q.type==='mcq')?bo===q.a:((bo===1)===q.a);
+      if(bc)b.classList.add('sel','right');
+    });
+    if(!right)t.classList.add('sel','wrong');
+    var correctText=(q.type==='mcq')?('Answer: '+String.fromCharCode(65+q.a)+'. '+q.o[q.a]):('Answer: '+(q.a?'True':'False'));
+    showFb(ii,qi,right,q.why,correctText);
+    setRes(ii,qi,right?'right':'wrong');
+  }
+  if(t.hasAttribute&&t.hasAttribute('data-check')){
+    var p=t.getAttribute('data-check').split('-'),ii=+p[0],qi=+p[1];
+    var q=IDEAS[ii].qs[qi];var v=norm(document.getElementById('f-'+ii+'-'+qi).value);
+    var ok=q.a.some(function(a){return norm(a)===v})&&v.length>0;
+    showFb(ii,qi,ok,q.why,'Answer: '+q.a[0]);
+    setRes(ii,qi,ok?'right':'wrong');
+  }
+  if(t.hasAttribute&&t.hasAttribute('data-reveal')){
+    var p=t.getAttribute('data-reveal').split('-');
+    document.getElementById('m-'+p[0]+'-'+p[1]).classList.add('show');
+    document.getElementById('g-'+p[0]+'-'+p[1]).classList.add('show');
+  }
+  if(t.hasAttribute&&t.hasAttribute('data-self')){
+    var p=t.getAttribute('data-self').split('-');var r=t.getAttribute('data-r');
+    var q=IDEAS[+p[0]].qs[+p[1]];
+    showFb(+p[0],+p[1],r==='right',q.why,'');
+    setRes(+p[0],+p[1],r);
+  }
+});
+buildNav();buildQuiz();renderScore();restoreAnswered();
+</script>
+</body></html>
