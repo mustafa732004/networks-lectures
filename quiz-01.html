@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 1 - Questions</title>
+<title>Networks Introduction - Questions</title>
 <style>
 :root{--bg:#0d1117;--panel:#151b24;--line:#222b37;--fg:#d8dee7;--dim:#8b98a9;--faint:#5b6878;--accent:#7ee0a2;--bad:#ef7d7d;--warn:#e6c07b}
 *{box-sizing:border-box}
@@ -18,8 +18,11 @@ aside a.item{display:flex;gap:8px;align-items:baseline;padding:7px 6px;border-ra
 aside a.item:hover{background:#131a23;color:var(--fg)}
 aside a.item.on{background:#16211c;color:var(--accent)}
 aside a.item .n{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#46525f;min-width:16px}
-aside a.item .q{margin-left:auto;font-size:10px;letter-spacing:.08em;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#6f7d8d}
-aside a.item.on .q{color:var(--accent);border-color:#2f6b4a}
+aside .row{display:flex;align-items:center;gap:6px}
+aside .row a.item{flex:1;min-width:0}
+aside a.q{font-size:10px;letter-spacing:.08em;border:1px solid var(--line);border-radius:5px;padding:2px 6px;color:#6f7d8d;text-decoration:none}
+aside a.q:hover{color:var(--fg);border-color:#33414f}
+aside a.q.on{color:var(--accent);border-color:#2f6b4a}
 main{margin-left:250px;padding:0 20px 80px;max-width:900px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line)}
 .bar a{color:var(--accent);text-decoration:none}
@@ -81,15 +84,16 @@ button.go.ghost{background:transparent;color:var(--dim)}
 <button id="navtoggle" aria-label="Menu">&#9776;</button>
 <aside id="nav"></aside>
 <main>
-  <header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span id="barRight">LECTURE 1 &middot; QUESTIONS</span></header>
+  <header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span id="barRight">LECTURE 1 · QUESTIONS</span></header>
   <h1>Networks Introduction</h1>
   <p class="sub">Four questions per idea: multiple choice, true or false, fill in the blank, and essay. Answer first, then reveal.</p>
   <div class="scorebar" id="scorebar"></div>
   <div id="quiz"></div>
   <section class="summary" id="summary"></section>
-  <p class="foot">Questions are built only from Lecture 1 of the deck. Scores are saved in this browser.</p>
+  <p class="foot">Questions are built only from the Networks Introduction deck. Scores are saved in this browser.</p>
 </main>
 <script>
+var CUR=0;
 var LEC=[
  {n:'01',t:'Networks Introduction',f:'lecture-01.html',q:'quiz-01.html'},
  {n:'02',t:'The Internet',f:'lecture-02.html',q:'quiz-02.html'},
@@ -101,68 +105,7 @@ var LEC=[
  {n:'09',t:'Signal Encoding (2)',f:'lecture-09.html',q:'quiz-09.html'},
  {n:'09',t:'Data Link Layer (I)',f:'lecture-10.html',q:'quiz-10.html'}
 ];
-var IDEAS=[
-{id:'i1',title:'GOALS AND MOTIVATION',qs:[
- {type:'mcq',q:'Which of these is one of the goals of Lecture 1?',o:['Learn to configure routers','Understand what a computer network is','Write network applications','Design a new protocol'],a:1,why:'The goals are: get familiar with networks, motivation, definition, basic terminology and components, and focus on the Internet as an example.'},
- {type:'tf',q:'The lecture uses the Internet as an example of a computer network.',a:true,why:'That is the last goal: focus on the INTERNET as an example network.'},
- {type:'fill',q:'As a computer science engineer you need to learn how networks work, their __________, and contribute to solving their issues.',a:['challenges','challenge'],why:'The slide says: how networks work, their challenges, and hopefully contribute to solving some of their issues.'},
- {type:'essay',q:'Why does the lecture say a computer science engineer must learn about networks?',model:'Because networks are part of daily life (online lectures, smartphones, IoT, and evolving applications). As an engineer you need to know how they work, what their challenges are, and contribute to solving their issues.'}
-]},
-{id:'i2',title:'WHAT IS A COMPUTER NETWORK',qs:[
- {type:'mcq',q:'How is a network defined in the lecture?',o:['Two or more links connected by a node','Two or more nodes connected by a link','A set of applications running on one host','A router with several cables'],a:1,why:'Network = two or more nodes connected by a link.'},
- {type:'tf',q:'A node can be a PC, a smartphone, a switch or a router.',a:true,why:'The slide lists PC, smartphone, switch and router as nodes.'},
- {type:'fill',q:'Network = two or more __________ connected by a link.',a:['nodes','node'],why:'The definition is built on nodes and links.'},
- {type:'essay',q:'Give the extended definition of a computer network, with one example of a node and one of a link.',model:'A network is two or more networks connected by two or more nodes. A node can be a PC, smartphone, switch or router; a link can be a cable or a wireless medium.'}
-]},
-{id:'i3',title:'WHAT NETWORKS ARE USED FOR',qs:[
- {type:'mcq',q:'Which two uses of computer networks does the lecture give?',o:['Routing and forwarding','Sharing resources and transferring files','Encoding and modulation','Billing and monitoring'],a:1,why:'The slide gives sharing resources (printers, scanners) and transferring files (jpg, mp3, any data).'},
- {type:'tf',q:'Printers and scanners are examples of shared resources.',a:true,why:'They are the two examples under SHARING RESOURCES.'},
- {type:'fill',q:'Transferring files: jpg, mp3, __________ data ...',a:['any'],why:'The slide says jpg, mp3, any data.'},
- {type:'essay',q:'Name the two main uses of computer networks and give one example of each.',model:'Sharing resources (printers, scanners) and transferring files (jpg, mp3, any data).'}
-]},
-{id:'i4',title:'NETWORK COMPONENTS - DEVICES',qs:[
- {type:'mcq',q:'Which device connects multiple networks together?',o:['Switch','Router','Host','Access point'],a:1,why:'Switches connect computers within a network; routers connect multiple networks together.'},
- {type:'tf',q:'Hosts are also called end systems and they run network applications.',a:true,why:'Hosts = end systems, running network applications.'},
- {type:'fill',q:'Packet switches forward __________ (chunks of data).',a:['packets','packet'],why:'Packet switches forward packets, the chunks of data.'},
- {type:'essay',q:'Distinguish hosts, switches and routers.',model:'Hosts (end systems) are the devices running network applications, such as PCs, smartphones, laptops and watches. Switches connect computers within a network. Routers connect multiple networks together. Both switches and routers are packet switches that forward packets.'}
-]},
-{id:'i5',title:'NETWORK COMPONENTS - LINKS',qs:[
- {type:'mcq',q:'Which of these is an UNGUIDED medium?',o:['Coaxial cable','Fiber optic cable','Twisted pair copper wire','Radio spectrum'],a:3,why:'Guided media are coaxial cable, fiber optic and twisted pair. Radio spectrum (WiFi, satellite) is unguided.'},
- {type:'tf',q:'Twisted pair copper wire is the guided medium used in Ethernet.',a:true,why:'The slide lists twisted pair copper wire: Ethernet.'},
- {type:'fill',q:'Fiber optic cables are used for Internet __________ links.',a:['overseas','oversea'],why:'The slide says fiber optic cables: Internet overseas links.'},
- {type:'essay',q:'Compare guided and unguided media, with one example of each and where it is used.',model:'Guided media carry the signal along a physical path: coaxial cable (cable TV), fiber optic (Internet overseas links), twisted pair copper (Ethernet). Unguided media do not: radio spectrum, used in WiFi and satellite.'}
-]},
-{id:'i6',title:'OPTIONS FOR CONNECTIONS',qs:[
- {type:'mcq',q:'Several sending and receiving nodes connected to the same channel is called:',o:['Point-to-point','Multiple access','Internetwork','Circuit switching'],a:1,why:'Multiple access: multiple sending and receiving nodes connected to the same channel, e.g. a LAN in a building.'},
- {type:'tf',q:'Point-to-Point (PPP) is a direct connection between two devices.',a:true,why:'PPP is the example given for direct connectivity.'},
- {type:'fill',q:'An __________ is a collection of individual networks connected by routers.',a:['internetwork'],why:'Indirect connectivity has two forms: switched and internetwork.'},
- {type:'essay',q:'Explain direct versus indirect connectivity, naming the two forms of each.',model:'Direct connectivity: point-to-point (PPP), a direct connection between two devices, and multiple access, several nodes on the same channel (a LAN in a building). Indirect connectivity: switched, where devices connect through one or more switches, and internetwork, a collection of individual networks connected by routers.'}
-]},
-{id:'i7',title:'NETWORK ARCHITECTURES',qs:[
- {type:'mcq',q:'In which architecture does each computer act as both client and server?',o:['Client-server','Peer-to-peer','Internetwork','Multiple access'],a:1,why:'In P2P, shared resources are available to all devices and each computer acts as both client and server; it is most common in home networks.'},
- {type:'tf',q:'Client-server is the most common architecture in the Internet.',a:true,why:'The slide says client-server is most common in the Internet; P2P is most common in home networks.'},
- {type:'fill',q:'In a client-server network, one or more central computers (= __________) manage shared resources.',a:['server','servers'],why:'The central computer is the server.'},
- {type:'essay',q:'Compare client-server and peer-to-peer networks, and say where each is most common.',model:'Client-server: one or more central computers (servers) manage shared resources, most common in the Internet. P2P: shared resources are available to all devices and each computer acts as both client and server, most common in home networks.'}
-]},
-{id:'i8',title:'MAIN NETWORK TYPES',qs:[
- {type:'mcq',q:'Which type is a group of LANs interconnected over long distances?',o:['LAN','PAN','WAN','CAN'],a:2,why:'WAN = groups of LANs interconnected over long distances.'},
- {type:'tf',q:'The size order from largest to smallest is WAN > MAN > CAN > LAN > PAN.',a:true,why:'That is the size order on the slide.'},
- {type:'fill',q:'A __________ Area Network covers a building or several buildings in close proximity, like a school or a business.',a:['local','lan'],why:'LAN: in a building or across multiple buildings in close proximity.'},
- {type:'essay',q:'Classify networks by geographic span, giving the full size order.',model:'Classification is by geographic span: LAN (a building or nearby buildings), WAN (groups of LANs over long distances), and other types MAN, CAN, PAN. Size order: WAN > MAN > CAN > LAN > PAN.'}
-]},
-{id:'i9',title:'NETWORK STRUCTURE AND ACCESS',qs:[
- {type:'mcq',q:'What is an access network?',o:['The network that physically connects an end system to the first router','The mesh of routers in the core','The servers inside a data center','The link between two routers'],a:0,why:'That is the definition on the slide; examples are residential, institutional and mobile access networks.'},
- {type:'tf',q:'Link transmission rate R is also called link capacity or link bandwidth.',a:true,why:'The slide gives all three names for R.'},
- {type:'fill',q:'Packetization breaks an application message into packets of length __________ bits.',a:['l'],why:'Packets of length L bits, transmitted into the access network at rate R.'},
- {type:'essay',q:'Describe what a host does at the network edge when it sends data, and name the three examples of access networks.',model:'The host takes the application message, breaks it into packets of length L bits, and transmits each packet into the access network at transmission rate R. Examples of access networks: residential, institutional and mobile.'}
-]},
-{id:'i10',title:'THE INTERNET AND PROTOCOLS',qs:[
- {type:'mcq',q:'Which view says the Internet is an infrastructure that provides services to applications?',o:['The nuts-and-bolts view','The service view','The protocol view','The edge view'],a:1,why:'The service view: Web, VoIP, email, games, e-commerce, social nets.'},
- {type:'tf',q:'Access ISPs themselves must be connected to each other.',a:true,why:'End systems reach the Internet through an access ISP, and access ISPs must themselves be connected.'},
- {type:'fill',q:'A protocol defines the __________ and the order of messages exchanged between two or more communicating entities.',a:['format'],why:'Format and order of messages, plus the actions taken on transmission and receipt.'},
- {type:'essay',q:'Define a protocol in the lecture words and give one human-protocol example.',model:'A protocol defines the format and the order of messages exchanged between two or more communicating entities, as well as the actions taken on the transmission and/or receipt of a message or other event. A human example: asking "what is the time?", or an introduction.'}
-]}
-];
+var IDEAS=[{"id":"i1","title":"GOALS AND MOTIVATION","qs":[{"type":"mcq","q":"Which of these is one of the goals of Lecture 1?","o":["Learn to configure routers","Understand what a computer network is","Write network applications","Design a new protocol"],"a":1,"why":"The goals are: get familiar with networks, motivation, definition, basic terminology and components, and focus on the Internet as an example."},{"type":"tf","q":"The lecture uses the Internet as an example of a computer network.","a":true,"why":"That is the last goal: focus on the INTERNET as an example network."},{"type":"fill","q":"As a computer science engineer you need to learn how networks work, their __________, and contribute to solving their issues.","a":["challenges","challenge"],"why":"The slide says: how networks work, their challenges, and hopefully contribute to solving some of their issues."},{"type":"essay","q":"Why does the lecture say a computer science engineer must learn about networks?","model":"Because networks are part of daily life (online lectures, smartphones, IoT, and evolving applications). As an engineer you need to know how they work, what their challenges are, and contribute to solving their issues."}]},{"id":"i2","title":"WHAT IS A COMPUTER NETWORK","qs":[{"type":"mcq","q":"How is a network defined in the lecture?","o":["Two or more links connected by a node","Two or more nodes connected by a link","A set of applications running on one host","A router with several cables"],"a":1,"why":"Network = two or more nodes connected by a link."},{"type":"tf","q":"A node can be a PC, a smartphone, a switch or a router.","a":true,"why":"The slide lists PC, smartphone, switch and router as nodes."},{"type":"fill","q":"Network = two or more __________ connected by a link.","a":["nodes","node"],"why":"The definition is built on nodes and links."},{"type":"essay","q":"Give the extended definition of a computer network, with one example of a node and one of a link.","model":"A network is two or more networks connected by two or more nodes. A node can be a PC, smartphone, switch or router; a link can be a cable or a wireless medium."}]},{"id":"i3","title":"WHAT NETWORKS ARE USED FOR","qs":[{"type":"mcq","q":"Which two uses of computer networks does the lecture give?","o":["Routing and forwarding","Sharing resources and transferring files","Encoding and modulation","Billing and monitoring"],"a":1,"why":"The slide gives sharing resources (printers, scanners) and transferring files (jpg, mp3, any data)."},{"type":"tf","q":"Printers and scanners are examples of shared resources.","a":true,"why":"They are the two examples under SHARING RESOURCES."},{"type":"fill","q":"Transferring files: jpg, mp3, __________ data ...","a":["any"],"why":"The slide says jpg, mp3, any data."},{"type":"essay","q":"Name the two main uses of computer networks and give one example of each.","model":"Sharing resources (printers, scanners) and transferring files (jpg, mp3, any data)."}]},{"id":"i4","title":"NETWORK COMPONENTS - DEVICES","qs":[{"type":"mcq","q":"Which device connects multiple networks together?","o":["Switch","Router","Host","Access point"],"a":1,"why":"Switches connect computers within a network; routers connect multiple networks together."},{"type":"tf","q":"Hosts are also called end systems and they run network applications.","a":true,"why":"Hosts = end systems, running network applications."},{"type":"fill","q":"Packet switches forward __________ (chunks of data).","a":["packets","packet"],"why":"Packet switches forward packets, the chunks of data."},{"type":"essay","q":"Distinguish hosts, switches and routers.","model":"Hosts (end systems) are the devices running network applications, such as PCs, smartphones, laptops and watches. Switches connect computers within a network. Routers connect multiple networks together. Both switches and routers are packet switches that forward packets."}]},{"id":"i5","title":"NETWORK COMPONENTS - LINKS","qs":[{"type":"mcq","q":"Which of these is an UNGUIDED medium?","o":["Coaxial cable","Fiber optic cable","Twisted pair copper wire","Radio spectrum"],"a":3,"why":"Guided media are coaxial cable, fiber optic and twisted pair. Radio spectrum (WiFi, satellite) is unguided."},{"type":"tf","q":"Twisted pair copper wire is the guided medium used in Ethernet.","a":true,"why":"The slide lists twisted pair copper wire: Ethernet."},{"type":"fill","q":"Fiber optic cables are used for Internet __________ links.","a":["overseas","oversea"],"why":"The slide says fiber optic cables: Internet overseas links."},{"type":"essay","q":"Compare guided and unguided media, with one example of each and where it is used.","model":"Guided media carry the signal along a physical path: coaxial cable (cable TV), fiber optic (Internet overseas links), twisted pair copper (Ethernet). Unguided media do not: radio spectrum, used in WiFi and satellite."}]},{"id":"i6","title":"OPTIONS FOR CONNECTIONS","qs":[{"type":"mcq","q":"Several sending and receiving nodes connected to the same channel is called:","o":["Point-to-point","Multiple access","Internetwork","Circuit switching"],"a":1,"why":"Multiple access: multiple sending and receiving nodes connected to the same channel, e.g. a LAN in a building."},{"type":"tf","q":"Point-to-Point (PPP) is a direct connection between two devices.","a":true,"why":"PPP is the example given for direct connectivity."},{"type":"fill","q":"An __________ is a collection of individual networks connected by routers.","a":["internetwork"],"why":"Indirect connectivity has two forms: switched and internetwork."},{"type":"essay","q":"Explain direct versus indirect connectivity, naming the two forms of each.","model":"Direct connectivity: point-to-point (PPP), a direct connection between two devices, and multiple access, several nodes on the same channel (a LAN in a building). Indirect connectivity: switched, where devices connect through one or more switches, and internetwork, a collection of individual networks connected by routers."}]},{"id":"i7","title":"NETWORK ARCHITECTURES","qs":[{"type":"mcq","q":"In which architecture does each computer act as both client and server?","o":["Client-server","Peer-to-peer","Internetwork","Multiple access"],"a":1,"why":"In P2P, shared resources are available to all devices and each computer acts as both client and server; it is most common in home networks."},{"type":"tf","q":"Client-server is the most common architecture in the Internet.","a":true,"why":"The slide says client-server is most common in the Internet; P2P is most common in home networks."},{"type":"fill","q":"In a client-server network, one or more central computers (= __________) manage shared resources.","a":["server","servers"],"why":"The central computer is the server."},{"type":"essay","q":"Compare client-server and peer-to-peer networks, and say where each is most common.","model":"Client-server: one or more central computers (servers) manage shared resources, most common in the Internet. P2P: shared resources are available to all devices and each computer acts as both client and server, most common in home networks."}]},{"id":"i8","title":"MAIN NETWORK TYPES","qs":[{"type":"mcq","q":"Which type is a group of LANs interconnected over long distances?","o":["LAN","PAN","WAN","CAN"],"a":2,"why":"WAN = groups of LANs interconnected over long distances."},{"type":"tf","q":"The size order from largest to smallest is WAN > MAN > CAN > LAN > PAN.","a":true,"why":"That is the size order on the slide."},{"type":"fill","q":"A __________ Area Network covers a building or several buildings in close proximity, like a school or a business.","a":["local","lan"],"why":"LAN: in a building or across multiple buildings in close proximity."},{"type":"essay","q":"Classify networks by geographic span, giving the full size order.","model":"Classification is by geographic span: LAN (a building or nearby buildings), WAN (groups of LANs over long distances), and other types MAN, CAN, PAN. Size order: WAN > MAN > CAN > LAN > PAN."}]},{"id":"i9","title":"NETWORK STRUCTURE AND ACCESS","qs":[{"type":"mcq","q":"What is an access network?","o":["The network that physically connects an end system to the first router","The mesh of routers in the core","The servers inside a data center","The link between two routers"],"a":0,"why":"That is the definition on the slide; examples are residential, institutional and mobile access networks."},{"type":"tf","q":"Link transmission rate R is also called link capacity or link bandwidth.","a":true,"why":"The slide gives all three names for R."},{"type":"fill","q":"Packetization breaks an application message into packets of length __________ bits.","a":["l"],"why":"Packets of length L bits, transmitted into the access network at rate R."},{"type":"essay","q":"Describe what a host does at the network edge when it sends data, and name the three examples of access networks.","model":"The host takes the application message, breaks it into packets of length L bits, and transmits each packet into the access network at transmission rate R. Examples of access networks: residential, institutional and mobile."}]},{"id":"i10","title":"THE INTERNET AND PROTOCOLS","qs":[{"type":"mcq","q":"Which view says the Internet is an infrastructure that provides services to applications?","o":["The nuts-and-bolts view","The service view","The protocol view","The edge view"],"a":1,"why":"The service view: Web, VoIP, email, games, e-commerce, social nets."},{"type":"tf","q":"Access ISPs themselves must be connected to each other.","a":true,"why":"End systems reach the Internet through an access ISP, and access ISPs must themselves be connected."},{"type":"fill","q":"A protocol defines the __________ and the order of messages exchanged between two or more communicating entities.","a":["format"],"why":"Format and order of messages, plus the actions taken on transmission and receipt."},{"type":"essay","q":"Define a protocol in the lecture words and give one human-protocol example.","model":"A protocol defines the format and the order of messages exchanged between two or more communicating entities, as well as the actions taken on the transmission and/or receipt of a message or other event. A human example: asking \"what is the time?\", or an introduction."}]}];
 var KEY='netquiz.v1', LECKEY='lec01';
 function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'{}');return d[LECKEY]||{}}catch(e){return{}}}
 function save(st){var d={};try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}d[LECKEY]=st;localStorage.setItem(KEY,JSON.stringify(d))}
@@ -174,8 +117,8 @@ function buildNav(){
   h+='<a class="item" href="index.html"><span class="n">&#8962;</span> Home</a>';
   h+='<p class="grp">Lectures</p>';
   LEC.forEach(function(l,idx){
-    var on=(idx===0);
-    h+='<a class="item '+(on?'on':'')+'" href="'+l.f+'"><span class="n">'+l.n+'</span><span>'+l.t+'</span><span class="q">Q</span></a>';
+    var on=(idx===CUR);
+    h+='<div class="row"><a class="item '+(on?'on':'')+'" href="'+l.f+'"><span class="n">'+l.n+'</span><span>'+l.t+'</span></a><a class="q'+(on?' on':'')+'" href="'+l.q+'">Q</a></div>';
   });
   h+='<p class="grp">Performance</p><a class="item" href="summary.html"><span class="n">&#9679;</span> All lectures</a>';
   document.getElementById('nav').innerHTML=h;
