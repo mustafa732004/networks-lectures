@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance summary</title>
+<style>
+:root{--bg:#0d1117;--panel:#151b24;--line:#222b37;--fg:#d8dee7;--dim:#8b98a9;--accent:#7ee0a2;--bad:#ef7d7d;--warn:#e6c07b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 80px}
+.bar{padding:16px 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5b6878;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.bar a{color:var(--accent);text-decoration:none}
+h1{font-size:27px;margin:26px 0 6px}.sub{color:var(--dim);margin:0 0 18px}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.pill{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--dim)}.pill b{color:var(--fg)}
+.lec{background:var(--panel);border:1px solid var(--line);border-left:3px solid #2b3a33;border-radius:10px;padding:14px 16px;margin:0 0 12px}
+.lec.strong{border-left-color:var(--accent)}.lec.ok{border-left-color:var(--warn)}.lec.weak{border-left-color:var(--bad)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.top strong{font-size:15px}
+.tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase}.strong .tag{color:var(--accent)}.ok .tag{color:var(--warn)}.weak .tag{color:var(--bad)}.none .tag{color:#55616f}
+.meter{height:6px;background:#0f151d;border-radius:4px;margin:10px 0 8px;overflow:hidden}.meter i{display:block;height:100%;background:#2f6b4a}.weak .meter i{background:#a24a4a}.ok .meter i{background:#a58a4c}
+.nums{font-size:13px;color:var(--dim)}.nums b{color:var(--fg)}
+.rev{font-size:13px;color:var(--warn);margin-top:8px}.rev ul{margin:4px 0 0;padding-left:18px;color:var(--dim)}
+.go{display:inline-block;margin-top:8px;font-size:12px;color:var(--accent);text-decoration:none;border:1px solid #2f6b4a;border-radius:6px;padding:4px 10px}
+.legend{font-size:12px;color:#5b6878;margin-top:18px}
+button{background:transparent;color:var(--dim);border:1px solid var(--line);border-radius:7px;padding:8px 14px;font-size:13px;cursor:pointer;margin-top:18px}
+</style></head><body><div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span>PERFORMANCE</span></header>
+<h1>Performance summary</h1>
+<p class="sub">Your scores across all lectures, from the question pages. Saved in this browser.</p>
+<div class="pills" id="pills"></div>
+<div id="lecs"></div>
+<p class="legend">Strong: 80% or more right. Medium: 60 to 79%. Weak: under 60%. Based on the questions you answered so far in each lecture.</p>
+<button id="resetall">Reset all scores</button>
+</div>
+<script>
+var META=[{"n": "01", "key": "lec01", "title": "Networks Introduction", "q": "quiz-01.html", "ideas": ["GOALS AND MOTIVATION", "WHAT IS A COMPUTER NETWORK", "WHAT NETWORKS ARE USED FOR", "NETWORK COMPONENTS - DEVICES", "NETWORK COMPONENTS - LINKS", "OPTIONS FOR CONNECTIONS", "NETWORK ARCHITECTURES", "MAIN NETWORK TYPES", "NETWORK STRUCTURE AND ACCESS", "THE INTERNET AND PROTOCOLS"], "per": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]}, {"n": "02", "key": "lec02", "title": "The Internet", "q": "quiz-02.html", "ideas": ["THE INTERNET - NUTS AND BOLTS", "WHAT IS A PROTOCOL", "CONNECTING TO THE INTERNET", "DSL AND CABLE", "ISPs", "THE INTERNET STRUCTURE", "THE INTERNET - CHALLENGES", "HISTORY", "THE NETWORK CORE", "DELAY CALCULATIONS"], "per": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]}, {"n": "03", "key": "lec03", "title": "Switching", "q": "quiz-03.html", "ideas": ["STORE-AND-FORWARD - MANY PACKETS", "QUEUEING DELAY AND LOSS", "WHICH WAY TO GO", "ROUTING VS FORWARDING", "CIRCUIT SWITCHING", "CIRCUIT SWITCHING - EXERCISE", "FDM AND TDM", "STATISTICAL TDM", "CIRCUIT VS PACKET - USER CAPACITY", "BINOMIAL AND THE 35 USERS"], "per": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]}, {"n": "04", "key": "lec04", "title": "Layered Network Architecture", "q": "quiz-04.html", "ideas": ["TDM VS PACKET SWITCHING - WORKED EXAMPLE", "WHY LAYERING", "LAYER TERMINOLOGY", "SERVICES AND DATA HANDLING", "THE OSI REFERENCE MODEL", "LAYERS 7 TO 5", "THE TRANSPORT LAYER", "THE NETWORK LAYER", "DATA LINK AND PHYSICAL", "PDU NAMES AND WHY OSI FAILED"], "per": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]}, {"n": "05", "key": "lec05", "title": "TCP/IP Network Architecture", "q": "quiz-05.html", "ideas": ["THE TCP/IP ARCHITECTURE", "THE APPLICATION LAYER", "THE TRANSPORT LAYER", "TCP", "UDP", "THE NETWORK LAYER", "DATA LINK AND PHYSICAL", "ADDRESSING", "TWO ROUTING SCENARIOS", "SOCKETS AND PERFORMANCE"], "per": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]}, {"n": "06", "key": "lec06", "title": "Network Performance Metrics", "q": "quiz-06.html", "ideas": ["FOUR SOURCES OF PACKET DELAY", "PROCESSING AND QUEUING", "TRANSMISSION AND PROPAGATION", "QUEUING AND STATISTICS", "TRAFFIC INTENSITY", "ARRIVAL PATTERNS", "REAL TRAFFIC AND PACKET LOSS", "THROUGHPUT AND THE BOTTLENECK", "THROUGHPUT SCENARIOS", "PRACTICE QUESTION"], "per": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]}, {"n": "08", "key": "lec08", "title": "Signal Encoding", "q": "quiz-08.html", "ideas": ["DATA AND SIGNALS", "WHAT SIGNAL ENCODING IS", "DIGITAL DATA, DIGITAL SIGNAL AND ANALOG DATA, DIGITAL SIGNAL", "DIGITAL DATA, ANALOG SIGNAL AND ANALOG DATA, ANALOG SIGNAL", "PHASE", "DIGITAL SIGNAL TERMINOLOGY", "DECODING DIGITAL SIGNALS", "FACTORS AFFECTING DECODING"], "per": [4, 4, 4, 4, 4, 4, 4, 4]}, {"n": "09", "key": "lec09", "title": "Signal Encoding (2)", "q": "quiz-09.html", "ideas": ["COMPARING ENCODING SCHEMES - SPECTRUM AND CLOCKING", "COMPARING ENCODING SCHEMES - THE OTHER FACTORS", "NRZ-L", "NRZ-I", "BIPOLAR-AMI", "PSEUDOTERNARY", "MULTILEVEL BINARY ISSUES", "MANCHESTER ENCODING", "DIFFERENTIAL MANCHESTER AND BIPHASE", "MODULATION RATE"], "per": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]}, {"n": "09", "key": "lec10", "title": "Data Link Layer (I)", "q": "quiz-10.html", "ideas": ["THE GOAL OF THE DATA LINK LAYER", "ERROR DETECTION SETUP", "RELIABILITY OF ERROR DETECTION", "SINGLE BIT PARITY", "TWO-DIMENSIONAL PARITY", "WORKED 2D PARITY EXERCISE"], "per": [4, 4, 4, 4, 4, 4]}];
+var KEY='netquiz.v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function render(){
+ var d=load(),tR=0,tW=0,tT=0,html='';
+ META.forEach(function(m,mi){
+  var st=d[m.key]||{},r=0,w=0,tot=0,bad=[];
+  m.ideas.forEach(function(t,ii){
+   tot+=m.per[ii];var arr=st[ii]||[],iw=0;
+   arr.forEach(function(x){if(x==='right')r++;else if(x==='wrong'){w++;iw++}});
+   if(iw)bad.push(t);
+  });
+  tR+=r;tW+=w;tT+=tot;
+  var ans=r+w,pct=ans?Math.round(100*r/ans):0;
+  var cls=ans?(pct>=80?'strong':(pct>=60?'ok':'weak')):'none';
+  var tag=ans?(pct>=80?'Strong':(pct>=60?'Medium':'Weak')):'Not started';
+  html+='<div class="lec '+cls+'"><div class="top"><strong>Lecture '+m.n+' &middot; '+m.title+'</strong><span class="tag">'+tag+'</span></div>'+
+   '<div class="meter"><i style="width:'+(tot?Math.round(100*ans/tot):0)+'%"></i></div>'+
+   '<div class="nums">Answered <b>'+ans+'</b> / '+tot+' &middot; Right <b>'+r+'</b> &middot; Wrong <b>'+w+'</b>'+(ans?' &middot; Score <b>'+pct+'%</b>':'')+'</div>';
+  if(bad.length)html+='<div class="rev">Ideas to review:<ul>'+bad.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div>';
+  html+='<a class="go" href="'+m.q+'">'+(ans?'Continue questions':'Start questions')+'</a></div>';
+ });
+ document.getElementById('lecs').innerHTML=html;
+ var A=tR+tW;
+ document.getElementById('pills').innerHTML='<span class="pill">Answered <b>'+A+'</b> / '+tT+'</span><span class="pill">Right <b>'+tR+'</b></span><span class="pill">Wrong <b>'+tW+'</b></span><span class="pill">Overall score <b>'+(A?Math.round(100*tR/A):0)+'%</b></span>';
+}
+document.getElementById('resetall').onclick=function(){if(confirm('Reset all scores?')){localStorage.removeItem(KEY);render()}};
+render();
+</script>
+<script src="nav.js" data-cur="summary"></script>
+</body></html>
