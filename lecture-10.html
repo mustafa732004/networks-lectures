@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 9 - Data Link Layer (I)</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="wrap">
+<header class="bar"><a href="index.html">&larr; ALL LECTURES</a><span class="bar-num">LECTURE 9</span></header>
+<main>
+<h1>Data Link Layer (I)</h1>
+<p class="sub">Error detection and correction: the D + EDC frame, single bit parity, and two-dimensional parity that can also locate the error.</p>
+<p class="meta">Lecture 9 &middot; 8 blocks &middot; 15 slides in the deck</p>
+<p class="hint">Long lines scroll sideways inside their box.</p>
+<pre class="tree">QUICK RECAP
+        │
+        ├──→ Bipolar-AMI
+        └──→ Pseudoternary</pre>
+<pre class="tree">THE DATA LINK LAYER
+        │
+        └──→ Our goal: understand the principles behind link layer services
+                ├──→ ERROR DETECTION
+                └──→ CORRECTION</pre>
+<pre class="tree">ERROR DETECTION - THE FRAME
+        │
+        ├──→ D    = DATA protected by error checking, includes the frame header
+        ├──→ EDC  = Error Detection and Correction bits (REDUNDANCY)
+        └──→ The source sends D and EDC together in a link-level FRAME</pre>
+<pre class="tree">AT THE DESTINATION
+        │
+        ├──→ Destination receives D&#x27; and EDC&#x27; (may differ from D and EDC)
+        ├──→ Destination has to DETECT errors
+        ├──→ Error detection is NOT 100% RELIABLE
+        │       └──→ the protocol may miss some errors
+        └──→ GOAL of an error detection scheme
+                ├──→ keep the probability of UNDETECTED errors small
+                └──→ usually a LARGER EDC FIELD yields better detection and correction</pre>
+<pre class="tree">PARITY CHECKING - SINGLE BIT
+        │
+        ├──→ EVEN parity: add 1 bit so the total number of 1s is EVEN
+        ├──→ ODD parity: add 1 bit so the total number of 1s is ODD
+        ├──→ Both detect only an ODD NUMBER of errors
+        ├──→ Does NOT indicate the LOCATION of the error -&gt; no correction
+        └──→ Example: using even parity, does this frame contain errors?
+                └──→ count the 1s: an odd count -&gt; YES, an error is detected</pre>
+<pre class="tree">PARITY CHECKING - TWO DIMENSIONAL
+        │
+        ├──→ Can DETECT AND CORRECT a single bit error
+        ├──→ Bits in D are divided into i ROWS and j COLUMNS
+        └──→ Parity is computed for each ROW and each COLUMN</pre>
+<pre class="tree">2D PARITY - HOW IT WORKS (illustration, even parity)
+        │
+        │ DATA, 2 rows x 4 columns, plus row parity and column parity
+        ↓
+                 c1  c2  c3  c4 | row parity
+        r1        1   1   0   1 |    1
+        r2        0   1   1   0 |    0
+        -----------------------+-------------
+        col par   1   0   1   1 |    1
+
+HOW THE PARITY BITS ARE COMPUTED
+        │
+        ├──→ r1: 1+1+0+1 = three 1s -&gt; parity 1, to make the count even
+        ├──→ r2: 0+1+1+0 = two 1s   -&gt; parity 0
+        ├──→ c1: 1+0 = one 1        -&gt; parity 1
+        ├──→ c2: 1+1 = two 1s       -&gt; parity 0
+        ├──→ c3: 0+1 = one 1        -&gt; parity 1
+        ├──→ c4: 1+0 = one 1        -&gt; parity 1
+        └──→ bottom-right corner: parity of the row parity bits AND of the column parity bits
+                └──→ both give 1, so the corner is consistent
+
+AT THE RECEIVER
+        │
+        ├──→ Recalculate the parity bits and compare
+        ├──→ ROW parity mismatch only         -&gt; error is in that row&#x27;s parity bit
+        ├──→ COLUMN parity mismatch only      -&gt; error is in that column&#x27;s parity bit
+        └──→ ONE ROW AND ONE COLUMN mismatch  -&gt; the data bit at their INTERSECTION is wrong
+                └──→ FLIP IT to correct it</pre>
+<pre class="tree">READINGS
+        │
+        └──→ &quot;Computer Networking: A Top Down Approach&quot;, Kurose and Ross, 7th ed.
+                └──→ Section 6.2.1</pre>
+<nav class="pager">
+<a class="prev" href="lecture-09.html">&larr; Signal Encoding (2)</a>
+</nav>
+</main>
+</div></body></html>
